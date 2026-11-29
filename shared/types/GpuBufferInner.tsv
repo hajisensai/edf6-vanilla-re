@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	d3d_buffer	ID3D11Buffer*	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0113F5A2 写入	0x28 字节，0x0115F9E0 分配
+steam-17055427	0x0018	4	byte_width	u32	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0113F5AE	
+steam-17055427	0x0020	4	count	u32	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0115FAB1	
+steam-17055427	0x0024	4	stride	u32	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0115FAB9	

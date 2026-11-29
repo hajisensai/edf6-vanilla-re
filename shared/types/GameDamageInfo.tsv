@@ -1,5 +1,9 @@
 build	offset	size	name	type	confidence	evidence	notes
 steam-17055427	0x0010	16	attacker_weak	weak_ptr	likely	edf6-all-forces docs/damage-numbers-re.md: GDI+0x10 的 weak_ptr，0x005481C9 锁出	
+steam-17055427	0x0024	4	attacker_team	int	likely	edf6-all-forces docs/decoy-blast-re.md §1.2	
 steam-17055427	0x0030	16	area_center	vec4	likely	edf6-all-forces docs/decoy-blast-re.md: 球查询中心 = GDI+0x30	
+steam-17055427	0x0040	16	impulse_dir	vec4	likely	edf6-all-forces docs/decoy-blast-re.md §1.2	
 steam-17055427	0x0050	4	damage	float	likely	edf6-all-forces docs/damage-stats-re.md: hp += -GDI+0x50 × ...	
+steam-17055427	0x0054	4	hit_size	float	likely	edf6-all-forces docs/decoy-blast-re.md §1.2	
 steam-17055427	0x0058	4	area_radius	float	likely	edf6-all-forces docs/decoy-blast-re.md: 半径取 GDI+0x58	
+steam-17055427	0x0060	2	flags	u16	likely	edf6-all-forces docs/decoy-blast-re.md §1.2: 写入点	位含义 guess：0x02 爆炸弹，0x01 破坏建筑，0x04 强制破坏，0x20 不做敌我过滤；0x00542B67 另查 0x1000

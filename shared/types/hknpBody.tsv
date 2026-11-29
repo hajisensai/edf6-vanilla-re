@@ -1,0 +1,8 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0030	16	position	vec4	likely	edf6-all-forces docs/map-redesign-re-havok.md: 与 0x011B15B0 Havok_Body_GetPosition 返回 &body+0x30 一致	结构步长 0xB0
+steam-17055427	0x0050	4	id	u32	likely	edf6-all-forces docs/gravity-re.md: isBodyValid 比较 +0x50==id	
+steam-17055427	0x0054	4	flags	u32	likely	edf6-all-forces docs/gravity-re.md: flags&3 有效；bit0 static	FLIP_BACKFACE_COLLISIONS=0x2000，原版地图 body 不带
+steam-17055427	0x0078	8	shape	hknpShape*	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x00E51380 imul 0xB0 后读 [rbp+0x78]，与新 shape 比较	
+steam-17055427	0x0080	4	motion_id	u32	likely	edf6-all-forces docs/map-redesign-re-havok.md: 0x00E52080 用 body+0x80 索引 motion 数组	
+steam-17055427	0x0089	1	quality_id	u8	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x00E51280 比较并写 byte [rsi+0x89]	hknpBodyQualityId，0=STATIC
+steam-17055427	0x008A	2	material_id	u16	guess	edf6-all-forces docs/map-redesign-re-havok.md: 与 src/physics.cpp 常量一致	

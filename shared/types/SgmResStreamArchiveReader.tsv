@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0090	8	open_param0	ptr	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01109C0B..0x01109C4E；= ResourceArchive_Open 的 r8（0x02136FF0）	
+steam-17055427	0x0098	8	open_param1	ptr	guess	edf6-all-forces docs/map-redesign-re-rabtex.md: 来自 r9	
+steam-17055427	0x00A0	8	dir_tables	ptr	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 缓存节点 +0x48（0x01109BDA..0x01109BDD）	
+steam-17055427	0x00A8	32	archive_path	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: wstring；0x0110AD70 遇到 .lod. 成员时把它的地址作 r8	

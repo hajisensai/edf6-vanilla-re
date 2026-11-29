@@ -1,0 +1,9 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	shape	hknpShape*	likely	edf6-all-forces docs/map-redesign-re-addbody.md: ctor 0x00DA0A10	整体 0xA8 字节
+steam-17055427	0x0008	4	flags	u32	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 置 0；0x0017D2A0 原样拷文件值	
+steam-17055427	0x0010	4	collisionFilterInfo	u32	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x011B1880 写 desc+0x20 = cinfo+0x10	
+steam-17055427	0x0014	2	materialId	u16	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x011AC750 写入材质 id；地图路径先清成 0xFFFF	
+steam-17055427	0x0016	1	qualityId	u8	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 默认 0xFF	
+steam-17055427	0x0030	16	position	vec4	likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x011B1B50 写 desc+0x40	
+steam-17055427	0x0040	16	orientation	float4	likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x011B1B50 写 desc+0x50 四元数；ctor 默认单位四元数	
+steam-17055427	0x0088	2	motionPropertiesId	u16	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 默认 0xFFFF	

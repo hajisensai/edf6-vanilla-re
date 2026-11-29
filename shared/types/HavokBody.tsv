@@ -1,0 +1,3 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x00F0	4	body_id	u32	likely	edf6-all-forces docs/map-redesign-re-addbody.md: ctor 0x011B0580 先写 0xFFFFFF 再写真实 id	对象 0x110 字节
+steam-17055427	0x0100	8	world	HavokWorld*	likely	edf6-all-forces docs/map-redesign-re-addbody.md: ctor 0x011B0580 写入	
