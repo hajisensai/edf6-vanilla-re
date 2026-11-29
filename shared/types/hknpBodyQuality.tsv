@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0018	4	priority	int	likely	edf6-all-forces docs/map-redesign-re-havok.md: ctor 0x00DF84C0 写 i*10	库内第 i 项在 lib+0x20+0x30*i
+steam-17055427	0x001C	4	supportedFlags	u32	likely	edf6-all-forces docs/map-redesign-re-havok.md: ctor 默认 0xFFFFFFFF	
+steam-17055427	0x0020	4	requestedFlags	u32	likely	edf6-all-forces docs/map-redesign-re-havok.md: ctor 默认 0	
+steam-17055427	0x0024	4	lookAheadScale	float	guess	edf6-all-forces docs/map-redesign-re-havok.md: 默认 0.1，DEBRIS 0.2，CRITICAL 0.01	名字按行为猜
+steam-17055427	0x0028	4	qualityLevelA	int	guess	edf6-all-forces docs/map-redesign-re-havok.md: 默认 1；CRITICAL/GRENADE 3，VEHICLE/CHARACTER 4，FULL_CAST 5	可能是迭代或子步等级
+steam-17055427	0x002C	4	qualityLevelB	int	guess	edf6-all-forces docs/map-redesign-re-havok.md: 与 +0x28 同值	

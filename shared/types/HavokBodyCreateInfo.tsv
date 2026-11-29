@@ -1,0 +1,8 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	1	add_to_world	u8	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 0x011B0780 写 byte [desc]=1；0x011ACA4C 非 0 才 addBody	
+steam-17055427	0x0010	0xA8	cinfo	hknpBodyCinfo	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 内调 0x00DA0A10(desc+0x10)	
+steam-17055427	0x00C0	?	material	struct	likely	edf6-all-forces docs/map-redesign-re-addbody.md: ctor 0x00DD0270	
+steam-17055427	0x0110	?	motion_properties	struct	likely	edf6-all-forces docs/map-redesign-re-addbody.md: ctor 0x00DCFA10(...,1)	
+steam-17055427	0x0180	16	shared_material	struct	likely	edf6-all-forces docs/map-redesign-re-addbody.md: shared_ptr，ctor 清零；非空时 0x011AC750 直接用	
+steam-17055427	0x0190	16	shared_motion_properties	struct	likely	edf6-all-forces docs/map-redesign-re-addbody.md: shared_ptr，ctor 清零；非空时直接用	地图条目不拷它会变成动态体
+steam-17055427	0x01A0	16	shared_extra	struct	guess	edf6-all-forces docs/map-redesign-re-addbody.md: shared_ptr，ctor 清零，用途未知	

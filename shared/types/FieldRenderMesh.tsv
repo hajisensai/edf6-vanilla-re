@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0008	?	index_buffer	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0010DB7C 以 mesh+8 调 0x0115FDC0	元素步长 0xA0
+steam-17055427	0x0030	32	grid_constants	array	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0010DB87..0x0010DB95 拷 mesh record +0x0C..+0x2B	
+steam-17055427	0x0050	?	splat_buffer	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x01116820 stride 0x50	
+steam-17055427	0x0078	?	layer_map_buffer	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x01116820 stride 0x10	
