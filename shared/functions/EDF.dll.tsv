@@ -39,6 +39,7 @@ steam-17055427	0x001B21E0	Script_CreatePlayer		likely	edf6-all-forces docs/loado
 steam-17055427	0x001B21F0	Script_CreatePlayer_InitWeapon		likely	edf6-all-forces docs/loadout-re.md: 任务脚本，mode2	
 steam-17055427	0x001B2200	Script_CreatePlayer_NoWeapon		likely	edf6-all-forces docs/loadout-re.md: 任务脚本，mode1	
 steam-17055427	0x001B28C0	Script_CreateVehicle2		likely	edf6-all-forces docs/aircraft-re.md: 任务脚本 native 表；调 0x00633280 空投	
+steam-17055427	0x001B87E0	Script_Preload	void Preload(const string &in, int)	likely	edf6-all-forces src/script_preload.cpp: AngelScript registration call 0x001E6C54 names it; tail-calls ResourceMgr_Preload (0x007A3780) on g_ResourceManager with group 2	
 steam-17055427	0x001B8CC0	Script_PreloadPlayerResource		likely	edf6-all-forces docs/loadout-re.md: 任务脚本 PreloadPlayerResource()	
 steam-17055427	0x001BA1B0	Script_SetMoveArea		confirmed	edf6-all-forces docs/map-edge-re.md: 注册点 0x001E838E，声明字符串 0x017956F8	
 steam-17055427	0x001BFA80	Script_Object_Delete		likely	edf6-all-forces docs/aircraft-re.md: lock weak 后调 0x0118A1B0	
