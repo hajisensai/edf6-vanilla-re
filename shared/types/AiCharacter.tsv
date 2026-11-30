@@ -1,0 +1,11 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0050	16	goal	float4	likely	edf6-all-forces docs/npc-navmesh-re.md: written by 0xE65A0 when goal changes	
+steam-17055427	0x0068	4	flags	u32	likely	edf6-all-forces docs/npc-navmesh-re.md: 0x2 repath requested, 0x80 record corners (only tested at 0xE79B9), 0x800 cleared on new goal, soldier ctor sets 0x700	位含义见 notes/npc-navmesh.md
+steam-17055427	0x0150	?	desired_velocity	float4	likely	edf6-all-forces docs/npc-navmesh-re.md: set by 0xE7C80 from hkaiCharacter+0x90 when +0x241==0 and +0x42 true, else zero	
+steam-17055427	0x01B0	32	pos_vel_input	struct	likely	edf6-all-forces docs/npc-navmesh-re.md: position and velocity fed by 0xE6960	
+steam-17055427	0x01E0	8	navigator	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: navigator wrapped by the ai::Character	
+steam-17055427	0x0250	8	hkai_character	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: wrapped hkaiCharacter; +0x90 is the desired velocity source	
+steam-17055427	0x0288	8	corner_vector_begin	?	likely	edf6-all-forces docs/npc-navmesh-re.md: vector header filled by 0xE7990	后三项是同一向量：+0x290 数据指针，+0x298 容量，+0x2A0 个数
+steam-17055427	0x0290	8	corner_data	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: 16-byte corners, world xyz + w	第 0 个是起点，最后一个是路径终点
+steam-17055427	0x0298	4	corner_capacity	i32	likely	edf6-all-forces docs/npc-navmesh-re.md: vector capacity	
+steam-17055427	0x02A0	4	corner_count	i32	likely	edf6-all-forces docs/npc-navmesh-re.md: cleared at start of 0xE7990	
