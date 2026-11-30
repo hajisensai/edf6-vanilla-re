@@ -1,4 +1,6 @@
 build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0100	8	sgo_variant	ptr	guess	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054DDF0 读 +0x100 的 SGO 变体来查 game_object_camera_setting	宽度与类型未核对
+steam-17055427	0x0110	2	sgo_type_index	u16	likely	edf6-all-forces docs/edf41-hector-split-models.md: 等于 0xFFFF（无 SGO 数据）时 0x0054DDF0 在 0x0054DE2E 整段跳过	取空值第 0 项时该值为 0xFFFF 会触发异常路径
 steam-17055427	0x02E8	1	dead	u8	likely	edf6-all-forces docs/damage-stats-re.md: HP<=0 置 1；fp-soldier-re.md 同	
 steam-17055427	0x02E9	1	killed_by_this_hit	u8	likely	edf6-all-forces docs/damage-stats-re.md: 这一下打死的	
 steam-17055427	0x02F0	4	hp_min	float	likely	edf6-all-forces docs/damage-stats-re.md: HP 下限	
