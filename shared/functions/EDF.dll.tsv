@@ -142,6 +142,7 @@ steam-17055427	0x00781950	NetRegister_VehicleDelivery		likely	edf6-all-forces do
 steam-17055427	0x007834F0	NetRegister_MissionScriptSpawn		likely	edf6-all-forces docs/online-re.md: 0x001DE348 等处调用	
 steam-17055427	0x00784210	Net_IsHost		likely	edf6-all-forces docs/online-re.md: 不在房间返回 1，否则比较房主 0x00734F00	
 steam-17055427	0x0078E9A0	MissionSync_PackEquipment		likely	edf6-all-forces docs/loadout-re.md: 打包本机装备记录	
+steam-17055427	0x007A1DE0	ResourceWorker_LoadFile		likely	edf6-all-forces docs/loadtime-re.md §2: 只有 3 个调用点 0x007A3E26 / 0x007A255B / 0x007A284B，rcx=工作线程对象、rdx=路径 wstring；插件包装计时后实机每个资源文件进一次	第 3、4 参：资源类型与组；路径 wstring 容量 ≤7 时内联
 steam-17055427	0x007A3780	ResourceMgr_Preload		likely	edf6-all-forces docs/decoy-blast-re.md: Preload(*(img+0x020B29A8),path,2,-1)，调用点 0x0059DF21	
 steam-17055427	0x007B3010	Sound_SmoothVolume	void(void* sound, float dt)	likely	edf6-all-forces docs/unlimited-fps-re.md §4.2: +0x3C 每次逼近目标 0.1、+0xD8 每次加 0.01，经 0x007AED10 写音量；+0x30/+0x34 按 dt 倒数	按调用次数推进；唯一调用点 0x00705946
 steam-17055427	0x007DB520	UiSoldierSelect_WriteSoldier		likely	edf6-all-forces docs/loadout-re.md: 写兵种/外观	
@@ -163,13 +164,22 @@ steam-17055427	0x011009A0	SkinPalette_Update		likely	edf6-all-forces docs/perf-p
 steam-17055427	0x01100B90	SkeletonInstance_SetWorld		likely	edf6-all-forces docs/unlimited-fps-re.md: 把世界矩阵写进骨骼记录 0 的 +0xB0，置脏 inst+0xB0，再调 0x01100010 沿层级求各骨世界矩阵	士兵在 0x006BA9A2 以 h+0x60 调用
 steam-17055427	0x01100F10	SkeletonInstance_CopyBoneWorldsToPose		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2；docs/sazabi-re.md §2：对 [inst+0x20] 根骨，把骨骼记录（[inst+0x10]，步长 0x110）+0xB0 的 64 字节世界矩阵抄进画面姿态 [inst+0x30]（步长 0x40）	没有按骨的条件
 steam-17055427	0x01104100	Model_DrawLod		guess	edf6-all-forces docs/perf-probe-re.md: 每 pass 一次，入口先调 0x011009A0	
+steam-17055427	0x01105DF0	MeshLoader_InternSemanticName		guess	edf6-all-forces docs/loadtime-re.md §1: 把顶点语义名驻留进每个网格对象（0x01106050 新建的 0x140 字节对象 +0xE0 的表）并返回其指针，输入布局的 SemanticName 取自这里	每个网格各一份名字副本，指针彼此不同
+steam-17055427	0x01106050	MeshLoader_CreateMeshObject		guess	edf6-all-forces docs/loadtime-re.md §1: 由 0x01106435 调用，分配 0x140 字节对象，+0xE0 为语义名表	
+steam-17055427	0x01117AA0	ShaderCache_BuildKey		likely	edf6-all-forces docs/loadtime-re.md §1: 只有两个调用点 0x01161D13（PS 查找）与 0x01162053（VS 查找）；写 +0 字节码哈希 dword（0x0111EDC0）与 +8 size qword，+4 不写	键 0x10 字节；+4 残留调用方栈内容，导致同一字节码查不中
+steam-17055427	0x01117AD0	InputLayoutCache_BuildKey		likely	edf6-all-forces docs/loadtime-re.md §1: 只有两个调用点 0x0115EE5C 与 0x0115F42E；写 +0 / +8 / +0x10（元素数组 count<<5 字节的哈希）/ +0x18 count，+4 与 +0x14 不写	键 0x20 字节；元素哈希包含 SemanticName 指针
 steam-17055427	0x01118AF0	RenderThread_ExecutePresent		likely	edf6-all-forces docs/perf-probe-re.md: call [vtable+0x40] (IDXGISwapChain::Present) at 0x01118B45 on [0x02136FF0+0x90]	渲染线程执行 Present 命令
 steam-17055427	0x0111B220	Renderer_CreateSwapChain		likely	edf6-all-forces docs/frame-pacing-re.md: 调用者 0x0111B77B（设备初始化）与 0x0111C8EC（改模式重建）；把 renderer+0xA8 的描述拷到栈上，0x0111B340 调 IDXGIFactory::CreateSwapChain	原版描述：SwapEffect DISCARD、1 个缓冲、ALLOW_MODE_SWITCH
 steam-17055427	0x0111B420	Renderer_InitDevice		likely	edf6-all-forces docs/frame-pacing-re.md: 唯一调用者 0x011A33DF，经 0x012DAED0 建 D3D11 设备，设备存 renderer+0x80	
 steam-17055427	0x0111B8E0	RenderThread_Main		likely	edf6-all-forces docs/frame-pacing-re.md: render thread entry; on every render thread stack (perf-probe-re.md)	
 steam-17055427	0x0111CC20	Renderer_WaitGpuFence		likely	edf6-all-forces docs/frame-pacing-re.md: 建事件、录一条 signal 命令，再用 0x00050E00 轮询 + Sleep(0) 忙等	超过 1 s 时顺带处理窗口消息
 steam-17055427	0x0111D890	Renderer_QueuePresent		likely	edf6-all-forces docs/unlimited-fps-re.md: 唯一调用者 0x011A309B，dl = SyncInterval；渲染线程 0x01118B45 调 Present(dl, 0)	
+steam-17055427	0x0111EDC0	Hash_Bytes32		guess	edf6-all-forces docs/loadtime-re.md §1: 0x01117AA0 与 0x01117AD0 用它对字节码和输入元素数组求 dword 哈希	
 steam-17055427	0x01121F70	Renderer_CreateTexture2DWithViews		likely	edf6-all-forces docs/scope-pip-re.md §5.4: 第 3 参的 D3D11_TEXTURE2D_DESC 原样交给 ID3D11Device::CreateTexture2D，再按 BindFlags 的 SHADER_RESOURCE / RENDER_TARGET / UNORDERED_ACCESS 位各建对应视图	0x011997A0 用它建视口的 G-buffer 与颜色目标
+steam-17055427	0x0115ED70	Renderer_GetInputLayout		likely	edf6-all-forces docs/loadtime-re.md §1: 在 renderer+0x29F4 锁下线性比较 renderer+0x2A60 的 0x28 字节条目（键在 +8，8 个 dword），未命中则创建并追加；0x0115EDD0 复制元素的名字指针	缓存从不删除条目
+steam-17055427	0x0115F3D0	Renderer_GetInputLayout_Alt		guess	edf6-all-forces docs/loadtime-re.md §1: 另一个输入布局查找入口，0x0115F42E 调 0x01117AD0 建键，查同一缓存	
+steam-17055427	0x01161CD0	Renderer_GetPixelShader		likely	edf6-all-forces docs/loadtime-re.md §1: 在 renderer+0x29F4 锁下线性比较 renderer+0x2A40 的 0x18 字节条目（键在 +8，4 个 dword），未命中则创建并追加	缓存从不删除条目
+steam-17055427	0x01162010	Renderer_GetVertexShader		likely	edf6-all-forces docs/loadtime-re.md §1: 在 renderer+0x29F4 锁下线性比较 renderer+0x2A20 的 0x18 字节条目（键在 +8，4 个 dword），未命中则创建并追加	缓存从不删除条目
 steam-17055427	0x01182A00	ActionSource_Set		likely	edf6-all-forces docs/unlimited-fps-re.md: 写动作源 +0x48 值 / +0x4C 按住；0x01188738 / 0x01188756 写鼠标 X / Y	
 steam-17055427	0x01182A10	Input_SampleFrame		likely	edf6-all-forces docs/perf-probe-re.md: main loop 0x011A2FF3, once a frame after the tick wait, before Application_Update (0x00705530)	帧锚点
 steam-17055427	0x01182BC0	ActionWrapper_Update		likely	edf6-all-forces docs/unlimited-fps-re.md: 清 +0x11/+0x12/+0x13 边沿后按源的变化重设，长按重复倒数减 n；全 EDF.dll 154 处调用	
