@@ -122,7 +122,6 @@ steam-17055427	0x0062B430	VehicleBase_ConstructSeat		likely	edf6-all-forces docs
 steam-17055427	0x0062E1A0	Vehicle_SeatKick		likely	edf6-all-forces docs/aircraft-re.md: 清座位上的 DummyVehicleRider	
 steam-17055427	0x00633330	Vehicle_SetWeaponObject		likely	edf6-all-forces docs/damage-stats-re.md: 载具武器 owner=载具本身；swarm-team-re.md 同	
 steam-17055427	0x006355C0	MechWalker_BaseCtor		likely	edf6-all-forces docs/mech-jump-re.md: shared by vtables 0x17DA960 / 0x17DD440 / 0x17DE0A8 / 0x17DEC40	
-steam-17055427	0x0063563C	MechWalker_ConstructInputController		guess	edf6-all-forces docs/mech-jump-re.md: writes vtable 0x17DE020 into veh+0x1530 inside base ctor 0x6355C0	0x6355C0 是四个贝卡鲁塔类共用基类构造，见 MechWalker_BaseCtor
 steam-17055427	0x00638FF0	MechInputController_SetEnabled_Slot3		likely	edf6-all-forces docs/mech-jump-re.md: vtable 0x17DE020 slot 3; writes ctrl+0x10 (= veh+0x1540); when off tail-calls slot 1	
 steam-17055427	0x00639280	MechWalker_State_Jump		likely	edf6-all-forces docs/mech-jump-re.md: idle/walk states at 0x639E6A / 0x63A50C / 0x63A845 enter it on rising edge of veh+0x153C bit0	
 steam-17055427	0x0063C4C0	MechInputController_ShiftHistory_Slot1		likely	edf6-all-forces docs/mech-jump-re.md: vtable 0x17DE020 slot 1; c = (c & 1) << 1, clears +0x20/+0x28/+0x30; called every frame by 0x641800	
