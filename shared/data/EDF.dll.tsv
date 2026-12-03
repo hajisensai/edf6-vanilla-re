@@ -5,6 +5,8 @@ steam-17055427	0x01762068	InitParamBase::vftable	vtable	likely	edf6-all-forces d
 steam-17055427	0x01765A20	kPiOver4	float	likely	edf6-all-forces docs/zoom-re.md: 常量 π/4	
 steam-17055427	0x01765B30	kMouseDeltaCleared	float[4]	likely	edf6-all-forces docs/unlimited-fps-re.md: 0x011831F0 取走鼠标位移后写回的值 {0, 0, 0, 1.0}	
 steam-17055427	0x01768C10	CharacterGhostCamera::vftable	vtable	confirmed	edf6-all-forces docs/zoom-re.md: 关键 RVA 表	
+steam-17055427	0x017A0BC0	PlasmaBullet01::vftable	vtable	confirmed	RTTI PlasmaBullet01, complete object locator 0x01C53828; slot 5 points to 0x0025CCD0.	射弹逐帧更新位于第 5 槽。
+steam-17055427	0x017A1080	PointLight::InitParam::vftable	vtable	confirmed	RTTI PointLight::InitParam, complete object locator 0x01C53DC0; assigned by the timed light factory at 0x002E50C0.	点光源创建参数的虚表。
 steam-17055427	0x017A6C18	DropItemManager_Unit_vftable	vtable	confirmed	edf6-all-forces docs/itembox-re.md: Unit vtable	
 steam-17055427	0x017C4030	AnimationModel::vftable	vtable	confirmed	edf6-all-forces docs/fp-render-re.md: AnimationModel vtable	武器模型即此类
 steam-17055427	0x017C4920	HumanoidWeapon_Basic_vftable	vtable	confirmed	edf6-all-forces docs/gravity-re.md: 构造函数 0x004A52D0 写入	

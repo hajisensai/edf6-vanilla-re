@@ -60,6 +60,8 @@ steam-17055427	0x0020DC10	ConstructBVMExecutor		likely	reverse engineered: edf6-
 steam-17055427	0x0020FF70	MissionScriptBVMImplement::DispatchNative		likely	reverse engineered: BVM dispatcher referenced by the BVM interpreter's adapter	migrated from function-labels.tsv
 steam-17055427	0x002276E0	BVM_CommitStackPointer		likely	reverse engineered: RCX process, RDX new stack pointer; commit at 0x002100C9	migrated from function-labels.tsv
 steam-17055427	0x00228610	Script_SetMoveArea_Alt		confirmed	edf6-all-forces docs/map-edge-re.md: 引用字符串 "SetMoveArea( not found : %ls )"	
+steam-17055427	0x0025C8B0	PlasmaBullet01::SpawnImpactEffects		likely	Vtable slot 5 calls this on the first impact; 0x0025CAF7 passes the scaled radius, RGBA and frame count to the timed light factory.	命中特效和点光源共用射弹颜色。
+steam-17055427	0x0025CCD0	PlasmaBullet01::Update_Slot5		confirmed	RTTI PlasmaBullet01 at 0x017A0BC0 has this entry in slot 5; 0x0025CD0E checks the impact latch before dispatch.	逐帧检查目标或地面命中。
 steam-17055427	0x002B5DA0	IndirectFireControl_Start		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, caller 0x006A8DFB	migrated from function-labels.tsv
 steam-17055427	0x002B87A0	IndirectFireControl_Update		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, caller 0x006A8EC8	migrated from function-labels.tsv
 steam-17055427	0x002C5B60	ShellCase_RB_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
@@ -76,6 +78,7 @@ steam-17055427	0x002C8C80	DropItemManager::NetHandler		likely	edf6-all-forces do
 steam-17055427	0x002CA2A0	DropItemManager::Clear		likely	edf6-all-forces docs/itembox-re.md: 关键 RVA 表	
 steam-17055427	0x002CA350	DropItemManager::Update		likely	edf6-all-forces docs/itembox-re.md: 0x007056CB 调用；夹边，y<-1000 删	
 steam-17055427	0x002CA610	DropItemManager::SpawnBoxes		likely	edf6-all-forces docs/itembox-re.md: 实际生成 N 个箱子	
+steam-17055427	0x002E50C0	Effect_SpawnTimedPointLight		likely	At 0x0025CAF7 the caller supplies duration, size and RGBA; this helper sets the PointLight::InitParam vtable at 0x017A1080 before submitting the light.	点光源初始化半径为传入尺寸的五倍。
 steam-17055427	0x00328280	DeiroiFootParts_Base_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
 steam-17055427	0x0033F480	EDF6_BerserkerBase::ReadFloatByTag		likely	RTTI .?AVEDF6_BerserkerBase@@; vtable 0x017AC4B8 slot 46 (same slot in the Berserker_Middle/TypeA/TypeBommer/TypeGrapple/TypeShooter vtables); returns float field +0x183C	migrated from function-labels.tsv
 steam-17055427	0x00541FF0	GameObject_EnqueueDamage		likely	edf6-all-forces docs/havok-mt-re.md: 伤害入队，用 0x00050BC0 scoped lock	
