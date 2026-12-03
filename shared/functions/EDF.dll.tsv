@@ -88,12 +88,15 @@ steam-17055427	0x00547C30	GameObjectBase_ApplyDamage		likely	edf6-all-forces doc
 steam-17055427	0x00548AE0	GameObject_DeathDrop		likely	edf6-all-forces docs/itembox-re.md: 读 game_object_drop_item	
 steam-17055427	0x00549970	GameObjectBase_HealFollowers		likely	edf6-all-forces docs/itembox-re.md: 递归治疗 +0x550 跟随者	
 steam-17055427	0x0054DDF0	GameObject_LoadCameraSetting		likely	reverse engineered: edf6-all-forces docs/camera-re.md, reads game_object_camera_setting	migrated from function-labels.tsv
+steam-17055427	0x0054ED40	GameObjectBase::BindLocalPlayerInput		likely	Player setup 0x005A51D4 calls this with the player index; 0x0054ED6D stores the input object selected by 0x00077030.	Paired with 0x0054EDB0.
+steam-17055427	0x0054EDB0	GameObjectBase::UnbindLocalPlayerInput		likely	Clears the player index at +0x338 and the input pointer at +0x340; resets the binding at +0x348.	Paired with 0x0054ED40.
 steam-17055427	0x0054EE70	GameObject_SetTeam		likely	edf6-all-forces docs/airstrike-re.md: 写 +0x314/+0x318，登记到 0x020B2978	
 steam-17055427	0x00570650	Soldier_MapInput		likely	edf6-all-forces docs/npc-mobility-re.md: 输入映射（笔记记作 0x00570757，即本函数经 .pdata 链式展开的片段），四份拷贝把输入对象 +0x4C1/+0x4C0 写进 d7B/d7C；scope-accuracy-re.md 同	zoom-re.md: 片段内 0x00570780 处把瞄准增量除以 human+0x1D0
 steam-17055427	0x005763E0	Human_SendVehicleRideEvent		likely	edf6-all-forces docs/all-classes-ride-re.md: 发送 HUMAN_EVENT_VEHICLE_RIDE	
 steam-17055427	0x00591130	Player_CreateOnline		likely	edf6-all-forces docs/loadout-re.md: 联机按记录建人；edf5-online-re.md 同	
 steam-17055427	0x00591410	Player_CreateOffline		likely	edf6-all-forces docs/loadout-re.md: 离线本机建人(slot,transform,mode)	
 steam-17055427	0x00595C80	PlayerSpec_FromGameStatus		likely	edf6-all-forces docs/loadout-re.md: 0x00595CA4 解析到 0x020B2890	
+steam-17055427	0x00596B50	SoldierBase::Think		likely	RTTI slot 7 on SoldierBase 0x017D24D8, Engineer 0x017CF100 and AssultSoldier 0x017CDF28 all resolve to this implementation; edf6-all-forces npcai registers it as Think.	Shared implementation across player and NPC templates.
 steam-17055427	0x0059A780	SoldierBase_RecordSync		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2: System_RecordDraw 在 0x01197950 对 System+0x428 表每项调 vtable 第 3 槽；士兵的第 3 槽先 call 0x005750D0（this+0x860 → 0x006C06A0）	实机：插件在录制调用前写的士兵画面姿态，帧末全被 rec+0xB0 覆盖
 steam-17055427	0x0059ABB0	SoldierBase_OnUpdate		likely	edf6-all-forces docs/itembox-re.md: SoldierBase vtable 第 5 槽，拾取调用点 0x0059B938；zoom-re.md 同	
 steam-17055427	0x0059DE50	Player_PreloadResources		likely	edf6-all-forces docs/loadout-re.md: 读 GameStatus 兵种+武器，提交 0x007A3780	
