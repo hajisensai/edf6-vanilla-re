@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x1530	8	input_controller	ptr	likely	edf6-all-forces docs/mech-jump-re.md: body input controller, vtable 0x17DE020 (base ctor writes it at 0x63563C)	控制器 +0x10 = veh+0x1540 启用开关
+steam-17055427	0x153C	4	body_input_history	u32	likely	edf6-all-forces docs/mech-jump-re.md: bit0 current frame, bit1 previous frame; idle/walk states test the rising edge to enter jump 0x639280	槽 1 每帧左移
+steam-17055427	0x1540	4	input_enabled	u32	likely	edf6-all-forces docs/mech-jump-re.md: controller +0x10 written by slot 3; slot 2 only runs when non-zero and seat 0 has a live occupant	与 VehicleHelicopterBase 的 +0x1540 不同类，勿混用
+steam-17055427	0x16E0	?	state_machine	struct	likely	edf6-all-forces docs/mech-jump-re.md: state change through 0x646E50	
+steam-17055427	0x19A0	4	landed_count	i32	likely	edf6-all-forces docs/mech-jump-re.md: >= 10 counts as standing steady (0x645895)	
+steam-17055427	0x19B0	4	jump_speed	float	likely	edf6-all-forces docs/mech-jump-re.md: vehicle_setup[2][0], read at 0x6476D0; 0 disables the jump	
