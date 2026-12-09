@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0018	8	write_interface_vptr	ptr	confirmed	ctor 0x00DA2020 writes vtable 0x018BC740 (RTTI hknpWorld object offset 0x18)	写接口 this = world+0x18；游戏取法 *(g_SceneManager+0x68)+0x18
+steam-17055427	0x0020	8	read_interface_vptr	ptr	confirmed	ctor 0x00DA2020 writes vtable 0x018BC9C0 (RTTI hknpWorld object offset 0x20)	读接口 this = world+0x20
+steam-17055427	0x0038	8	bodies	ptr	likely	edf6-all-forces docs/map-redesign-re-refute.md: setBodyQuality 取 [iface+0x20]（iface=world+0x18）作 body 数组	hknpBody 步长 0xB0；别把 +0x20 读接口再叠 +0x18
+steam-17055427	0x0178	8	motions	ptr	guess	edf6-all-forces docs/map-redesign-re-havok.md: 0x00E51280 取 [this+0x160]（this=world+0x18），motion 步长 0x80	
+steam-17055427	0x0928	8	motion_properties_library	ptr	guess	edf6-all-forces src/jetprops.cpp: world+0x928	
+steam-17055427	0x0930	8	body_quality_library	ptr	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x00DA2020 在 0x00DA2720 后写 [rbx+0x930]（新建或取 worldCinfo+0x60）	

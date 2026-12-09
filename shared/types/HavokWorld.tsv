@@ -1,0 +1,2 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0058	8	hknp_world	hknpWorld*	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x006ED2D0 / 0x011B1AA0 / 0x011ACA35 都取 [World+0x58]+0x18 作写接口	游戏世界包装 = g_SceneManager+0x10；另一个在 +0x130

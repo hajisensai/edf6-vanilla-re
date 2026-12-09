@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0008	?	stream_target	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01134B10 以 tex+8 注册 HD 流式请求	对象 0x38 字节
+steam-17055427	0x0018	8	gpu_texture	ptr	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110FDB0 复制进材质槽	与 +0x20 组成 std::shared_ptr
+steam-17055427	0x0020	8	gpu_texture_ctrl	ptr	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01110348 lock inc [ctrl+8]	

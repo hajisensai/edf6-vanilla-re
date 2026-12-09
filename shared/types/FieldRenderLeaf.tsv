@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0030	?	render_object	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x011B2400 构造	数据块 = make_shared 0x1A0 块 +0x10，0x0010D929 清零 0x190
+steam-17055427	0x00F8	8	geometry_source	FieldRenderLeaf*	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: draw 0x0010EE90 经此读几何	共享地形时副本指向 donor
+steam-17055427	0x0140	?	vertex_buffer	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0010DAA2 以 leaf+0x140 调 0x0115F970，stride 0x18	顶点 = pos[3] + normal[3]
+steam-17055427	0x0168	24	meshes	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: vector，元素步长 0xA0（0x0010DBF0）	

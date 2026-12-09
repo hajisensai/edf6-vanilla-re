@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0198	4	durability_max	float	guess	edf6-all-forces docs/map-redesign-re-fmbrt.md: 耐久 obj+0x19C/+0x198	
+steam-17055427	0x019C	4	durability	float	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: slot 13 0x001267A0 减 GDI+0x50	
+steam-17055427	0x01C8	8	def	ptr	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 类别 *(obj+0x1C8) ∈ {2,4,5,6} 才扣耐久（0x001268C1）	mapb def

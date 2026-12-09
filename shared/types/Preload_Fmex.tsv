@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x10D8	?	field_render	struct	likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x00152E1A 以 obj+0x10D8 调 0x0010E8B0	
+steam-17055427	0x1200	64	world_matrix	mat4	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x00152EA7 后 r8=obj+0x1200 传给 0x0013F400	
+steam-17055427	0x1240	?	havok_body	MapHavokBody	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x00153EB0 add rcx,0x1240	
