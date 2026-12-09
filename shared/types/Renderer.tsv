@@ -5,3 +5,11 @@ steam-17055427	0x0090	8	swap_chain	IDXGISwapChain*	likely	edf6-all-forces docs/p
 steam-17055427	0x00F0	8	dxgi_adapter	IDXGIAdapter*	guess	edf6-all-forces docs/perf-probe-re.md: 0x0111B65E QI IDXGIDevice 后 GetAdapter 写入；0x0111A64F 在它上面 EnumOutputs 建显示模式列表	设备适配器兼作输出适配器
 steam-17055427	0x00F8	8	dxgi_factory	IDXGIFactory*	guess	edf6-all-forces docs/perf-probe-re.md: 0x0111B420 内对适配器 GetParent 写入	
 steam-17055427	0x29F0	4	context_lock	u32	guess	edf6-all-forces docs/perf-probe-re.md: 0x01631790 lock cmpxchg 取得，失败 Sleep	
+steam-17055427	0x29F4	4	shader_cache_lock	u32	likely	edf6-all-forces docs/loadtime-re.md §1: 0x01161CD0 / 0x01162010 / 0x0115ED70 用 lock cmpxchg 0→-1 取得，每 1024 次 Sleep(1)，xchg 0 释放	
+steam-17055427	0x2A10	8	sampler_cache_count	u64	guess	edf6-all-forces docs/loadtime-re.md §1: 采样器缓存条数	采样器键完整写入
+steam-17055427	0x2A20	8	vs_cache_entries	ptr	likely	edf6-all-forces docs/loadtime-re.md §1: 0x01162010 线性查找的条目数组（0x18 字节一条）	
+steam-17055427	0x2A30	8	vs_cache_count	u64	likely	edf6-all-forces docs/loadtime-re.md §1: 0x01162010 的循环上界	
+steam-17055427	0x2A40	8	ps_cache_entries	ptr	likely	edf6-all-forces docs/loadtime-re.md §1: 0x01161CD0 线性查找的条目数组（0x18 字节一条）	
+steam-17055427	0x2A50	8	ps_cache_count	u64	likely	edf6-all-forces docs/loadtime-re.md §1: 0x01161CD0 的循环上界	
+steam-17055427	0x2A60	8	input_layout_cache_entries	ptr	likely	edf6-all-forces docs/loadtime-re.md §1: 0x0115ED70 线性查找的条目数组（0x28 字节一条）	
+steam-17055427	0x2A70	8	input_layout_cache_count	u64	likely	edf6-all-forces docs/loadtime-re.md §1: 0x0115ED70 的循环上界	
