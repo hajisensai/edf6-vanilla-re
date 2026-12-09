@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0B60	4	explosion_radius	float	likely	0x0025C901 passes this to the impact check; 0x0025C8B0 uses it in the effect and light sizes.	射弹爆炸半径。
+steam-17055427	0x0B80	16	color	float[4]	likely	0x0025C91F copies the four components into the impact effect and 0x0025CAE1 passes their address to the light factory.	命中特效与点光源的 RGBA。
+steam-17055427	0x0F06	1	impact_handled	uint8_t	likely	0x0025CD0E gates the hit branch in the slot-5 frame; both contact paths set the latch before dispatch.	已触发过此次命中。
+steam-17055427	0x0F28	4	explosion_effect_scale	float	likely	0x0025B650 initializes the named effect scale; 0x0025C8B0 multiplies the radius-derived size by this field.	影响视觉尺寸和灯寿命。
