@@ -1,0 +1,2 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0048	?	instance_array_rel_offset	?	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: compound 的 shape+0x48 是 instance 数组的相对偏移，不是 geometry 指针	按 +0x48 的 geometry vtable（高度场 0x018BBB00）判顶层形状时对 compound 永远不匹配；对象总大小 0x110 字节

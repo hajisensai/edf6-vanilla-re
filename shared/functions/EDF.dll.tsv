@@ -62,6 +62,7 @@ steam-17055427	0x0012C2C0	MapObject_CrashModel		likely	edf6-all-forces docs/havo
 steam-17055427	0x00135170	MapObject_CrashModel_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
 steam-17055427	0x001351C0	MapDestruction_GlobalEventHandler		likely	edf6-all-forces docs/havok-mt-re.md: 全局事件类型 0x1B，0x00704FFD 经 0x0011C580 订阅	
 steam-17055427	0x0013F400	MapHavokBody_BuildEntries		guess	edf6-all-forces docs/map-redesign-re-refute.md: 0x00152EA7 调用 rcx=物理数据, rdx=obj+0x1240, r8=obj+0x1200, r9d=filterInfo；按 0x98 步长遍历	文件层位是否在这里被改成 0x11 未核到（refute A-1）
+steam-17055427	0x00142C40	Havok_CompoundShape_BuildFromBodyGroup		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 调 0x00181420 把同一模型的一组 body 形状合成 compound；调用者 0x0013F600	载图时合并同模型多个 body；组内 >=2 个形状走 0x001812D0 建表，否则走 0x00180C80
 steam-17055427	0x001527D0	Preload_Fmex::Preload_Fmex		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 写 vtable 0x0176BF88（RTTI .?AVPreload_Fmex@@）；0x00152E91 调 0x0018DD30 找 <model>.hkt	地图块的 FMB 渲染与碰撞都在这里准备
 steam-17055427	0x00153E50	Preload_Fmex::Dtor_Slot2		likely	edf6-all-forces docs/map-redesign-re-addbody.md: vtable 0x0176BF88 slot 2	地图块卸载
 steam-17055427	0x00153EB0	Preload_Fmex::Attach_Slot0		likely	edf6-all-forces docs/map-redesign-re-refute.md: vtable 0x0176BF88 slot 0；add rcx,0x1240 后 jmp 0x0017DD40	返回后本块 body 已全部建好并加进世界
@@ -69,7 +70,7 @@ steam-17055427	0x0017C9F0	MapHavokBody_ctor		guess	edf6-all-forces src/bigworld.
 steam-17055427	0x0017D2A0	MapHavokBody_CreateEntryBody		likely	edf6-all-forces docs/map-redesign-re-refute.md: desc 在 rsp+0x70，逐字段拷条目 cinfo；0x0017D52F 后 materialId/motionPropertiesId 写 0xFFFF；0x0017D644 call 0x011AC750	flags 与 qualityId 原样照抄文件
 steam-17055427	0x0017DD40	MapHavokBody_AttachAll		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x00153EB0 尾跳到此；对 +0xA8 条目链表逐个回调 0x0017D2A0，最后调 0x0017F3C0	
 steam-17055427	0x0017E720	Havok_Body_IsInWorld		likely	edf6-all-forces docs/gravity-re.md: Body 包装表	
-steam-17055427	0x00181420	Havok_BuildCompoundShapeFromShapeList		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: calls hknpCompoundShape ctor 0x00DC3CF0 (RTTI .?AVhknpCompoundShape@@, vtable 0x018A9860) when the list has more than one shape; called at 0x00142CB1 and 0x0015858A	游戏载入时把一组 body 形状合成 compound；只有一个形状时直接用它
+steam-17055427	0x00181420	Havok_BuildCompoundShapeFromShapeList		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: calls hknpCompoundShape ctor 0x00DC3CF0 (RTTI .?AVhknpCompoundShape@@, vtable 0x018A9860) when the list has more than one shape; called at 0x00142CB1 and 0x0015858A (0x00157580)	游戏载入时把一组 body 形状合成 compound；只有一个形状时直接用它
 steam-17055427	0x00190770	MapPart_OpenArchive		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x001907A9 rdx=r8 路径、rcx=this+0x18，0x001907AC 调 0x00192870	.mad 与 .rab 都经此
 steam-17055427	0x00192870	ResourceArchive_OpenIfExists		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 先判文件存在（0x0019293A），0x00192955 调 0x0110B460(r8=0x02136FF0, r9=0x02139A90)	
 steam-17055427	0x00195D30	WStringMap_Find		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: MSVC std::map<wstring,...>::find，40 个调用者；0x0110F640/0x0110F70F 调它查贴图表	通用函数，不要钩入口
@@ -127,6 +128,7 @@ steam-17055427	0x00542670	GameDamageInfo_ApplyAreaDamage_GdiRadius		likely	edf6-
 steam-17055427	0x00542860	GameDamageInfo_ApplyAreaDamageImpl		likely	edf6-all-forces docs/decoy-blast-re.md: 两个重载共用；球查询+逐目标扣血	
 steam-17055427	0x00543920	GameDamageInfo_ResolveQueuedTargets		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0054301D 调用；对每个目标依次调 vtbl+0x50/+0x48/+0x58（0x00543ACE/0x00543ADE/0x00543AEE）	同步结算范围伤害
 steam-17055427	0x00543DD0	GameDamageInfo_AreaFilter_DoCall		likely	edf6-all-forces docs/decoy-blast-re.md: 过滤 lambda vtable 0x017CD288 的 _Do_call	
+steam-17055427	0x00545670	GameObject_Construct		likely	edf6-all-forces docs/edf41-hector-split-models.md: 在 0x00545ADA 无条件调 0x0054DDF0；EAO ctor 0x005B5FB0 经它构造	带 GameObject 基类的 SGO 都走这里；DemoIndirectFire 的基类构造是 0x00548EF0，不经此函数
 steam-17055427	0x00547870	GameObjectBase_AddHealth		likely	edf6-all-forces docs/itembox-re.md: 加耐久 +0x2F8，夹在 +0x2F0..+0x2F4	名字按功能概括
 steam-17055427	0x00547C30	GameObjectBase_ApplyDamage		likely	edf6-all-forces docs/damage-stats-re.md: 写 +0x2F8 HP，+0x2E8 置死亡	名字按功能概括
 steam-17055427	0x00548AE0	GameObject_DeathDrop		likely	edf6-all-forces docs/itembox-re.md: 读 game_object_drop_item	
@@ -226,11 +228,12 @@ steam-17055427	0x00DAB360	Havok_getBodyProperty		likely	edf6-all-forces docs/gra
 steam-17055427	0x00DAC200	Havok_isBodyValid		likely	edf6-all-forces docs/gravity-re.md: flags&3 且 +0x50==id（读槽 13）	
 steam-17055427	0x00DAE1B0	hknpWorld::removeBodies		confirmed	hknpWorld vtable 0x018BC740 slot 16; timer string "LtRemoveBodies", API command 3	
 steam-17055427	0x00DAF270	Havok_setBodyProperty		likely	edf6-all-forces docs/gravity-re.md: 写槽 45；key0=SceneObject*，0x8001=Body*	
-steam-17055427	0x00DC5760	hknpCompoundShapeEx::AabbOverlaps_Slot1		confirmed	RTTI .?AU?$AabbOverlaps@$00VhknpCollisionQueryCollector@@@hknpCompoundShapeEx@@; vtable 0x018BDC48 slot 1	只对 dispatchType==3 的子形状递归（0x00DC59FB），其余子形状当叶子交出
+steam-17055427	0x00DC3CF0	Havok_CompoundShape_Ctor		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 0x00181420 建 compound 时调用，写 vtable 0x018A9860，对象 0x110 字节	
+steam-17055427	0x00DC5760	hknpCompoundShapeEx::AabbOverlaps_Slot1		confirmed	RTTI .?AU?$AabbOverlaps@$00VhknpCollisionQueryCollector@@@hknpCompoundShapeEx@@; vtable 0x018BDC48 slot 1	只对 dispatchType==3 的子形状递归（0x00DC59FB），其余子形状当叶子交出；孪生函数 0x00DC66A0（在 0x00DC68DC 做同样判断）；instance 布局见 types/hknpCompoundShape_Instance.tsv
 steam-17055427	0x00DD2A80	hknpWorldCinfo::hknpWorldCinfo		likely	edf6-all-forces docs/map-redesign-re-havok.md: 默认 +0x84=1, +0x85=1, +0x86=1, +0xD4=0, +0xD5=0	0x011AD340 建世界时不改这些值
 steam-17055427	0x00DF84C0	Havok_BodyQuality_ctor		likely	edf6-all-forces docs/map-redesign-re-havok.md: quality 库第 i 项在 lib+0x20+0x30*i；priority=i*10, supported=0xFFFFFFFF, requested=0	布局见 shared/types/hknpBodyQuality.tsv
 steam-17055427	0x00E13BA0	Havok_BodyQualityLibrary_Create		likely	edf6-all-forces docs/map-redesign-re-refute.md: 唯一调用点 0x00DA2720（在 0x00DA2020 内）	参数取 worldCinfo+0xD4/+0xD5/+0x84；建 14 个预设
-steam-17055427	0x00E30450	Havok_Shape_ConvertVertexIdsToVertices_NotImplemented		confirmed	string ref "convertVertexIdsToVertices" at 0x00E304F3; int3 at 0x00E30511	未实现断言桩；复合形状被当凸叶处理时会走到这里
+steam-17055427	0x00E30450	Havok_Shape_ConvertVertexIdsToVertices_NotImplemented		confirmed	string ref "convertVertexIdsToVertices" at 0x00E304F3; int3 at 0x00E30511	未实现断言桩；形状函数表 +0x68，三种形状共用；复合形状或高度场被当凸叶处理时会走到这里
 steam-17055427	0x00E4D160	hknpWorld::castRay		confirmed	edf6-all-forces docs/raycast-re.md: hknpWorld vtable 第 54 槽，函数内引用 "TtWorldCastRay" 字符串	
 steam-17055427	0x00E51280	hknpWorld::setBodyQuality		likely	edf6-all-forces docs/map-redesign-re-refute.md: hknpWorld vtable 0x018BC740 slot 37；API command 0x190200；写 body+0x89 后调 0x00E52080、0x00DAA430	rcx=world+0x18, edx=bodyId, r8b=qualityId, r9d=mode
 steam-17055427	0x00E51380	hknpWorld::setBodyShape		likely	edf6-all-forces docs/map-redesign-re-addbody.md: hknpWorld vtable 0x018BC740 slot 34；API command 0x160200；比较 body+0x78，调 0x00DE9630 更新 AABB/质量	rcx=world+0x18, edx=bodyId, r8=hknpShape*
@@ -339,5 +342,6 @@ steam-17055427	0x011E1630	Render_SubmitDraw		likely	edf6-all-forces docs/perf-pr
 steam-17055427	0x011E2120	UmbraCommander_Command		likely	edf6-all-forces docs/umbra-reuse-re.md: vtable 0x01AE5288 槽 1，按命令号分发 Umbra 回调（收集可见实例、遮挡 pass、发 / 取遮挡查询、绘制）	可见实例在同一次 processVisibility 内画掉，不跨帧保留
 steam-17055427	0x011E7E20	asCContext::ExecuteNext		confirmed	upstream source match: AngelScript 2.28.2 as_context.cpp, dispatch 0x011E7E93, caller 0x011E59B3	migrated from function-labels.tsv
 steam-17055427	0x011FD0D0	asGetLibraryVersion		confirmed	upstream source match: AngelScript 2.28.2, returns version string at 0x01AEBC00	migrated from function-labels.tsv
+steam-17055427	0x012DA768	CRT_CxxThrowException_Thunk		likely	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054E350 调它抛 C++ 异常；该地址是经导入表的间接跳转	GameObject_LoadCameraSetting 取不到 camera 键时经它抛异常
 steam-17055427	0x0130FE20	hknpThreadPool::ProcessTaskQueue		likely	edf6-all-forces docs/havok-mt-re.md: pool vtable 第 4 槽，worker 主循环	
 steam-17055427	0x01631790	Renderer_ReadOcclusionQuery		likely	edf6-all-forces docs/perf-probe-re.md: 唯一调用点 0x011E4244（Umbra Commander 结果循环）；取锁 renderer+0x29F0 后经 vt+0xE8 GetData（flags=0），al=已就绪；实机计数 M001 每帧约 11 次、从未未就绪	第 5 参数（栈字节）为等待标志，等待时最多重试 1 s

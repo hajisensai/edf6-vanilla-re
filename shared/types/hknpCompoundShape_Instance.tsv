@@ -1,0 +1,6 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	16	rotation_quat	float4	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: compound 子形状遍历 0x00DC5760 读 +0x00 旋转四元数（0x00DC5B3D）	
+steam-17055427	0x0010	12	translation	float	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: compound 子形状遍历 0x00DC5760 读 +0x10 平移（0x00DC5B2A）	
+steam-17055427	0x001E	1	flags	u8	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: compound 子形状遍历 0x00DC5760 测 0x40=启用（0x00DC5816）、0x08=有缩放（0x00DC5AED）	宽度未核对，只确认这两个位
+steam-17055427	0x0020	?	scale	?	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: compound 子形状遍历 0x00DC5760 读 +0x20 缩放（0x00DC5D6A）	仅 flags 带 0x08 时有效
+steam-17055427	0x0030	8	child_shape_rel_ptr	i64	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: compound 子形状遍历 0x00DC5760 读 +0x30 子形状 i64 相对指针（0x00DC59B3..0x00DC59CA）	相对指针；子形状可以是 hknpHeightFieldShape
