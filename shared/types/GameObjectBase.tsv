@@ -8,4 +8,6 @@ steam-17055427	0x02F4	4	hp_max	float	likely	edf6-all-forces docs/damage-stats-re
 steam-17055427	0x02F8	4	hp	float	likely	edf6-all-forces docs/damage-stats-re.md: 当前 HP，0x00547C30 写	
 steam-17055427	0x0314	4	team	int	likely	edf6-all-forces docs/airstrike-re.md: SetTeam 写 +0x314/+0x318	
 steam-17055427	0x0318	4	team_alt	int	likely	edf6-all-forces docs/airstrike-re.md: SetTeam 同写；swarm-team-re.md 武器取 owner+0x318	
+steam-17055427	0x0338	4	local_player_index	i32	confirmed	0x0054ED52 stores the index used by 0x00077030 to select an input object; 0x0054EDB0 resets it to -1.	Indexes input records with a 0x2D70-byte stride.
+steam-17055427	0x0340	8	local_player_input	ptr	confirmed	0x0054ED6D stores the input pointer selected for the player index, 0x0054EDBA clears it. Engineer reads it at 0x00563DD1.	The RideAi setup also clears this field at 0x0054E83A.
 steam-17055427	0x0394	4	damage_multiplier	float	likely	edf6-all-forces docs/damage-stats-re.md: 受伤倍率	
