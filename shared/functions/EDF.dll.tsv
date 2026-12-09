@@ -69,6 +69,7 @@ steam-17055427	0x0017C9F0	MapHavokBody_ctor		guess	edf6-all-forces src/bigworld.
 steam-17055427	0x0017D2A0	MapHavokBody_CreateEntryBody		likely	edf6-all-forces docs/map-redesign-re-refute.md: desc 在 rsp+0x70，逐字段拷条目 cinfo；0x0017D52F 后 materialId/motionPropertiesId 写 0xFFFF；0x0017D644 call 0x011AC750	flags 与 qualityId 原样照抄文件
 steam-17055427	0x0017DD40	MapHavokBody_AttachAll		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x00153EB0 尾跳到此；对 +0xA8 条目链表逐个回调 0x0017D2A0，最后调 0x0017F3C0	
 steam-17055427	0x0017E720	Havok_Body_IsInWorld		likely	edf6-all-forces docs/gravity-re.md: Body 包装表	
+steam-17055427	0x00181420	Havok_BuildCompoundShapeFromShapeList		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: calls hknpCompoundShape ctor 0x00DC3CF0 (RTTI .?AVhknpCompoundShape@@, vtable 0x018A9860) when the list has more than one shape; called at 0x00142CB1 and 0x0015858A	游戏载入时把一组 body 形状合成 compound；只有一个形状时直接用它
 steam-17055427	0x00190770	MapPart_OpenArchive		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x001907A9 rdx=r8 路径、rcx=this+0x18，0x001907AC 调 0x00192870	.mad 与 .rab 都经此
 steam-17055427	0x00192870	ResourceArchive_OpenIfExists		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 先判文件存在（0x0019293A），0x00192955 调 0x0110B460(r8=0x02136FF0, r9=0x02139A90)	
 steam-17055427	0x00195D30	WStringMap_Find		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: MSVC std::map<wstring,...>::find，40 个调用者；0x0110F640/0x0110F70F 调它查贴图表	通用函数，不要钩入口
@@ -213,6 +214,7 @@ steam-17055427	0x0086B370	HUiChatLambda_Move		likely	RTTI .?AV?$_Func_impl_no_al
 steam-17055427	0x008FD8F0	HUiRoom::Request_ReadyWait		likely	reverse engineered: edf6-all-forces docs/room-start-gate-re.md, callback registration	migrated from function-labels.tsv
 steam-17055427	0x00D929F0	Havok_MakeCollisionFilterInfo	uint32_t __fastcall Havok_MakeCollisionFilterInfo(uint32_t layer, uint32_t group, uint32_t subsystem, uint32_t dontCollide)	likely	edf6-all-forces docs/havok-group-filter-re.md; docs/map-redesign-re-addbody.md: 0x00106120 以 (0x11,0,0,0) 调用得 0x11	bit0-4 layer，bit5-9 subsystem，bit10-14 dont-collide，bit15-30 group
 steam-17055427	0x00D93700	Havok_GroupFilter_IsCollisionEnabled		likely	edf6-all-forces docs/havok-group-filter-re.md: same non-zero group -> sub/dont rule without layer table; otherwise filter+0x24 layer bit table	别名: 组过滤器 isCollisionEnabled
+steam-17055427	0x00D9E510	Havok_ShapeFunctionTable_Init		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: fills 0x100-byte per-shape-type rows of the table read through [0x020F1930] (callers index it by shape type << 8)	形状函数分派表初始化；type 8/11/13 的 +0x68 都是 0x00E30450
 steam-17055427	0x00DA0A10	hknpBodyCinfo::hknpBodyCinfo		likely	edf6-all-forces docs/map-redesign-re-refute.md: cinfo=desc+0x10；+0x08 置 0，+0x16 默认 0xFF，+0x88 默认 0xFFFF	upstream hknpBodyCinfo 默认值一致
 steam-17055427	0x00DA2020	hknpWorld::hknpWorld		confirmed	RTTI .?AVhknpWorld@@: 入口处向 [this]/[this+0x18]/[this+0x20] 写 vtable 0x018BC720/0x018BC740/0x018BC9C0	0x00DA2720 处调 0x00E13BA0 新建 quality 库，或取 worldCinfo+0x60 现成库，写 world+0x930
 steam-17055427	0x00DA5170	hknpWorld::addBodies		confirmed	hknpWorld vtable 0x018BC740 slot 14; timer string "LtAddBodies", API command 1	
@@ -224,14 +226,19 @@ steam-17055427	0x00DAB360	Havok_getBodyProperty		likely	edf6-all-forces docs/gra
 steam-17055427	0x00DAC200	Havok_isBodyValid		likely	edf6-all-forces docs/gravity-re.md: flags&3 且 +0x50==id（读槽 13）	
 steam-17055427	0x00DAE1B0	hknpWorld::removeBodies		confirmed	hknpWorld vtable 0x018BC740 slot 16; timer string "LtRemoveBodies", API command 3	
 steam-17055427	0x00DAF270	Havok_setBodyProperty		likely	edf6-all-forces docs/gravity-re.md: 写槽 45；key0=SceneObject*，0x8001=Body*	
+steam-17055427	0x00DC5760	hknpCompoundShapeEx::AabbOverlaps_Slot1		confirmed	RTTI .?AU?$AabbOverlaps@$00VhknpCollisionQueryCollector@@@hknpCompoundShapeEx@@; vtable 0x018BDC48 slot 1	只对 dispatchType==3 的子形状递归（0x00DC59FB），其余子形状当叶子交出
 steam-17055427	0x00DD2A80	hknpWorldCinfo::hknpWorldCinfo		likely	edf6-all-forces docs/map-redesign-re-havok.md: 默认 +0x84=1, +0x85=1, +0x86=1, +0xD4=0, +0xD5=0	0x011AD340 建世界时不改这些值
 steam-17055427	0x00DF84C0	Havok_BodyQuality_ctor		likely	edf6-all-forces docs/map-redesign-re-havok.md: quality 库第 i 项在 lib+0x20+0x30*i；priority=i*10, supported=0xFFFFFFFF, requested=0	布局见 shared/types/hknpBodyQuality.tsv
 steam-17055427	0x00E13BA0	Havok_BodyQualityLibrary_Create		likely	edf6-all-forces docs/map-redesign-re-refute.md: 唯一调用点 0x00DA2720（在 0x00DA2020 内）	参数取 worldCinfo+0xD4/+0xD5/+0x84；建 14 个预设
+steam-17055427	0x00E30450	Havok_Shape_ConvertVertexIdsToVertices_NotImplemented		confirmed	string ref "convertVertexIdsToVertices" at 0x00E304F3; int3 at 0x00E30511	未实现断言桩；复合形状被当凸叶处理时会走到这里
 steam-17055427	0x00E4D160	hknpWorld::castRay		confirmed	edf6-all-forces docs/raycast-re.md: hknpWorld vtable 第 54 槽，函数内引用 "TtWorldCastRay" 字符串	
 steam-17055427	0x00E51280	hknpWorld::setBodyQuality		likely	edf6-all-forces docs/map-redesign-re-refute.md: hknpWorld vtable 0x018BC740 slot 37；API command 0x190200；写 body+0x89 后调 0x00E52080、0x00DAA430	rcx=world+0x18, edx=bodyId, r8b=qualityId, r9d=mode
 steam-17055427	0x00E51380	hknpWorld::setBodyShape		likely	edf6-all-forces docs/map-redesign-re-addbody.md: hknpWorld vtable 0x018BC740 slot 34；API command 0x160200；比较 body+0x78，调 0x00DE9630 更新 AABB/质量	rcx=world+0x18, edx=bodyId, r8=hknpShape*
+steam-17055427	0x00E549F0	Havok_CollisionDispatchPairTable_Ctor		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: builds the 13x13 per-dispatchType pair table read at 0x00EBCE6D through world+0x518	默认项 0x00E55010 断言
 steam-17055427	0x00E7E570	hknpMultithreadedSimulation::BuildCollideTasks		likely	edf6-all-forces docs/havok-mt-re.md: collide 任务由此构建	
 steam-17055427	0x00E82390	hknpMultithreadedSimulation::BuildSolveTasks		likely	edf6-all-forces docs/havok-mt-re.md: solve 任务由此构建	
+steam-17055427	0x00EABEA0	Havok_ConvexCompositeCollisionCache_Create		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: dispatch pair (2,3) entry; writes detector index 4 (hknpConvexCompositeCollisionDetector) into the cache	
+steam-17055427	0x00EACA50	Havok_SignedDistanceFieldCollisionCache_Create		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: dispatch pair (2,4)/(3,4) entry; writes detector index 6 (hknpSignedDistanceFieldCollisionDetector) into the cache	只看 body 顶层形状的 dispatch
 steam-17055427	0x010AB600	BVM_ExecuteInstruction		likely	reverse engineered: edf6-all-forces docs/edf5-online-re.md, dispatch table 0x010AC49C	migrated from function-labels.tsv
 steam-17055427	0x010FF4E0	Render_DrawMesh		likely	edf6-all-forces docs/perf-probe-re.md: call sites 0x01103FD1, 0x006C30CB; counted live once per mesh (M001 ~180 a frame)	5 个参数
 steam-17055427	0x010FFC50	ResourceLoader_RegisterBuiltins		guess	edf6-all-forces docs/map-redesign-re-rabtex.md: 在注册表 0x021358E8 登记 "MODEL"→0x01107DB0、"TEXTURE"→0x01110E80	
