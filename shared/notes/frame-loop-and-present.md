@@ -23,7 +23,7 @@
 
 - 镜头步进 0x0118DF40 只在 0x011995A6 调用。它是 System_Update 的 tick 循环里每个视口的最后一个调用，排在各对象阶段（系统 vtable 的 +0x38 / +0x30 / +0x20 / +0x40 / +0x28 / +0x48）之后，所以在它之后读到的是这个 tick 的最终状态。镜头的世界矩阵在 cam+0x220（行依次是右、上、前、位置），视野在 +0x24，跟随的士兵在 [cam+0x360]。
 - 渲染录制在 System_Update 开头、tick 步进之前：0x01198FA4 调 0x011978D0，各视口经 0x01197B50 调 0x0118DFF0，用 +0x220 和 +0x24 算视图矩阵。所以 n ≥ 1 帧画的是上一帧末的状态。
-- 骨骼实例（SkeletonInstance）：pose 数组 [inst+0x30] 由 0x01100F10 从骨骼记录（rec+0xB0）整块复制，多数在录制的槽 3 循环里做（见下一节），少数在 tick 里（受击反应）。渲染线程执行绘制命令时直接读这块对象内存。帧末栅栏 0x011A305A 每帧都等渲染线程做完。士兵的身体是 h+0x860 的 AnimationModel，基础实例在 h+0x900；武器各自是独立的模型（weapon+0xF30）。
+- 骨骼实例（SkeletonInstance）：pose 数组 [inst+0x30] 由 0x01100F10 从骨骼记录（rec+0xB0）整块复制，多数在录制的槽 3（OnSyncRender）循环里做（见下文），少数在 tick 里（受击反应）。渲染线程执行绘制命令时直接读这块对象内存。帧末栅栏 0x011A305A 每帧都等渲染线程做完。士兵的身体是 h+0x860 的 AnimationModel，基础实例在 h+0x900；武器各自是独立的模型（weapon+0xF30）。
 - 交换链：0x0111B220 建，调用者是设备初始化 0x0111B77B 和改模式 0x0111C8EC。改模式是重建交换链，不调 ResizeBuffers。描述拷到栈 rsp+0x30 后，在 0x0111B340 调 IDXGIFactory::CreateSwapChain：rcx 是 renderer+0xF8 的工厂，rdx 是设备，r8 是描述，r9 是输出。原版是 blt 模型。Present 在渲染线程 0x01118B45 调用：flags 固定为 0（0x01118B39 的 xor r8d,r8d），SyncInterval 在 xmm0 的第 3 个 dword 里。
 
 ## 帧数为 0 的帧与按调用次数推进的状态（2026-11-24 补充）
@@ -39,7 +39,18 @@
 - 渲染环（renderer 0x02136FF0 +0x28A8）：0x00051D00 预留、0x00051D60 提交、0x00051DB0 发布。0x00051D60 每满 0x100 项自动发布一次并唤醒渲染线程，所以录制的绘制命令边录边交给渲染线程，渲染线程可以和同一帧的 tick 同时执行它们。渲染线程只在执行绘制命令时读 [inst+0x30]（蒙皮调色板 0x011009A0）。
 - 受击反应：消息 0x10000000 由发送方在自己的函数里同步投递（先调目标 vtable 槽 10 做联机预处理，紧接着调槽 9），跑在 tick 主线程。HumanBase 槽 18 0x005717D0 在 0x00571E40 调 0x006BA950，它最后一步 0x01100F10 在 tick 里改写士兵身体的 [inst+0x30]，与渲染线程读这只士兵的绘制竞争（60 帧原版就有）。士兵的录制槽 3（0x006C06A0，[model+0x31C] & 1 时）下一帧会重新复制。
 - 树：MapObject_Trees（vtable 0x0176BB40）的槽 14 / 15 经渲染器 vtable +0x20 走到 0x01100F10，可从伤害消息路径到达（推测）。掉落物 Unit 的槽 1 0x002C8670 静态无调用者。
-- HUD 标记：CharacterGhostCamera 槽 3 0x000F8210 在录制里（0x011979B4，早于投影 0x01197B50）把 cam+0x220..+0x25F 抄到 +0xB00..+0xB3F；槽 5 0x000F7B80 读这份快照投影目标标记。槽 5 由渲染线程执行：Application_Update 在 System_Update 之后的 0x007058B7 调 0x011977F0，经 0x0118E500 往渲染环录 {0x0118D810, cam}，0x0118D810 调镜头槽 5。所以快照被读的时间是本帧 tick 之后、帧末栅栏之前；在投影时改写过 cam+0x220 的插件要同时改写快照，否则标记按改写前的镜头投影。
+- HUD 标记：CharacterGhostCamera 槽 3 0x000F8210（唯一覆写槽 3 的镜头；其余镜头的槽 3 是空函数 0x0118DE80）在录制里（0x011979B4，早于投影 0x01197B50）把 cam+0x220..+0x25F 抄到 +0xB00..+0xB3F，每次清空重填 / 整块覆盖，不按调用次数累加；槽 5 0x000F7B80 读这份快照投影目标标记。槽 5 由渲染线程执行：Application_Update 在 System_Update 之后的 0x007058B7 调 0x011977F0，经 0x0118E500 往渲染环录 {0x0118D810, cam}，0x0118D810 调镜头槽 5。所以快照被读的时间是本帧 tick 之后、帧末栅栏之前；在投影时改写过 cam+0x220 的插件要同时改写快照，否则标记按改写前的镜头投影。
+
+## 0x01100F10 的调用线程与对象槽位（2026-11-30 补充）
+
+- 对象槽位：SceneObject 槽 3 = OnSyncRender（各 `OnSyncRender@<类>` lambda 都建在槽 3 里），录制 0x011978D0 在 0x01197956 按 System+0x428 表调；槽 5 = OnUpdate（SoldierBase 的 OnUpdate lambda 在槽 5 里），tick 在 0x0119940D 按 +0x448 表调；槽 9 = OnMessage（0x0054A530 按 id-0x10000000 分派，消息 0x10000000 进 0x00547C30）。
+- 入表：0x01195F20 System_RegisterObjectTables 按 [obj+0x1A] 的位登记：bit0 → +0x428，bit1 → +0x468（tick 槽 4，0x01199261），bit2 → +0x448，bit3 → +0x488（槽 7，0x01199131）。
+- 0x01198B10 System_Broadcast(msgId, payload) 对 +0x3B0、+0x3D0 两个列表里的每个对象调槽 9，调用者是任务脚本原生函数等。
+- 0x01100F10 的 26 个直接调用点按线程分：
+  - 录制里（渲染线程空闲，无竞争）：子弹、弹壳、LODModelObject、efs::RenderInfo_Model、UI Skin_*、HudPlayer_CrossHair 的槽 3；0x0023F570 EfsBullet::OnSyncRender 经 0x0022F9A0；MissileBullet01::OnSyncRender 里 lambda 经 0x002695F0。
+  - 不涉及已画对象：0x0014EC50（地图加载任务）、0x006BB890（只在各 Factory 的 Create 链里）、0x007F5560（没有任何引用）。
+  - tick 里改写已进录制的对象：0x006BA950 AnimationModel_SetMotionAndWorld 被 0x005717D0 HumanBase 槽 18 在 0x00571E40 有条件调用（身体模型 h+0x860），槽 18 由消息 0x10000000 的处理 0x00547C30 调；已找到的该消息发送者都在 OnUpdate 或消息处理里。0x002C8670 DropItemManager_Unit_PlaceSharedModel（Unit 槽 1）静态无调用者。
+  - 未定：0x00176200 由 TreeSkinningModel 槽 4 调，它的调用者候选是 MapObject_Trees 槽 14 的 0x0014AC58，再往上没找到。
 
 ## 怎么确认的
 

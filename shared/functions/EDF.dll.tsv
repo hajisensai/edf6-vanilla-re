@@ -39,7 +39,7 @@ steam-17055427	0x000E7990	AiCharacter_CopyCorners		likely	edf6-all-forces docs/n
 steam-17055427	0x000E7C80	AiCharacter_Step		likely	edf6-all-forces docs/npc-navmesh-re.md: per-character step from world list (0x705AD0 -> 0xEC1F0 -> 0xF39F0); snapshots +0x50..+0xC8, starts pathfind via 0xE87B0, sets +0x150 from hkaiCharacter+0x90	同步执行在调用 0x705AD0 的线程
 steam-17055427	0x000EBA20	AiWorld_CreateCharacter		likely	edf6-all-forces docs/npc-navmesh-re.md: 0x56E0A0 calls it with aiWorld [0x20B2AB8]; builds ai::Character wrapping hkaiCharacter (+0x250) and navigator (+0x1E0)	
 steam-17055427	0x000F7B80	CharacterGhostCamera_DrawHudMarks		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: CharacterGhostCamera vtable 槽 5；读 +0xB00..+0xB3F 的矩阵快照与 +0xB40 投影目标标记；由渲染线程经 0x0118D810 调	之前误记为槽 2 0x000F7650
-steam-17055427	0x000F8210	CharacterGhostCamera_SnapshotHud		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: vtable 槽 3；开头把 +0x220..+0x25F 抄到 +0xB00..+0xB3F、+0x530 抄到 +0xB40（全模块唯一写者），再重填 +0x5A4 起的标记列表；录制 0x011979B4 调	
+steam-17055427	0x000F8210	CharacterGhostCamera_SnapshotHud		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: vtable 槽 3（唯一覆写槽 3 的镜头）；开头把 +0x220..+0x25F 抄到 +0xB00..+0xB3F、+0x530 抄到 +0xB40（全模块唯一写者），再重填 +0x5A4 起的标记列表；录制 0x011979B4 调	每次清空重填 / 整块覆盖 +0xB00..+0xB40 视图投影快照与 +0x5A4 标记表，不按调用次数累加；早于投影回调
 steam-17055427	0x000F86A0	CharacterGhostCamera::Update		likely	reverse engineered: edf6-all-forces docs/camera-re.md, virtual slot 4	migrated from function-labels.tsv
 steam-17055427	0x000FB9F0	CharacterGhostCamera::UpdateSeatedView		likely	reverse engineered: edf6-all-forces docs/camera-re.md, state 2	migrated from function-labels.tsv
 steam-17055427	0x000FDF00	RayCollector_Reset		likely	edf6-all-forces docs/raycast-re.md: 射线 collector 复位 earlyOut	
@@ -100,6 +100,7 @@ steam-17055427	0x0020DC10	ConstructBVMExecutor		likely	reverse engineered: edf6-
 steam-17055427	0x0020FF70	MissionScriptBVMImplement::DispatchNative		likely	reverse engineered: BVM dispatcher referenced by the BVM interpreter's adapter	migrated from function-labels.tsv
 steam-17055427	0x002276E0	BVM_CommitStackPointer		likely	reverse engineered: RCX process, RDX new stack pointer; commit at 0x002100C9	migrated from function-labels.tsv
 steam-17055427	0x00228610	Script_SetMoveArea_Alt		confirmed	edf6-all-forces docs/map-edge-re.md: 引用字符串 "SetMoveArea( not found : %ls )"	
+steam-17055427	0x0023F570	EfsBullet::OnSyncRender		likely	RTTI .?AVEfsBullet@@ vtable slot 3 (= OnSyncRender, same slot as the OnSyncRender@ lambdas); calls 0x0022F9A0 which ends in 0x01100F10	edf6-all-forces docs/unlimited-fps-re.md §4.3.2
 steam-17055427	0x002B5DA0	IndirectFireControl_Start		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, caller 0x006A8DFB	migrated from function-labels.tsv
 steam-17055427	0x002B87A0	IndirectFireControl_Update		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, caller 0x006A8EC8	migrated from function-labels.tsv
 steam-17055427	0x002C5B60	ShellCase_RB_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
@@ -111,7 +112,7 @@ steam-17055427	0x002C7B10	DropItemManager::NetHostClaim		likely	edf6-all-forces 
 steam-17055427	0x002C7B50	DropItemManager::NetBroadcastConfirm		likely	edf6-all-forces docs/itembox-re.md: 联机广播确认	
 steam-17055427	0x002C7D50	DropItemManager::NetPickupRequest		likely	edf6-all-forces docs/itembox-re.md: 联机拾取请求	
 steam-17055427	0x002C83B0	DropItemManager::UnitInit		likely	edf6-all-forces docs/itembox-re.md: Unit 初始化	
-steam-17055427	0x002C8670	DropItemManager_Unit_PlaceSharedModel		guess	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: Unit vtable 0x017A6C18 槽 1；静态无调用者（vtable 只被构造 / 析构引用，遍历 mgr+0xDE0 的函数里没有对 Unit 槽 1 的调用）	写管理器共用模型槽 mgr+0x20+type*0x370
+steam-17055427	0x002C8670	DropItemManager_Unit_PlaceSharedModel		guess	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: Unit vtable 0x017A6C18 槽 1；经 0x01100B90 将 this+0x70 矩阵写入模型 [this+0xD0] 后调 0x01100F10；静态无调用者（vtable 只被构造 / 析构引用，遍历 mgr+0xDE0 的函数里没有对 Unit 槽 1 的调用）	写管理器共用模型槽 mgr+0x20+type*0x370
 steam-17055427	0x002C8AC0	DropItemManager::Collect		likely	edf6-all-forces docs/itembox-re.md: 拾取；调用点 0x0059B938	
 steam-17055427	0x002C8C80	DropItemManager::NetHandler		likely	edf6-all-forces docs/itembox-re.md: 消息 0 生成/1 请求/2 确认/3 请求掉落	
 steam-17055427	0x002CA2A0	DropItemManager::Clear		likely	edf6-all-forces docs/itembox-re.md: 关键 RVA 表	
@@ -129,11 +130,12 @@ steam-17055427	0x00547870	GameObjectBase_AddHealth		likely	edf6-all-forces docs/
 steam-17055427	0x00547C30	GameObjectBase_ApplyDamage		likely	edf6-all-forces docs/damage-stats-re.md: 写 +0x2F8 HP，+0x2E8 置死亡	名字按功能概括
 steam-17055427	0x00548AE0	GameObject_DeathDrop		likely	edf6-all-forces docs/itembox-re.md: 读 game_object_drop_item	
 steam-17055427	0x00549970	GameObjectBase_HealFollowers		likely	edf6-all-forces docs/itembox-re.md: 递归治疗 +0x550 跟随者	
+steam-17055427	0x0054A530	GameObjectBase::OnMessage		likely	vtable slot 9 shared by many GameObjectBase subclasses; switches on id-0x10000000, case 0 calls 0x00547C30	edf6-all-forces docs/unlimited-fps-re.md §4.3.2
 steam-17055427	0x0054DDF0	GameObject_LoadCameraSetting		likely	reverse engineered: edf6-all-forces docs/camera-re.md, reads game_object_camera_setting	migrated from function-labels.tsv
 steam-17055427	0x0054EE70	GameObject_SetTeam		likely	edf6-all-forces docs/airstrike-re.md: 写 +0x314/+0x318，登记到 0x020B2978	
 steam-17055427	0x0056E0A0	Soldier_CreateNavAgent		likely	edf6-all-forces docs/npc-navmesh-re.md: called from humanoid ctor at 0x56AFE1, stores agent at h+0x850 and control block at h+0x858	
 steam-17055427	0x00570650	Soldier_MapInput		likely	edf6-all-forces docs/npc-mobility-re.md: 输入映射（笔记记作 0x00570757，即本函数经 .pdata 链式展开的片段），四份拷贝把输入对象 +0x4C1/+0x4C0 写进 d7B/d7C；scope-accuracy-re.md 同	zoom-re.md: 片段内 0x00570780 处把瞄准增量除以 human+0x1D0
-steam-17055427	0x005717D0	HumanBase_HitReaction		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: HumanBase vtable 0x017CFD20 槽 18；由消息 0x10000000 → 0x00547C30 → 0x005485F9 调；0x00571E40 调 0x006BA950(h+0x860, [h+0x1420], h+0x60)	士兵类槽 18 0x005985C0 直接调它
+steam-17055427	0x005717D0	HumanBase_HitReaction		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: HumanBase vtable 0x017CFD20 槽 18；由消息 0x10000000 → 0x00547C30 → 0x005485F9 调；0x00571E40 调 0x006BA950(h+0x860, [h+0x1420], h+0x60)	士兵类槽 18 0x005985C0 直接调它；在 tick 里改写士兵画面姿态（R1）
 steam-17055427	0x005763E0	Human_SendVehicleRideEvent		likely	edf6-all-forces docs/all-classes-ride-re.md: 发送 HUMAN_EVENT_VEHICLE_RIDE	
 steam-17055427	0x00584D30	Soldier_RouteStateStep		guess	edf6-all-forces docs/npc-navmesh-re.md: calls 0xE65A0 at 0x584F6D, reads h+0x4A8 / +0x4D0	路线状态函数
 steam-17055427	0x0058F7E0	Soldier_WallSlideJumpStateMachine		likely	edf6-all-forces docs/npc-navmesh-re.md: only caller 0x5A2DDB (MoveAndLook); state at h+0x1CA0, forward ray: open -> jump, blocked -> slide along wall; one step per call	别名: 撞墙状态机；一帧只能调用一次，out.jump 为真时调用方置 h+0xD76
@@ -277,8 +279,10 @@ steam-17055427	0x0118DF40	Camera_Step		likely	edf6-all-forces docs/unlimited-fps
 steam-17055427	0x0118DFF0	SceneCamera_BuildProjection		likely	edf6-all-forces docs/zoom-re.md: 读 cam+0x24 写 cam+0x1A0	
 steam-17055427	0x0118E500	SceneCamera_RecordHud		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: 往渲染环录一条 {0x0118D810, cam}	
 steam-17055427	0x011945E0	Scene_CreateObject		confirmed	edf6-all-forces docs/airstrike-re.md: CreateObject(g,xf,sgo,InitParam)，多处调用点核对；decoy-blast-re.md 同	
+steam-17055427	0x01195F20	System_RegisterObjectTables		guess	tests bits of [obj+0x1A]: bit0 → System+0x428 (record slot 3), bit1 → +0x468, bit2 → +0x448 (tick slot 5), bit3 → +0x488	edf6-all-forces docs/unlimited-fps-re.md §4.3.2
 steam-17055427	0x011977F0	System_RecordViewportHud		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: Application_Update 在 System_Update 之后的 0x007058B7 调；对 4 个视口（sys+0x4D8，步长 0x188）调 0x0118E500	所以镜头槽 5 在渲染线程上、本帧 tick 之后、帧末栅栏之前执行
 steam-17055427	0x011978D0	System_RecordDraw		likely	edf6-all-forces docs/perf-probe-re.md: System_Update calls it once at 0x01198FA4 before the step loop	每帧一次，与步数 n 无关
+steam-17055427	0x01198B10	System_Broadcast		likely	(msgId, payload): calls vtable slot 9 on every object in System+0x3B0 and +0x3D0 lists; callers are mission script natives	edf6-all-forces docs/unlimited-fps-re.md §4.3.2
 steam-17055427	0x01198DA0	System_Update		likely	edf6-all-forces docs/frame-pacing-re.md: 0x00705715 调用，[System+0xCE4]+=n/60	
 steam-17055427	0x011997A0	System_Viewport_BuildTargets		likely	edf6-all-forces docs/scope-pip-re.md §4.1 / §5.4: 视口槽没有相机时不建；矩形或尺寸变了就重建；3 张 G-buffer 与 +0xD0 / +0xF0 颜色用同一份描述（R16G16B16A16_FLOAT，BindFlags 0xA8），深度另用 0x48	颜色目标可以直接当 SRV 采样
 steam-17055427	0x011A2E90	MainLoop_Run		likely	edf6-all-forces docs/perf-probe-re.md: .pdata starts here, called from 0x00703417; the per-frame loop runs in its chained fragments 0x011A2ECA..0x011A3116, one pass a frame: tick wait, steps clamped to 3 at 0x011A2F76, input, update, fence, present	
