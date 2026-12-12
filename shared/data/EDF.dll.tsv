@@ -65,6 +65,7 @@ steam-17055427	0x020B2998	g_MoveArea	void*	likely	edf6-all-forces docs/map-edge-
 steam-17055427	0x020B29A8	g_ResourceManager	void*	likely	edf6-all-forces docs/decoy-blast-re.md: 0x007A3780 的第一参	名字按用途取
 steam-17055427	0x020B29C8	g_TalkManager	void*	likely	edf6-all-forces docs/mission-list-re.md: 任务脚本初始化时写对话进度系数	
 steam-17055427	0x020B2AB8	AiWorld_Global	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: soldier agent creation passes aiWorld [0x20B2AB8] to 0xEBA20	相对镜像的全局指针槽
+steam-17055427	0x020B2BD0	g_CrashModelLivePieces	int	likely	0x0012D08B 加入对象的碎片数，0x0013A3B0 逐片减，0x0012E610 析构回收	活动碎片数
 steam-17055427	0x020B30A0	g_HavokTaskHolder	void*	likely	edf6-all-forces docs/havok-mt-re.md: [G+8]=pool，[G+0x20]=queue	
 steam-17055427	0x020B30E0	g_RagdollManager	void*	likely	edf6-all-forces docs/gravity-re.md: 0x006EED10 登记 ragdoll，容量 256/512	
 steam-17055427	0x02135870	g_ResourceArchiveCache	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110B460 按路径在此查找（0x0110A780，0x0110B4AD）	缓存节点 +0x48 = 目录表对象

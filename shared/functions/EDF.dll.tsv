@@ -43,6 +43,7 @@ steam-17055427	0x000F8210	CharacterGhostCamera_SnapshotHud		likely	edf6-all-forc
 steam-17055427	0x000F86A0	CharacterGhostCamera::Update		likely	reverse engineered: edf6-all-forces docs/camera-re.md, virtual slot 4	migrated from function-labels.tsv
 steam-17055427	0x000FB9F0	CharacterGhostCamera::UpdateSeatedView		likely	reverse engineered: edf6-all-forces docs/camera-re.md, state 2	migrated from function-labels.tsv
 steam-17055427	0x000FDF00	RayCollector_Reset		likely	edf6-all-forces docs/raycast-re.md: 射线 collector 复位 earlyOut	
+steam-17055427	0x001042B0	Camera_ReceiveQuake		likely	接收 0x10000020 的路径在 0x001042B0 用位置差和强度更新 +0x270，见 shared/notes/building-collapse.md	接收者具体类型未定
 steam-17055427	0x00105510	CollisionFilter_ctor		guess	edf6-all-forces src/edf41_hitlayer.h: 层对表 kEdf6Pairs 取自此函数	层 17（地形）与 1,2,3,4,6,7,8,9,10,12,21,22,23,24,27,28 相撞
 steam-17055427	0x001060B0	CollisionFilter_MakeLayer24		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 叶子桩：ecx=24 后尾跳 0x00D929F0	只设 layer，group/subsystem/dont-collide 沿用调用者的 edx/r8/r9
 steam-17055427	0x00106120	CollisionFilter_MakeTerrainLayer17		likely	edf6-all-forces docs/map-redesign-re-refute.md: 叶子桩 0x00106120 清 edx/r8/r9、ecx=0x11 后尾跳 0x00D929F0，0x00152EA7 调用	地形 filterInfo = 0x11
@@ -55,17 +56,27 @@ steam-17055427	0x0010D8A0	FieldRender_CreateLeafGpu		likely	edf6-all-forces docs
 steam-17055427	0x0010E8B0	FieldRender_Initialize		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: Preload_Fmex ctor 0x00152E1A 调用，rcx=obj+0x10D8；校验 'FMB' 魔数与版本 0x110	
 steam-17055427	0x0010EE90	FieldRender_DrawChunk		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0010F8CE call [ctx vtbl+0x60]（DrawIndexed），IndexCount 每帧读 [[mesh+0x28]+0x28]	chunk 渲染对象 slot 1；几何经 leaf+0xF8 读取
 steam-17055427	0x00117F90	Map_Load		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0011842A..0x0011843C 拼地图基名 + ".rab"，0x001184A7 调 0x00190770	同一函数也负责 .mad（bigworld-re）
+steam-17055427	0x00118CD0	Building_QueueCrashModel		likely	0x001434C5 调用，0x00118D79 复制参数，0x00118E3E 起复制世界矩阵	延后构造碎块
 steam-17055427	0x001230A0	MapMgr_Update		likely	edf6-all-forces docs/frame-pacing-re.md: 0x007056BA 调用	
 steam-17055427	0x001267A0	MapObject_Base::ApplyDurabilityDamage_Slot13		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: vtable 0x0176A650 slot 13；耐久 obj+0x19C 减 GDI+0x50	只有 GDI 标志 0x01 或 def 类别 ∈ {2,4,5,6}（0x001268C1）才扣
+steam-17055427	0x00126EF0	MapObject_ShouldCollapse		likely	0x00126F0F 按类别掩码筛选，0x00126F26 读标志，0x00126F34 比较 +0x19C	与扣减耐久区分
 steam-17055427	0x00127160	MapObject_Base::OnDamage_Slot9		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: vtable 0x0176A650 slot 9；0x00127200 附近 call [vtbl+0x68]	由 0x00543920 经 vtbl+0x48 调用
+steam-17055427	0x00127600	MapObject_PlaySoundAt		likely	解析预设 0x007B16F0 后由 0x007B4510 按位置播放，调用点 0x0012CF92	部件破碎音效
 steam-17055427	0x0012C2C0	MapObject_CrashModel		likely	edf6-all-forces docs/havok-group-filter-re.md: takes a group id into obj+0x2B8	
+steam-17055427	0x00134210	CrashModel_OverBudget		likely	edf6-all-forces docs/building-collapse-re.md §2.2：按阶段、距离档、活动计数和更新负载比较阈值	多处分支已内联
 steam-17055427	0x00135170	MapObject_CrashModel_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
 steam-17055427	0x001351C0	MapDestruction_GlobalEventHandler		likely	edf6-all-forces docs/havok-mt-re.md: 全局事件类型 0x1B，0x00704FFD 经 0x0011C580 订阅	
+steam-17055427	0x0013AB80	CrashModel_ApplyInit		likely	0x0013AB8A 从参数 +0x180 读位置，目标对象 +0x310 在 0x0012CF84 取址	声音预设来自 +0x168
+steam-17055427	0x0013C5D0	CrashModel_CopyInit		likely	0x00118D79 调用，0x0013C6C1 与 0x0013C6C8 复制 +0x180 向量	队列持有独立副本
+steam-17055427	0x0013C860	CrashModel_FillInit		likely	0x00141C09 调用，写入接触点、声音预设和摆放位置，见 shared/notes/building-collapse.md	接触点和声音位置分开
 steam-17055427	0x0013F400	MapHavokBody_BuildEntries		guess	edf6-all-forces docs/map-redesign-re-refute.md: 0x00152EA7 调用 rcx=物理数据, rdx=obj+0x1240, r8=obj+0x1200, r9d=filterInfo；按 0x98 步长遍历	文件层位是否在这里被改成 0x11 未核到（refute A-1）
 steam-17055427	0x00142C40	Havok_CompoundShape_BuildFromBodyGroup		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 调 0x00181420 把同一模型的一组 body 形状合成 compound；调用者 0x0013F600	载图时合并同模型多个 body；组内 >=2 个形状走 0x001812D0 建表，否则走 0x00180C80
+steam-17055427	0x001432E0	Building_ReleasePart		likely	0x0014333B 处理种子，0x0014347C 取建筑矩阵，0x001434C5 提交碎块请求	单部件释放
 steam-17055427	0x001527D0	Preload_Fmex::Preload_Fmex		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 写 vtable 0x0176BF88（RTTI .?AVPreload_Fmex@@）；0x00152E91 调 0x0018DD30 找 <model>.hkt	地图块的 FMB 渲染与碰撞都在这里准备
 steam-17055427	0x00153E50	Preload_Fmex::Dtor_Slot2		likely	edf6-all-forces docs/map-redesign-re-addbody.md: vtable 0x0176BF88 slot 2	地图块卸载
 steam-17055427	0x00153EB0	Preload_Fmex::Attach_Slot0		likely	edf6-all-forces docs/map-redesign-re-refute.md: vtable 0x0176BF88 slot 0；add rcx,0x1240 后 jmp 0x0017DD40	返回后本块 body 已全部建好并加进世界
+steam-17055427	0x00158D40	Building_RegisterDrawGroup		likely	edf6-all-forces src/building_structure_data.h：0x00156E40 建记录时按描述符首字节分组，记录 +0x118 为组内索引	组由 0x001594E0 再查
+steam-17055427	0x001594E0	Building_FindDrawGroup		likely	0x001594E0 读取记录 +0x110，按描述符首字节取预加载对象内的三个组之一	与登记使用同一分组
 steam-17055427	0x0017C9F0	MapHavokBody_ctor		guess	edf6-all-forces src/bigworld.cpp: havok_Body 构造，内嵌于 Preload_Fmex+0x1240	
 steam-17055427	0x0017D2A0	MapHavokBody_CreateEntryBody		likely	edf6-all-forces docs/map-redesign-re-refute.md: desc 在 rsp+0x70，逐字段拷条目 cinfo；0x0017D52F 后 materialId/motionPropertiesId 写 0xFFFF；0x0017D644 call 0x011AC750	flags 与 qualityId 原样照抄文件
 steam-17055427	0x0017DD40	MapHavokBody_AttachAll		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x00153EB0 尾跳到此；对 +0xA8 条目链表逐个回调 0x0017D2A0，最后调 0x0017F3C0	
@@ -123,6 +134,7 @@ steam-17055427	0x002CA2A0	DropItemManager::Clear		likely	edf6-all-forces docs/it
 steam-17055427	0x002CA350	DropItemManager::Update		likely	edf6-all-forces docs/itembox-re.md: 0x007056CB 调用；夹边，y<-1000 删	
 steam-17055427	0x002CA610	DropItemManager::SpawnBoxes		likely	edf6-all-forces docs/itembox-re.md: 实际生成 N 个箱子	
 steam-17055427	0x002E50C0	Effect_SpawnTimedPointLight		likely	At 0x0025CAF7 the caller supplies duration, size and RGBA; this helper sets the PointLight::InitParam vtable at 0x017A1080 before submitting the light.	点光源初始化半径为传入尺寸的五倍。
+steam-17055427	0x002E9B30	Effect_EmitQuake		likely	edf6-all-forces docs/building-collapse-re.md §3：比较 0x01768808 后转交 0x00104C00 广播 0x10000020	距离参数不是米数
 steam-17055427	0x00328280	DeiroiFootParts_Base_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
 steam-17055427	0x0033F480	EDF6_BerserkerBase::ReadFloatByTag		likely	RTTI .?AVEDF6_BerserkerBase@@; vtable 0x017AC4B8 slot 46 (same slot in the Berserker_Middle/TypeA/TypeBommer/TypeGrapple/TypeShooter vtables); returns float field +0x183C	migrated from function-labels.tsv
 steam-17055427	0x00541FF0	GameObject_EnqueueDamage		likely	edf6-all-forces docs/havok-mt-re.md: 伤害入队，用 0x00050BC0 scoped lock	
