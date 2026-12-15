@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	set_head	ptr	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): std::set<GameObjectBase*> head (MSVC tree: node left/parent/right at 0/8/0x10, isnil 0x19, value 0x20)	行大小 0x38
+steam-17055427	0x0008	8	set_size	u64	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk):	
+steam-17055427	0x0018	8	relations	ptr	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): int[] relation to every team; 2 = hostile	
+steam-17055427	0x0028	?	relation_count	?	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk):	

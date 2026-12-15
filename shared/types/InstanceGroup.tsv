@@ -1,0 +1,2 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0068	8	representative_body	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: the broadphase hits this body, whose box is the union of all active part boxes (updated by 0x00109B80)	

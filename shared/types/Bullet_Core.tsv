@@ -1,0 +1,8 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x07C8	8	pierce_set	ptr	guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: pierce set read by Bullet_Collector_AddBody	
+steam-17055427	0x0810	4	broadphase_filter_info	u32	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: calcFilterInfo(layer 10); only written at 0x00231F36; not team based	
+steam-17055427	0x0894	4	tablecut_filter_info	u32	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: calcFilterInfo(layer 11); only written at 0x002302D6; not team based	
+steam-17055427	0x0A27	1	explosive_flag_a	u8	guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: tested by 0x00232AA0 for the explosive-bullet team check	
+steam-17055427	0x0A28	1	explosive_flag_b	u8	guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: tested by 0x00232AA0 for the explosive-bullet team check	
+steam-17055427	0x0B80	16	prev_pos	vec4	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: previous step position (sweep from); non-pierce hits set it to hit point + r*normal at 0x002321B0	
+steam-17055427	0x0BE0	4	radius	float	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: sweep box extent	

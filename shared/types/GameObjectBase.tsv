@@ -1,4 +1,5 @@
 build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0090	?	position	float3	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): object position scored by the pick (3D distance)	
 steam-17055427	0x0100	8	sgo_variant	ptr	guess	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054DDF0 读 +0x100 的 SGO 变体来查 game_object_camera_setting	宽度与类型未核对
 steam-17055427	0x0110	2	sgo_type_index	u16	likely	edf6-all-forces docs/edf41-hector-split-models.md: 等于 0xFFFF（无 SGO 数据）时 0x0054DDF0 在 0x0054DE2E 整段跳过	取空值第 0 项时该值为 0xFFFF 会触发异常路径
 steam-17055427	0x02E8	1	dead	u8	likely	edf6-all-forces docs/damage-stats-re.md: HP<=0 置 1；fp-soldier-re.md 同	
@@ -10,4 +11,8 @@ steam-17055427	0x0314	4	team	int	likely	edf6-all-forces docs/airstrike-re.md: Se
 steam-17055427	0x0318	4	team_alt	int	likely	edf6-all-forces docs/airstrike-re.md: SetTeam 同写；swarm-team-re.md 武器取 owner+0x318	
 steam-17055427	0x0338	4	local_player_index	i32	confirmed	0x0054ED52 stores the index used by 0x00077030 to select an input object; 0x0054EDB0 resets it to -1.	Indexes input records with a 0x2D70-byte stride.
 steam-17055427	0x0340	8	local_player_input	ptr	confirmed	0x0054ED6D stores the input pointer selected for the player index, 0x0054EDBA clears it. Engineer reads it at 0x00563DD1.	The RideAi setup also clears this field at 0x0054E83A.
+steam-17055427	0x0380	?	object_flags	u32	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): bit 7 = NoTarget (skipped by the team walk); bit 0x800000 deletes the object when its route ends (npc-ai-design §4.1)	只确认这两位
 steam-17055427	0x0394	4	damage_multiplier	float	likely	edf6-all-forces docs/damage-stats-re.md: 受伤倍率	
+steam-17055427	0x047C	4	target_weight	float	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): multiplies the pick score when the functor weighs	
+steam-17055427	0x04A8	8	ai_route	ptr	likely	edf6-all-forces docs/npc-ai-design.md: §4.1: AiRouteExplorerBase shared_ptr (+0x4B0 control block), same offset on soldiers, vehicles and enemies; scripts wait on it being 0	脚本判据：路线非空 = 受脚本控制
+steam-17055427	0x04B0	8	ai_route_ctrl	ptr	likely	edf6-all-forces docs/npc-ai-design.md: §4.1: shared_ptr control block of ai_route	

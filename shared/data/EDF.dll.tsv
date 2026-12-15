@@ -13,12 +13,18 @@ steam-17055427	0x017A16E8	GrenadeBullet01_MapNoDamage_vftable	vtable	likely	edf6
 steam-17055427	0x017A17E0	GrenadeBullet01_vftable	vtable	likely	edf6-all-forces docs/plugin-bullet-model-re.md: slot 3 = 0x2648F0 writes pose into model at +0x1170 without null check	
 steam-17055427	0x017A1C10	MissileBullet01_vftable	vtable	likely	edf6-all-forces docs/plugin-bullet-model-re.md: slot 3 0x26A810 null-checks model at +0x1340	
 steam-17055427	0x017A6C18	DropItemManager_Unit_vftable	vtable	confirmed	edf6-all-forces docs/itembox-re.md: Unit vtable	
+steam-17055427	0x017C2948	GameObjectBase_PickFunctor_vftable	vtable	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): functor built by 0x0054C4B0; slot 1 = 0x0054A3B0	
 steam-17055427	0x017C4030	AnimationModel::vftable	vtable	confirmed	edf6-all-forces docs/fp-render-re.md: AnimationModel vtable	武器模型即此类
 steam-17055427	0x017C4920	HumanoidWeapon_Basic_vftable	vtable	confirmed	edf6-all-forces docs/gravity-re.md: 构造函数 0x004A52D0 写入	
 steam-17055427	0x017C4B50	HumanoidWeapon_Heavy_vftable	vtable	confirmed	edf6-all-forces docs/gravity-re.md: 构造函数 0x004A5C20 写入	
 steam-17055427	0x017CDBB8	Str_game_object_camera_setting	char[]	likely	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054DDF0 用此字符串作 SGO 键名查找	SGO 键名 game_object_camera_setting
 steam-17055427	0x017CF0B0	Engineer::Factory::vftable	vtable	confirmed	RTTI .?AVFactory@Engineer@@, object offset 0, complete-object locator 0x01C7C6C8; slot 0 points to 0x00563580.	Constructs the Air Raider class.
 steam-17055427	0x017CF100	Engineer::vftable	vtable	confirmed	RTTI .?AVEngineer@@, object offset 0, complete-object locator 0x01C7C7C8; slots 5 and 7 point to 0x00563DC0 and 0x00596B50.	Air Raider primary object vtable.
+steam-17055427	0x017D1F58	AiRouteExplorerEscape_vftable	vtable	likely	edf6-all-forces docs/npc-ai-design.md: §4.1: escape explorer	
+steam-17055427	0x017D24C0	SearchAttackTarget_Functor_vftable	vtable	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): functor used by the soldier own search at 0x0059777B; step 0x00598C50	
+steam-17055427	0x017D68F8	AiRouteExplorerMesh_vftable	vtable	likely	edf6-all-forces docs/npc-ai-design.md: §4.1: mesh explorer	
+steam-17055427	0x017D6940	AiRouteExplorerNavigation_vftable	vtable	likely	edf6-all-forces docs/npc-ai-design.md: §4.1: SetAiRouteNavigate explorer (escort/guide; slows to 0 when ahead of the player)	
+steam-17055427	0x017D6A08	AiRouteExplorerSimple_vftable	vtable	likely	edf6-all-forces docs/npc-ai-design.md: §4.1: SetAiRoute explorer	
 steam-17055427	0x017D8FA0	Vehicle403_Tank_vftable	vtable	confirmed	edf6-all-forces docs/stock-payload-re.md: 403 坦克 vtable	
 steam-17055427	0x017D9458	Vehicle404_Titan_vftable	vtable	confirmed	edf6-all-forces docs/stock-payload-re.md: 404 Titan vtable	
 steam-17055427	0x017D9868	VehicleBase::RideInfo::vftable	vtable	confirmed	edf6-all-forces docs/vehiclefps-0.1.66-re.md: RTTI RideInfo@VehicleBase	座位对象，seat+8 指回载具
@@ -48,6 +54,7 @@ steam-17055427	0x01A3AEF0	kLodNameInfix	wchar_t[6]	likely	edf6-all-forces docs/m
 steam-17055427	0x01A3B0E8	sgm::res::TextureResource::vftable	vtable	confirmed	RTTI .?AUTextureResource@res@sgm@@ complete-object locator 0x01CF5BB8, object offset 0	
 steam-17055427	0x01A3BF98	xgl::ren::StreamResourceManager::vftable	vtable	confirmed	RTTI .?AVStreamResourceManager@ren@xgl@@ complete-object locator 0x01CF66C8, object offset 0	slot 0 = 工作线程 0x01133950
 steam-17055427	0x01A3BFB0	StreamTextureRequest_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01134B10 新建 0x90 字节请求时写入；slot 0 析构 0x01133020，slot 1 读入 0x011334F0，slot 2 替换 0x01133870	无 RTTI
+steam-17055427	0x01AE2B08	xgs::havok::internal::myBroadphaseAABBHitCollector::vftable	vtable	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: slot 6 = addBroadphaseHit 0x011AA760	字段见 types/myBroadphaseAABBHitCollector.tsv
 steam-17055427	0x01AE5288	UmbraCommander_vftable	vtable	likely	edf6-all-forces docs/umbra-reuse-re.md: 槽 1 为 0x011E2120 Umbra 回调分发	
 steam-17055427	0x01F54128	g_SharedRandomSeed	uint64_t	likely	edf6-all-forces docs/unlimited-fps-re.md: 0x00705570 每帧 seed = seed*0x5D588B656C078965 + 0x269EC3，全 EDF.dll 1191 处引用	
 steam-17055427	0x01FEEE20	g_MouseDeltaAccum	16 bytes	likely	edf6-all-forces docs/unlimited-fps-re.md: 窗口线程累加的鼠标位移，0x011831F0 取走	
@@ -67,6 +74,9 @@ steam-17055427	0x020B29C8	g_TalkManager	void*	likely	edf6-all-forces docs/missio
 steam-17055427	0x020B2AB8	AiWorld_Global	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: soldier agent creation passes aiWorld [0x20B2AB8] to 0xEBA20	相对镜像的全局指针槽
 steam-17055427	0x020B30A0	g_HavokTaskHolder	void*	likely	edf6-all-forces docs/havok-mt-re.md: [G+8]=pool，[G+0x20]=queue	
 steam-17055427	0x020B30E0	g_RagdollManager	void*	likely	edf6-all-forces docs/gravity-re.md: 0x006EED10 登记 ragdoll，容量 256/512	
+steam-17055427	0x020B8470	g_HkHardwareInfo	void*	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): hkHardwareInfo singleton (ctor 0x00A06030): +0x18 physical cores, +0x1C threads per core, +0x20 CPU feature bits	Havok worker 数 = +0x18 - 1（0x0118F1A9）
+steam-17055427	0x020BEA00	g_HavokPerThreadTableA	struct[32]	guess	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): stride 0x180 indexed by thread index; capacity 32 by distance to the next referenced address	容量按地址间距推测
+steam-17055427	0x020C43C0	g_HavokPerThreadTableB	struct[32]	guess	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): stride 0xFF0 indexed by thread index; capacity 32 by distance to the next referenced address	容量按地址间距推测
 steam-17055427	0x02135870	g_ResourceArchiveCache	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110B460 按路径在此查找（0x0110A780，0x0110B4AD）	缓存节点 +0x48 = 目录表对象
 steam-17055427	0x021358E8	g_ResourceLoaderRegistry	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 目录名 → 加载函数，0x0110B0CD..0x0110B0D5 取 [node]+0x40	
 steam-17055427	0x021358F8	g_ResourceTableLock	lock	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110AD70 写贴图表槽（经 0x00050BC0）与 0x0110F62F 查表都在此锁内	
@@ -77,3 +87,4 @@ steam-17055427	0x021360C0	g_WheelAccum	int	likely	edf6-all-forces docs/unlimited
 steam-17055427	0x02136FF0	g_Renderer	Renderer	likely	edf6-all-forces docs/frame-pacing-re.md: 0x011A33DF 把它传给 Renderer_InitDevice；+0x80 设备，+0x90 交换链	
 steam-17055427	0x02139A78	g_HudDrawer	void*	likely	edf6-all-forces docs/hud-re.md: 0x000C2FB0(drawer=*(EDF+0x2139A78),...)	
 steam-17055427	0x02139B84	g_UpdateLoadPercent	float	likely	edf6-all-forces docs/unlimited-fps-re.md §4.2: 0x011A3033 每帧写 Update 用时占 60 Hz 一帧的百分比；LOD 裁剪 0x00134210 / 0x00136621 按 200-350 读	
+steam-17055427	0x0213AC78	g_HavokThreadIndexTls	u32	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): TLS slot written by 0x00983010 at Havok worker start (game thread 0, workers 1..N)	

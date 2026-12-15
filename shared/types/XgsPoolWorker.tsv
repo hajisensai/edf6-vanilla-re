@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0028	8	start_event	ptr	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): auto-reset	
+steam-17055427	0x0030	8	done_event	ptr	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): manual-reset	
+steam-17055427	0x0038	1	running	u8	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): 1 while running	
+steam-17055427	0x0040	8	init_callback	ptr	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): called as (0, idx) at start and (1, idx) at exit; null in the stock pools	

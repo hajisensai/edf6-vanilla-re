@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0008	8	workers	ptr	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): worker table, 16 bytes per entry, worker at +8	
+steam-17055427	0x0018	4	worker_count	u32	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): System pool: hardware_concurrency - 1	
+steam-17055427	0x0020	8	jobs	ptr	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): job array of the current batch; 0 between batches	
+steam-17055427	0x0028	4	job_count	u32	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): 0 between batches	
+steam-17055427	0x002C	4	cursor	u32	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): atomic cursor; workers lock xadd one index at a time	
+steam-17055427	0x0030	8	job_fn	ptr	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): fn(arr, first, count); 0 between batches	
