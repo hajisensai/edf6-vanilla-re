@@ -122,4 +122,4 @@ python -B -m unittest discover -s tests
 
 ## 许可
 
-工具代码和 `shared/` 数据采用 MIT 许可，见 [LICENSE](LICENSE)。`edf6re_lib/` 里内置的 CPK / CRILAYLA 解析代码沿用其原始许可（Unlicense，见 `edf6re_lib/LICENSE.edf6-cpk`）。本项目与 SANDLOT、D3 PUBLISHER 无关。
+工具代码和 `shared/` 数据采用 GNU 通用公共许可证第 3 版或任意更新版本（GPL-3.0-or-later），见 [LICENSE](LICENSE)（2026-12-16 之前的版本为 MIT）。`edf6re_lib/` 里内置的 CPK / CRILAYLA 解析代码沿用其原始许可（Unlicense，见 `edf6re_lib/LICENSE.edf6-cpk`）。本项目与 SANDLOT、D3 PUBLISHER 无关。
