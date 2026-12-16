@@ -161,6 +161,6 @@ shared/
 
 ## 8. 许可
 
-工具代码与 `shared/` 数据均按 MIT 许可（见 [LICENSE](LICENSE)）。`edf6re_lib/` 中内置的第三方代码沿用其原许可（如 `edf6re_lib/LICENSE.edf6-cpk`）。提交即表示你同意按上述许可发布你的贡献。
+工具代码与 `shared/` 数据均按 GPL-3.0-or-later 许可（见 [LICENSE](LICENSE)）。`edf6re_lib/` 中内置的第三方代码沿用其原许可（如 `edf6re_lib/LICENSE.edf6-cpk`）。提交即表示你同意按上述许可发布你的贡献。
 
-> Tools and `shared/` data are MIT-licensed; bundled code under `edf6re_lib/` keeps its original license. By contributing you agree to license your contribution under these terms.
+> Tools and `shared/` data are licensed under GPL-3.0-or-later; bundled code under `edf6re_lib/` keeps its original license. By contributing you agree to license your contribution under these terms.
