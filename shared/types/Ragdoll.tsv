@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0078	8	part_records	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: array of part records, stride 0xC0 (see RagdollPart)	
+steam-17055427	0x0088	?	part_count	?	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: record count	
+steam-17055427	0x0110	8	instance_group	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: group created by Ragdoll_BuildInstanceGroup; stored into record+0xB8	

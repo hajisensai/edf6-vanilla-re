@@ -1,0 +1,8 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0020	8	world	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: hknpWorld	
+steam-17055427	0x0028	8	filter	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: world filter, asked at slot 0x30	
+steam-17055427	0x0030	8	from	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: sweep start	
+steam-17055427	0x0038	8	dir	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: pointer to the direction	
+steam-17055427	0x0040	?	length	?	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: sweep length = step displacement	
+steam-17055427	0x0048	?	extent	?	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: box half extent (bullet radius)	
+steam-17055427	0x0050	8	collector	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: xgs collector whose slot 0 is addBody(id = body+0x50)	

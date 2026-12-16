@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0018	4	physical_core_count	u32	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): count of RelationProcessorCore entries; Havok workers = this - 1	
+steam-17055427	0x001C	4	threads_per_core	u32	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run):	
+steam-17055427	0x0020	?	cpu_feature_bits	?	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): only SIMD feature bits are read by the collide/solve graph builders	
