@@ -1,0 +1,6 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x000C	4	hit_count	i32	likely	edf6-all-forces docs/nan148-re.md §3	
+steam-17055427	0x0010	4	nearest_fraction	float	likely	edf6-all-forces docs/nan148-re.md §3	
+steam-17055427	0x0030	16	hit_position	vec4	likely	edf6-all-forces docs/nan148-re.md §3: hknpCollisionResult +0x00 copy	
+steam-17055427	0x0040	16	hit_normal	vec4	likely	edf6-all-forces docs/nan148-re.md §3: hknpCollisionResult +0x10 copy	
+steam-17055427	0x00A0	8	cling_controller	ptr	likely	edf6-all-forces docs/nan148-re.md §3: the Cling controller that started the query	
