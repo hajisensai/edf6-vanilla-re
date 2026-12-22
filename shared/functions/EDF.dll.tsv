@@ -37,6 +37,7 @@ steam-17055427	0x000D7700	GameMode_EnemyDamageScale		likely	edf6-all-forces docs
 steam-17055427	0x000D7B60	GameMode_GetListProgress		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: GS+0x48 / (mission count - 1), 0 when the list has one mission	任务在列表中的相对进度
 steam-17055427	0x000D8130	GameMode_GetArmorCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: reads difficulty GS+0x4C and progress, tail jump 0x000D815B to 0x000E06B0	-1 表示无上限
 steam-17055427	0x000D8850	GameMode_GetWeaponLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: reads difficulty GS+0x4C, calls 0x000D7B60, tail jump 0x000D887B to 0x000E2710	-1 表示无上限；调用方按无符号比较
+steam-17055427	0x000DE250	GameData_ArmorFromPoints		likely	基础值（0x000E3470）加每点增量（0x000E34A0）乘点数，按兵种查表；调用点 0x005A40CB、0x00786BC2、0x00879DF6、0x00879E19	参数：GameDataMgr、兵种、点数
 steam-17055427	0x000E06B0	ModeConfig_ArmorCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1/§4c: reads only cfg+0x18 mode node, member 7 row [difficulty] element 7 (+0x54), interpolated by progress	
 steam-17055427	0x000E2710	ModeConfig_WeaponLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: cfg+0x18 mode node, member 7 row [difficulty] element 6 (+0x48); non-list or negative -> -1; value x25 -> level	
 steam-17055427	0x000E2AD0	GameDataMgr_LoadPackage		likely	edf6-all-forces docs/mission-list-re.md: 填充 mgr+0x130 当前模式对象	
@@ -280,15 +281,21 @@ steam-17055427	0x007D1E50	TextBox_HandleWindowMessage		likely	钩子 0x007D2C40 
 steam-17055427	0x007D2C40	TsfManager_WindowMessageHook		likely	处理 0x10D、0x10E、0x10F、0x281、0x1000、0x1001 六个消息，之后逐个分给已登记的文本框	WM_IME_STARTCOMPOSITION / ENDCOMPOSITION / COMPOSITION 不再交给 DefWindowProcW；WM_IME_SETCONTEXT 的 lParam 清 0
 steam-17055427	0x007DB520	UiSoldierSelect_WriteSoldier		likely	edf6-all-forces docs/loadout-re.md: 写兵种/外观	
 steam-17055427	0x007DD680	UiWeaponSelect_WriteSelected		likely	edf6-all-forces docs/loadout-re.md: 写入选中武器	
+steam-17055427	0x007FA970	ui::HuiLayoutCallback::Draw_Slot02		likely	60 个界面类的 vtable 槽 2 都是它，包括 ui::HUiRoom、ui::HUiLobby、ui::HUiHQArmorLimit	各界面共用的绘制
 steam-17055427	0x00820250	HUiHudDamage::Notify_Slot21		likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: HUiHudDamage 通知槽	
 steam-17055427	0x008202B0	HUiHudDamage::Draw_Slot2		likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: HUiHudDamage 绘制槽	
 steam-17055427	0x0082B4D0	HUiHudRader::Draw_Slot2		likely	edf6-all-forces docs/hud-re.md: HUiHudRader vtable 第 2 槽，取 +0x90 位置画点；vehiclefps-0.1.66-re.md 同	
 steam-17055427	0x0086B370	HUiChatLambda_Move		likely	RTTI .?AV?$_Func_impl_no_alloc@V<lambda_1>@...HUiChat@ui@@...; vtable 0x017FF590 slot 1 = std::_Func_base::_Move (slot 3 _Target_type returns the lambda type descriptor 0x02067050)	migrated from function-labels.tsv; renamed from HUiChatLambda_Copy: MSVC _Func_base slot 0 is _Copy, slot 1 is _Move
+steam-17055427	0x0087A770	HUiHQArmorLimit_Refresh		likely	读 GS+0x6E68 的拥有数和 GS+0x6F88 的使用数更新显示；调用点 0x008794C4、0x0087AF97、0x0087B036、0x0087B0A7	
+steam-17055427	0x0087AF40	HUiHQArmorLimit_OnSetMax		likely	0x00879083 注册为回调；把「自己定了值」字节清 0，使用数写成上限	
+steam-17055427	0x0087B050	HUiHQArmorLimit_OnSliderDecide		likely	0x0087928B 注册为回调；把「自己定了值」字节置 1，使用数写成滑条值	
 steam-17055427	0x008B4280	HUiHQWeaponSelect_Ctor		likely	edf6-all-forces docs/weapon-level-cap-re.md §2/§4b: weapon select screen constructor; 0x008B43F6 jz skips installing the predicate when mode member 8 (online) is 0	
 steam-17055427	0x008BC850	HUiHQWeaponSelect_OverCapPredicate		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: _Func_impl vtable 0x01806918 slot 2; reads GS+0x14FC8 at 0x008BC863 then compares level > 0x000D8850 unsigned at 0x008BC873	
+steam-17055427	0x008EC020	ui::HUiLobby::OnRequest_Equip		likely	HUiLobby 构造在 0x008E3C9A 注册的回调	
 steam-17055427	0x008F2290	HUiRoom_Ctor		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called from HUiRoom factory slot 2; clears GS+0x14FC8 at 0x008F2747	
 steam-17055427	0x008F6B60	HUiRoom_KickConfirmCallback		likely	踢人确认框的回答回调：回答非 0 返回；进 HUiRoom+0xA88 的临界区，锁住目标用户的 weak_ptr，要求 +0x9D4 非 0，再在 0x008F6C55 调 0x012BE770	经转调 0x00904ED0 注册；0x00904ED6 是跳转
 steam-17055427	0x008FB620	HUiRoom_AskKick		likely	弹出踢人确认框，回答交给 0x008F6B60；经 0x00904F73 调用	
+steam-17055427	0x008FC020	ui::HUiRoom::OnRequest_Equipment		likely	HUiRoom_Ctor 在 0x008F2F9B 经 0x00811FC0 注册的回调	
 steam-17055427	0x008FD8F0	HUiRoom::Request_ReadyWait		likely	reverse engineered: edf6-all-forces docs/room-start-gate-re.md, callback registration	migrated from function-labels.tsv
 steam-17055427	0x00901100	HUiRoom_RefreshState		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called from 0x008F4062 and per-frame HUiRoom slot 1 0x008FE240; writes GS+0x14FC8 at 0x009016FF from room property 0x00747420	
 steam-17055427	0x0095B1E0	Weapon_IsOverLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: reads GS+0x14FC8 then 0x000D8850; only callers 0x00885603 / 0x008AD203 (weapon name over-cap colour)	

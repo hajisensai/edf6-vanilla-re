@@ -49,7 +49,9 @@ steam-17055427	0x017E89E8	sandlot_custom::hknpFlipBackfaceCollisionModifier::vft
 steam-17055427	0x017E91E0	Application_vftable_OnWorldStepBegin_slot	code pointer	likely	edf6-all-forces docs/mission-cycle-re.md: Application vtable 槽，指向 0x00705A60	是 vtable 中的一个槽，不是表头
 steam-17055427	0x017F3C40	CTsfManager::vftable	vtable	confirmed	RTTI .?AVCTsfManager@@ complete-object locator 0x01C9E278, object offset 0	只有 1 个槽
 steam-17055427	0x017FC970	HUiHudDamage::vftable	vtable	confirmed	edf6-all-forces docs/vehiclefps-0.1.66-re.md: 类名 HUiHudDamage	
+steam-17055427	0x018005C8	ui::HUiHQArmorLimit::vftable	vtable	confirmed	RTTI .?AVHUiHQArmorLimit@ui@@ complete-object locator 0x01CA7C60, object offset 0	槽 1 = 0x00879E80，槽 5 = 0x00879C00
 steam-17055427	0x01806918	HUiHQWeaponSelect_OverCapPredicate_FuncImpl_vftable	vtable	likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: slot 2 = 0x008BC850	
+steam-17055427	0x01809B88	ui::HUiLobby::vftable	vtable	confirmed	RTTI .?AVHUiLobby@ui@@ complete-object locator 0x01CAE668, object offset 0	槽 1 = 0x008ECBB0，槽 5 = 0x008E7780
 steam-17055427	0x0180AC00	ui::HUiRoom::MemberInfo::vftable	vtable	confirmed	RTTI .?AVMemberInfo@HUiRoom@ui@@ complete-object locator 0x01CAFB20, object offset 0	房间名单里的一名成员
 steam-17055427	0x0180AC40	ui::HUiRoom::vftable	vtable	confirmed	RTTI .?AVHUiRoom@ui@@ complete-object locator 0x01CAFA50, object offset 0	槽 1 = 0x008FDFE0，槽 2 = 0x007FA970，槽 5 = 0x008F7510
 steam-17055427	0x018A9860	Havok_CompoundShape_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 0x00DC3CF0 构造 compound 时写入的 vtable	未核对 RTTI；shape 对象 0x110 字节
