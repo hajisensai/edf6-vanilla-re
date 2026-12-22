@@ -1,4 +1,5 @@
 build	offset	size	name	type	confidence	evidence	notes
 steam-17055427	0x0000	16	orientation	float4	likely	edf6-all-forces docs/nan148-re.md §3: quaternion	
 steam-17055427	0x0010	24	center_of_mass	array	likely	edf6-all-forces docs/nan148-re.md §3: three doubles	
+steam-17055427	0x0048	4	first_body_id	u32	likely	0x00DADB13 读；低 24 位全 1 表示空	
 steam-17055427	0x0060	16	linear_velocity	vec4	likely	edf6-all-forces docs/nan148-re.md §3	

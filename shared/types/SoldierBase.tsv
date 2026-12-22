@@ -2,6 +2,7 @@ build	offset	size	name	type	confidence	evidence	notes
 steam-17055427	0x01D0	4	zoom_factor	float	likely	edf6-all-forces docs/zoom-re.md: 0x0059B209 写 human+0x1D0	
 steam-17055427	0x031C	4	vehicle_mask	u32	likely	edf6-all-forces docs/all-classes-ride-re.md: 取 SGO game_object_vehicle_mask，0x005462D5 写入	
 steam-17055427	0x05D0	4	action_limit_bits	u32	likely	edf6-all-forces docs/fp-soldier-re.md: 动作状态进入时整体写入	
+steam-17055427	0x0680	?	walk_controller	HavokWalkController	likely	0x0056A6C8 构造；0x0056AEEC 建刚体；0x00575BC3 每步更新	
 steam-17055427	0x0711	1	proxy_support_state	u8	likely	edf6-all-forces docs/fp-soldier-re.md: 2=着地，约 20 处比较	
 steam-17055427	0x0810	?	contact_normal	float4	likely	edf6-all-forces docs/npc-navmesh-re.md: contact normal read by the wall state machine 0x58F7E0	
 steam-17055427	0x0850	8	nav_agent	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: ai::Character created by 0x56E0A0; control block (shared_ptr) at +0x858	
@@ -16,6 +17,10 @@ steam-17055427	0x1548	8	riding_vehicle	void*	likely	edf6-all-forces docs/unlimit
 steam-17055427	0x1550	16	vehicle_weak	weak_ptr	likely	edf6-all-forces docs/fp-soldier-re.md: 非 0 且 use count 非 0 即在车上，0x00570D2B	
 steam-17055427	0x1950	8	weapons	void**	likely	edf6-all-forces docs/unlimited-fps-re.md: 武器指针数组，个数在 +0x1960；每把武器的 AnimationModel 在 weapon+0xF30	
 steam-17055427	0x1960	4	weapon_count	i32	likely	edf6-all-forces docs/unlimited-fps-re.md: 与 +0x1950 的数组一起读	
+steam-17055427	0x1970	8	weapon_groups	ptr	likely	0x0058F402 按序号查武器组	步长 0x150，个数在 +0x1980
+steam-17055427	0x1980	8	weapon_group_count	u64	likely	0x0058F3E4 作循环上界	
+steam-17055427	0x1A00	8	backpack_records	SoldierBackpackRecord*	likely	0x0058F545 / 0x0058F6EC 遍历	步长 0x20，个数在 +0x1A10
+steam-17055427	0x1A10	8	backpack_record_count	u64	likely	0x0058F54C 与 +0x1A00 的数组一起读	
 steam-17055427	0x1CA0	4	wall_state	i32	likely	edf6-all-forces docs/npc-navmesh-re.md: 0x58F7E0 state: 1 slide, 2 jump	
 steam-17055427	0x1CA4	4	wall_counter	i32	likely	edf6-all-forces docs/npc-navmesh-re.md: 0x58F7E0 frame counter, about 60 frames slide or 120 jump	
 steam-17055427	0x1CB0	?	wall_slide_dir	float4	likely	edf6-all-forces docs/npc-navmesh-re.md: slide direction of 0x58F7E0	
