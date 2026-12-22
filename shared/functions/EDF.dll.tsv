@@ -234,7 +234,19 @@ steam-17055427	0x007865A0	OnlineSession_UpdateLevelCapFlag		likely	edf6-all-forc
 steam-17055427	0x0078E9A0	MissionSync_PackEquipment		likely	edf6-all-forces docs/loadout-re.md: 打包本机装备记录	
 steam-17055427	0x007A1DE0	ResourceWorker_LoadFile		likely	edf6-all-forces docs/loadtime-re.md §2: 只有 3 个调用点 0x007A3E26 / 0x007A255B / 0x007A284B，rcx=工作线程对象、rdx=路径 wstring；插件包装计时后实机每个资源文件进一次	第 3、4 参：资源类型与组；路径 wstring 容量 ≤7 时内联
 steam-17055427	0x007A3780	ResourceMgr_Preload		likely	edf6-all-forces docs/decoy-blast-re.md: Preload(*(img+0x020B29A8),path,2,-1)，调用点 0x0059DF21	
+steam-17055427	0x007A8A20	SoundHandle_IsPlaying		likely	按句柄 +8 的实例查是否仍在放；GunBattery2 更新 0x006D51C0 只在它为假时起循环音	
+steam-17055427	0x007A8A50	SoundInstance_IsPlaying		likely	每帧更新 0x007AF3E0 逐实例调用	
+steam-17055427	0x007A8B00	SoundHandle_Release		likely	0x007A8CD0 停止后调它放开实例；另有 0x007A8739、0x007A8990	
+steam-17055427	0x007A8BF0	SoundHandle_SetPitch		likely	写实例 +0x28 并置脏；0x007AED70 把该值换算成音分	1.0 为原音高
+steam-17055427	0x007A8C20	SoundHandle_SetPosition		likely	写实例 +0x40 的 vec4 并置脏	
+steam-17055427	0x007A8C70	SoundHandle_SetVolume		likely	写实例 +0x2C 并置脏	
+steam-17055427	0x007A8CD0	SoundHandle_Stop		likely	第二参数是淡出帧数：不大于 0 经 0x007A8E30 立即停；否则实例 +0x30 = 2、+0x34 = 帧数 / 60 秒；最后 0x007A8B00 放开句柄	调用后句柄即为空，淡出由每帧更新完成
+steam-17055427	0x007A8D60	SoundInstance_StepFade		likely	0x007AF3E0 每帧调用；推进 +0x34 剩余时间和 +0x38 系数	
+steam-17055427	0x007A8E30	SoundInstance_StopNow		likely	0x007A8CD0 在帧数不大于 0 时调用	
+steam-17055427	0x007AED70	Sound_ApplyInstanceParams		likely	0x007AF3E0 对脏实例调用；音高 v 先乘 0.5 并夹到 0..1，再线性映射到 -1200..+1200 音分	v = 1.0 对应 0 音分，可用范围 0..2
+steam-17055427	0x007AF3E0	SoundSystem_Update		likely	唯一调用者 0x00705957；逐实例推进淡变、查播放状态、提交变化的参数	
 steam-17055427	0x007B3010	Sound_SmoothVolume	void(void* sound, float dt)	likely	edf6-all-forces docs/unlimited-fps-re.md §4.2: +0x3C 每次逼近目标 0.1、+0xD8 每次加 0.01，经 0x007AED10 写音量；+0x30/+0x34 按 dt 倒数	按调用次数推进；唯一调用点 0x00705946
+steam-17055427	0x007B4510	SePreset_Play		likely	第一参数是音效预设，第二参数是位置，第三参数接收 SoundHandle；预设 +0x20 为空时直接返回；经 0x007AA8C0 起播	
 steam-17055427	0x007D0910	TsfManager_RegisterTextBox		likely	唯一调用者 0x007D428E；按需建 CTsfManager 单例，经 0x01184680 登记消息钩子，用 SendMessageW（IAT 0x01755F40）给窗口发消息 0x1000 并等待	文本框打开时走这里
 steam-17055427	0x007D0B50	TsfManager_InitThread		likely	唯一调用者 0x007D2CC7，在收到消息 0x1000 之后	初始化文本服务
 steam-17055427	0x007D1E50	TextBox_HandleWindowMessage		likely	钩子 0x007D2C40 对 CTsfManager +0x60..+0x68 的每个文本框在 0x007D2D02 调它	0x007D1EA2 会调 0x01183160

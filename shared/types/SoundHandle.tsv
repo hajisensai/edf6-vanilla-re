@@ -1,0 +1,2 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0008	8	instance	SoundInstance*	likely	0x007A8A20、0x007A8BF0、0x007A8C20、0x007A8C70、0x007A8CD0 都从这里取实例	空表示没有声音
