@@ -10,6 +10,9 @@ steam-17055427	0x0176BF88	Preload_Fmex::vftable	vtable	confirmed	RTTI .?AVPreloa
 steam-17055427	0x0178BAA0	kMapEffectProgramTable	struct[4]	likely	唯一引用 0x0015D56B；每条 0x20 字节：名字、输入布局、元素数、参数数据	顺序：g_map_effect_particle_lighting、g_map_effect_ext_line_lighting、g_map_effect_yaxis_lighting、g_map_grass
 steam-17055427	0x0178FB78	map::LeafRenderer::Leave::vftable	vtable	confirmed	RTTI .?AVLeave@LeafRenderer@map@@ complete-object locator 0x01C45498, object offset 0	槽 2 = 0x0016CB10
 steam-17055427	0x0178FBA0	map::LeafRenderer::Billboard::vftable	vtable	confirmed	RTTI .?AVBillboard@LeafRenderer@map@@ complete-object locator 0x01C45518, object offset 0	槽 2 = 0x0016C890
+steam-17055427	0x0178FEC8	MapTreeMgr::TreeBlock::vftable	vtable	confirmed	RTTI .?AVTreeBlock@MapTreeMgr@@ complete-object locator 0x01C45E78, object offset 0	槽 2 = 0x00176C80
+steam-17055427	0x0178FF1C	kTreeBlockVisibleRange	float	likely	值为 1050.0；0x00176C80 传给 0x0010A370 作最远距离	
+steam-17055427	0x0178FF60	TreeRenderer_Billboard::vftable	vtable	confirmed	RTTI .?AVTreeRenderer_Billboard@@ complete-object locator 0x01C45F80, object offset 0	槽 1 = 0x00178BE0，槽 5 = 0x00179680
 steam-17055427	0x017A0BC0	PlasmaBullet01::vftable	vtable	confirmed	RTTI PlasmaBullet01, complete object locator 0x01C53828; slot 5 points to 0x0025CCD0.	射弹逐帧更新位于第 5 槽。
 steam-17055427	0x017A1080	PointLight::InitParam::vftable	vtable	confirmed	RTTI PointLight::InitParam, complete object locator 0x01C53DC0; assigned by the timed light factory at 0x002E50C0.	点光源创建参数的虚表。
 steam-17055427	0x017A16E8	GrenadeBullet01_MapNoDamage_vftable	vtable	likely	edf6-all-forces docs/plugin-bullet-model-re.md: shares slot 3 0x2648F0 with GrenadeBullet01	
