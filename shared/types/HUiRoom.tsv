@@ -1,0 +1,8 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0900	8	members_data	shared_ptr<ui::HUiRoom::MemberInfo>*	likely	构造 0x008F240D 清零、0x008F25F4 分配；读取 0x00901962、0x009039A2	每项 16 字节
+steam-17055427	0x0908	8	members_capacity	u64	likely	0x008F25F4 与 4 比较后分配 0x40 字节，0x008F272E 写 4	
+steam-17055427	0x0910	8	members_count	u64	likely	0x00903995 用它做下标上限	
+steam-17055427	0x09D0	4	ready_state	int	likely	RoomReadyState（0x0073D0D0 在此构造）的 +0；开始就绪后写 3（0x0073DD74、0x0073E82D）	
+steam-17055427	0x09D4	1	ready_not_locked	bool	likely	置 1：0x0073D194、0x0073D2D9、0x0073E3A1；清 0：0x0073E828、0x0073DD6F；0x008F6B60 踢人前要求非 0	还没锁定出击；与是不是房主无关
+steam-17055427	0x0A88	40	room_lock	CRITICAL_SECTION	likely	踢人回调 0x008F6BD5 经 0x00050BC0 进入；大小按 CRITICAL_SECTION 推断，正好接到 +0xAB0	
+steam-17055427	0x0AB0	8	last_kick_ticks	i64	likely	0x008F6B60 踢人后写 _Xtime_get_ticks 的返回值	

@@ -38,6 +38,8 @@ steam-17055427	0x017E89E8	sandlot_custom::hknpFlipBackfaceCollisionModifier::vft
 steam-17055427	0x017E91E0	Application_vftable_OnWorldStepBegin_slot	code pointer	likely	edf6-all-forces docs/mission-cycle-re.md: Application vtable 槽，指向 0x00705A60	是 vtable 中的一个槽，不是表头
 steam-17055427	0x017FC970	HUiHudDamage::vftable	vtable	confirmed	edf6-all-forces docs/vehiclefps-0.1.66-re.md: 类名 HUiHudDamage	
 steam-17055427	0x01806918	HUiHQWeaponSelect_OverCapPredicate_FuncImpl_vftable	vtable	likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: slot 2 = 0x008BC850	
+steam-17055427	0x0180AC00	ui::HUiRoom::MemberInfo::vftable	vtable	confirmed	RTTI .?AVMemberInfo@HUiRoom@ui@@ complete-object locator 0x01CAFB20, object offset 0	房间名单里的一名成员
+steam-17055427	0x0180AC40	ui::HUiRoom::vftable	vtable	confirmed	RTTI .?AVHUiRoom@ui@@ complete-object locator 0x01CAFA50, object offset 0	槽 1 = 0x008FDFE0，槽 2 = 0x007FA970，槽 5 = 0x008F7510
 steam-17055427	0x018A9860	Havok_CompoundShape_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 0x00DC3CF0 构造 compound 时写入的 vtable	未核对 RTTI；shape 对象 0x110 字节
 steam-17055427	0x018BBB00	Havok_HeightFieldShape_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: 高度场 shape+0x48 指向的 geometry vtable；转储里该形状 type 13	按 geometry vtable 匹配高度场；未核对 RTTI
 steam-17055427	0x018BBB58	hknpCompressedMeshShape::vftable	vtable	confirmed	RTTI .?AVhknpCompressedMeshShape@@ complete-object locator 0x01CD7088, object offset 0	地形碰撞块的 shape 类型

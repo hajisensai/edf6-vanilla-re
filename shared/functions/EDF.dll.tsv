@@ -218,9 +218,12 @@ steam-17055427	0x0070E330	Script_FreeResourceGroup		confirmed	edf6-all-forces do
 steam-17055427	0x0070F0B0	Script_Mission		likely	edf6-all-forces docs/mission-cycle-re.md: 首次调用时加载 mission.bvm	
 steam-17055427	0x0070FAF0	Script_SetUsedWeapon		likely	edf6-all-forces docs/loadout-re.md: 任务脚本 SetUsedWeapon()	
 steam-17055427	0x0070FE00	Script_SystemReset		confirmed	edf6-all-forces docs/mission-cycle-re.md: 声明字符串 0x017EA990，0x0071C246 取地址注册	
+steam-17055427	0x0073D0D0	RoomReadyState_Ctor		likely	唯一调用点 0x008F2503（HUiRoom_Ctor，this = HUiRoom+0x9D0）；0x0073D194 把 +4 置 1	房间就绪握手对象
+steam-17055427	0x0073D2B0	RoomReadyState_Cancel		likely	+4 为 0 时直接返回；0x0073D2D9 把 +4 置 1，原因写进 +0x30，state 清 0，调 +0x70 / +0xB0 两个回调；调用点 0x0073E5FE、0x0073E8B1、0x0073E8C8、0x0073E9E2、0x008FBA9F、0x008FDBCB	第二参数是取消原因
 steam-17055427	0x0073D960	RoomReadyState_Update		likely	reverse engineered: edf6-all-forces docs/room-start-gate-re.md, HUiRoom update at 0x008FE3D9	migrated from function-labels.tsv
 steam-17055427	0x00744AB0	RoomMember_WeaponOverCapFlags		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: reads GS+0x14FC8 at 0x0074564B, over-cap mark for the member's 6 weapons; called from 0x007468C0	
 steam-17055427	0x00747380	RoomMember_WeaponOverCap		guess	edf6-all-forces docs/weapon-level-cap-re.md §4a: same comparison as 0x00744AB0, reads GS+0x14FC8 at 0x0074739E; no direct caller	
+steam-17055427	0x00747710	LobbyMember_SetLocalAttribute		likely	就绪握手在 0x0073D328、0x0073D882、0x0073E0CF、0x0073E808 用它写本机成员属性	按调用处的行为起名
 steam-17055427	0x00772560	UniqueKeyHolder_OnHavokBegin_Lambda		likely	edf6-all-forces docs/havok-mt-re.md: 订阅者表	
 steam-17055427	0x007813A0	NetRegister_BulletDerived		likely	edf6-all-forces docs/online-re.md: 诱饵 0x002A1560 调用，remoteOwned 由调用者给	
 steam-17055427	0x00781630	NetRegister_Enemy		likely	edf6-all-forces docs/online-re.md: 敌人/生物类十余处调用	
@@ -241,6 +244,8 @@ steam-17055427	0x0086B370	HUiChatLambda_Move		likely	RTTI .?AV?$_Func_impl_no_al
 steam-17055427	0x008B4280	HUiHQWeaponSelect_Ctor		likely	edf6-all-forces docs/weapon-level-cap-re.md §2/§4b: weapon select screen constructor; 0x008B43F6 jz skips installing the predicate when mode member 8 (online) is 0	
 steam-17055427	0x008BC850	HUiHQWeaponSelect_OverCapPredicate		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: _Func_impl vtable 0x01806918 slot 2; reads GS+0x14FC8 at 0x008BC863 then compares level > 0x000D8850 unsigned at 0x008BC873	
 steam-17055427	0x008F2290	HUiRoom_Ctor		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called from HUiRoom factory slot 2; clears GS+0x14FC8 at 0x008F2747	
+steam-17055427	0x008F6B60	HUiRoom_KickConfirmCallback		likely	踢人确认框的回答回调：回答非 0 返回；进 HUiRoom+0xA88 的临界区，锁住目标用户的 weak_ptr，要求 +0x9D4 非 0，再在 0x008F6C55 调 0x012BE770	经转调 0x00904ED0 注册；0x00904ED6 是跳转
+steam-17055427	0x008FB620	HUiRoom_AskKick		likely	弹出踢人确认框，回答交给 0x008F6B60；经 0x00904F73 调用	
 steam-17055427	0x008FD8F0	HUiRoom::Request_ReadyWait		likely	reverse engineered: edf6-all-forces docs/room-start-gate-re.md, callback registration	migrated from function-labels.tsv
 steam-17055427	0x00901100	HUiRoom_RefreshState		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called from 0x008F4062 and per-frame HUiRoom slot 1 0x008FE240; writes GS+0x14FC8 at 0x009016FF from room property 0x00747420	
 steam-17055427	0x0095B1E0	Weapon_IsOverLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: reads GS+0x14FC8 then 0x000D8850; only callers 0x00885603 / 0x008AD203 (weapon name over-cap colour)	
@@ -387,6 +392,14 @@ steam-17055427	0x011E1630	Render_SubmitDraw		likely	edf6-all-forces docs/perf-pr
 steam-17055427	0x011E2120	UmbraCommander_Command		likely	edf6-all-forces docs/umbra-reuse-re.md: vtable 0x01AE5288 槽 1，按命令号分发 Umbra 回调（收集可见实例、遮挡 pass、发 / 取遮挡查询、绘制）	可见实例在同一次 processVisibility 内画掉，不跨帧保留
 steam-17055427	0x011E7E20	asCContext::ExecuteNext		confirmed	upstream source match: AngelScript 2.28.2 as_context.cpp, dispatch 0x011E7E93, caller 0x011E59B3	migrated from function-labels.tsv
 steam-17055427	0x011FD0D0	asGetLibraryVersion		confirmed	upstream source match: AngelScript 2.28.2, returns version string at 0x01AEBC00	migrated from function-labels.tsv
+steam-17055427	0x012AC260	LobbyUser_SetOwnerFlag		likely	按 bool 置 / 清用户 +0x10 的 bit2（值 4）；0x012B8CC0 对旧房主清、对新房主置	
+steam-17055427	0x012AC6F0	LobbyUser_IsOwner		likely	读用户 +0x10 的 bit2（值 4）	
+steam-17055427	0x012B8CC0	Lobby_SetOwnerRecord		likely	清旧房主的 bit2，给新用户置位，写回成员集合 +0x28 / +0x30；函数内没有 EOS 调用；调用点 0x012BE1E2、0x012BF3EF	只更新本地的房主记录，不是转让请求；真正的转让调 EOS_Lobby_PromoteMember，见 0x012C0451、0x012C1B8E
+steam-17055427	0x012B9F70	Lobby_OnKickMemberComplete		likely	0x012BE822 把它作为完成回调传给 EOS_Lobby_KickMember	
+steam-17055427	0x012BCEF0	Lobby_GetOwner		likely	锁成员集合 lobby+0x160 的 +0x28 / +0x30 weak_ptr，返回 shared_ptr（0x012BCF06、0x012BCF33）	房主已不在时返回空
+steam-17055427	0x012BCF50	Lobby_GetLocalUser		likely	复制成员集合 lobby+0x160 的 +0x18 / +0x20 shared_ptr	
+steam-17055427	0x012BE580	Lobby_IsLocalOwner		likely	比较本机用户与房主；0x012BE770 开头用它把关	
+steam-17055427	0x012BE770	Lobby_KickMember		confirmed	经 IAT 0x01755210 调导入函数 EOS_Lobby_KickMember，目标取用户 +0x18（0x012BE7E1）；调用点 0x008F6C55、0x012BEDF3、0x012C0568、0x012C1478	本机不是房主时静默返回，不报错
 steam-17055427	0x012DA768	CRT_CxxThrowException_Thunk		likely	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054E350 调它抛 C++ 异常；该地址是经导入表的间接跳转	GameObject_LoadCameraSetting 取不到 camera 键时经它抛异常
 steam-17055427	0x0130FE20	hknpThreadPool::ProcessTaskQueue		likely	edf6-all-forces docs/havok-mt-re.md: pool vtable 第 4 槽，worker 主循环	
 steam-17055427	0x01631790	Renderer_ReadOcclusionQuery		likely	edf6-all-forces docs/perf-probe-re.md: 唯一调用点 0x011E4244（Umbra Commander 结果循环）；取锁 renderer+0x29F0 后经 vt+0xE8 GetData（flags=0），al=已就绪；实机计数 M001 每帧约 11 次、从未未就绪	第 5 参数（栈字节）为等待标志，等待时最多重试 1 s
