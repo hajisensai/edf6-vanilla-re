@@ -75,6 +75,12 @@ steam-17055427	0x00142C40	Havok_CompoundShape_BuildFromBodyGroup		likely	edf6-al
 steam-17055427	0x001527D0	Preload_Fmex::Preload_Fmex		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 写 vtable 0x0176BF88（RTTI .?AVPreload_Fmex@@）；0x00152E91 调 0x0018DD30 找 <model>.hkt	地图块的 FMB 渲染与碰撞都在这里准备
 steam-17055427	0x00153E50	Preload_Fmex::Dtor_Slot2		likely	edf6-all-forces docs/map-redesign-re-addbody.md: vtable 0x0176BF88 slot 2	地图块卸载
 steam-17055427	0x00153EB0	Preload_Fmex::Attach_Slot0		likely	edf6-all-forces docs/map-redesign-re-refute.md: vtable 0x0176BF88 slot 0；add rcx,0x1240 后 jmp 0x0017DD40	返回后本块 body 已全部建好并加进世界
+steam-17055427	0x0015D240	MapEffectPrograms_Ctor		likely	唯一调用者 0x0016E27E；循环 0x0015D59C 按表 0x0178BAA0 装 4 个着色程序，每个 0x100 字节，从 +0x28 起	对象 0x480 字节
+steam-17055427	0x0015D6C0	MapEffectPrograms_LoadProgram		likely	唯一调用者 0x0015D59C；按表项的名字经 0x01149100 取着色器资源	
+steam-17055427	0x0015ECC0	MapEffectPrograms_DrawParticleLighting		likely	0x0015ED94 取 +0x28 的程序，即第 0 条 g_map_effect_particle_lighting；调用点 0x0015D085、0x0016CCA7、0x0016CE42	
+steam-17055427	0x0015EF90	MapEffectPrograms_DrawYAxisLighting		likely	0x0015F064 取 +0x228 的程序，即第 2 条 g_map_effect_yaxis_lighting；调用点 0x0016CA36、0x0016CD9A	
+steam-17055427	0x0016C890	map::LeafRenderer::Billboard::Draw_Slot02		likely	vtable 0x0178FBA0 槽 2；0x0016CA36 调 0x0015EF90	每个元素 0xA0 字节
+steam-17055427	0x0016CB10	map::LeafRenderer::Leave::Draw_Slot02		likely	vtable 0x0178FB78 槽 2；0x0016CCA7、0x0016CE42 调 0x0015ECC0，0x0016CD9A 调 0x0015EF90	每个元素 0xA8 字节
 steam-17055427	0x0017C9F0	MapHavokBody_ctor		guess	edf6-all-forces src/bigworld.cpp: havok_Body 构造，内嵌于 Preload_Fmex+0x1240	
 steam-17055427	0x0017D2A0	MapHavokBody_CreateEntryBody		likely	edf6-all-forces docs/map-redesign-re-refute.md: desc 在 rsp+0x70，逐字段拷条目 cinfo；0x0017D52F 后 materialId/motionPropertiesId 写 0xFFFF；0x0017D644 call 0x011AC750	flags 与 qualityId 原样照抄文件
 steam-17055427	0x0017DD40	MapHavokBody_AttachAll		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x00153EB0 尾跳到此；对 +0xA8 条目链表逐个回调 0x0017D2A0，最后调 0x0017F3C0	
@@ -334,6 +340,7 @@ steam-17055427	0x01133C50	StreamResourceManager_GetArchiveRecord		likely	edf6-al
 steam-17055427	0x01133FC0	StreamResourceManager_SetPaused		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110B527 以 1、0x0110B644 以 0 调用，改 +0x34 暂停计数	
 steam-17055427	0x01134B10	StreamResourceManager_QueueTextureRequest		likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x01134CCF 调 0x00071230，0x01134CD7 cmp eax,-1，-1 时返回 false 不排请求	HD 成员缺失时 lod 贴图照常使用
 steam-17055427	0x0113F520	Gpu_CreateBuffer		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0113F53C..0x0113F54F 调 [device_wrapper+0x80] 的 vtable+0x18（ID3D11Device::CreateBuffer）	
+steam-17055427	0x01149100	ShaderResource_LoadByName		likely	0x0015D6C0 传着色程序名；另有 0x002D0E73、0x002DA8B7、0x006C3BA8、0x007CA309	
 steam-17055427	0x0115ED70	Renderer_GetInputLayout		likely	edf6-all-forces docs/loadtime-re.md §1: 在 renderer+0x29F4 锁下线性比较 renderer+0x2A60 的 0x28 字节条目（键在 +8，8 个 dword），未命中则创建并追加；0x0115EDD0 复制元素的名字指针	缓存从不删除条目
 steam-17055427	0x0115F3D0	Renderer_GetInputLayout_Alt		guess	edf6-all-forces docs/loadtime-re.md §1: 另一个输入布局查找入口，0x0115F42E 调 0x01117AD0 建键，查同一缓存	
 steam-17055427	0x0115F970	Gpu_CreateVertexBuffer		likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x0115F9B1..0x0115F9BC ByteWidth=stride×count, Usage=DEFAULT, BindFlags=1, CPUAccessFlags=0	
