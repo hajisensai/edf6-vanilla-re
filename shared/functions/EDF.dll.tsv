@@ -235,6 +235,10 @@ steam-17055427	0x0078E9A0	MissionSync_PackEquipment		likely	edf6-all-forces docs
 steam-17055427	0x007A1DE0	ResourceWorker_LoadFile		likely	edf6-all-forces docs/loadtime-re.md §2: 只有 3 个调用点 0x007A3E26 / 0x007A255B / 0x007A284B，rcx=工作线程对象、rdx=路径 wstring；插件包装计时后实机每个资源文件进一次	第 3、4 参：资源类型与组；路径 wstring 容量 ≤7 时内联
 steam-17055427	0x007A3780	ResourceMgr_Preload		likely	edf6-all-forces docs/decoy-blast-re.md: Preload(*(img+0x020B29A8),path,2,-1)，调用点 0x0059DF21	
 steam-17055427	0x007B3010	Sound_SmoothVolume	void(void* sound, float dt)	likely	edf6-all-forces docs/unlimited-fps-re.md §4.2: +0x3C 每次逼近目标 0.1、+0xD8 每次加 0.01，经 0x007AED10 写音量；+0x30/+0x34 按 dt 倒数	按调用次数推进；唯一调用点 0x00705946
+steam-17055427	0x007D0910	TsfManager_RegisterTextBox		likely	唯一调用者 0x007D428E；按需建 CTsfManager 单例，经 0x01184680 登记消息钩子，用 SendMessageW（IAT 0x01755F40）给窗口发消息 0x1000 并等待	文本框打开时走这里
+steam-17055427	0x007D0B50	TsfManager_InitThread		likely	唯一调用者 0x007D2CC7，在收到消息 0x1000 之后	初始化文本服务
+steam-17055427	0x007D1E50	TextBox_HandleWindowMessage		likely	钩子 0x007D2C40 对 CTsfManager +0x60..+0x68 的每个文本框在 0x007D2D02 调它	0x007D1EA2 会调 0x01183160
+steam-17055427	0x007D2C40	TsfManager_WindowMessageHook		likely	处理 0x10D、0x10E、0x10F、0x281、0x1000、0x1001 六个消息，之后逐个分给已登记的文本框	WM_IME_STARTCOMPOSITION / ENDCOMPOSITION / COMPOSITION 不再交给 DefWindowProcW；WM_IME_SETCONTEXT 的 lParam 清 0
 steam-17055427	0x007DB520	UiSoldierSelect_WriteSoldier		likely	edf6-all-forces docs/loadout-re.md: 写兵种/外观	
 steam-17055427	0x007DD680	UiWeaponSelect_WriteSelected		likely	edf6-all-forces docs/loadout-re.md: 写入选中武器	
 steam-17055427	0x00820250	HUiHudDamage::Notify_Slot21		likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: HUiHudDamage 通知槽	
@@ -327,8 +331,12 @@ steam-17055427	0x01162010	Renderer_GetVertexShader		likely	edf6-all-forces docs/
 steam-17055427	0x01182A00	ActionSource_Set		likely	edf6-all-forces docs/unlimited-fps-re.md: 写动作源 +0x48 值 / +0x4C 按住；0x01188738 / 0x01188756 写鼠标 X / Y	
 steam-17055427	0x01182A10	Input_SampleFrame		likely	edf6-all-forces docs/perf-probe-re.md: main loop 0x011A2FF3, once a frame after the tick wait, before Application_Update (0x00705530)	帧锚点
 steam-17055427	0x01182BC0	ActionWrapper_Update		likely	edf6-all-forces docs/unlimited-fps-re.md: 清 +0x11/+0x12/+0x13 边沿后按源的变化重设，长按重复倒数减 n；全 EDF.dll 154 处调用	
+steam-17055427	0x01183160	MainWindow_SetImeEnabled		likely	对主窗口 0x021360A8 用 ImmAssociateContext 接回或摘掉保存的上下文，并写 0x021360BA；调用点 0x007D1EA2、0x007D2C8C（传 0）、0x007D2CBB（传 1）	
 steam-17055427	0x011831F0	Input_TakeMouseDelta		likely	edf6-all-forces docs/unlimited-fps-re.md: 0x01188479 调用，dl=1 时拷出 0x01FEEE20 的 16 字节并重置为 0x01765B30	
 steam-17055427	0x011832D0	Input_TakeWheel		likely	edf6-all-forces docs/unlimited-fps-re.md: 0x01188480 调用，cl=1 时返回并清零 0x021360C0	
+steam-17055427	0x011832F0	MainWindow_GetActiveHandle		likely	副窗口句柄 0x021360B0 非空时返回它，否则返回主窗口 0x021360A8	
+steam-17055427	0x01183470	MainWindow_Create		likely	唯一调用者 0x011844E3；0x011837AB 取 IME 上下文存进 0x02135FF8，0x011837C0 用 ImmAssociateContext 传空摘掉	建窗后主窗口默认没有输入法
+steam-17055427	0x01184680	MainWindow_SetMessageHook		likely	写全局 0x02135FF0；调用点 0x007D061B、0x007D06FF、0x007D09FF	
 steam-17055427	0x0118A1B0	GameObject_Destroy		likely	edf6-all-forces docs/aircraft-re.md: 幂等；注销 0x020B2958 中的 shared_ptr	名字按功能概括
 steam-17055427	0x0118A3E0	SceneObject_ClearFlagBits		likely	edf6-all-forces docs/plugin-bullet-model-re.md: clears the bits in the argument of obj+0x1A	
 steam-17055427	0x0118A4B0	SceneObject_RequestUpdateList		likely	edf6-all-forces docs/plugin-bullet-model-re.md: sets obj+0x1A bit0, putting it on scene manager list +0x420 (vtable slot 3 called per frame)	别名: 0x118A4B0 置位

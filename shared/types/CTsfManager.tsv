@@ -1,0 +1,8 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	vftable	void*	confirmed	RTTI .?AVCTsfManager@@，vtable 0x017F3C40	对象共 0xB8 字节
+steam-17055427	0x0008	8	text_service	IUnknown*	likely	CoCreateInstance（IAT 0x01756760）的结果	具体接口未核
+steam-17055427	0x0010	8	event_sink	void*	likely	自建的 0x28 字节回调对象，带 3 个 vtable	
+steam-17055427	0x0018	4	ref_count	int	likely	单例的引用计数	
+steam-17055427	0x0060	8	textboxes_begin	void**	likely	0x007D2C40 从这里遍历到 +0x68	
+steam-17055427	0x0068	8	textboxes_end	void**	likely	同上	
+steam-17055427	0x0070	8	textboxes_capacity_end	void**	likely	0x007D0910 追加前与 +0x68 比较	
