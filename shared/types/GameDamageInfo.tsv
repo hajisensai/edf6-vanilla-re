@@ -7,3 +7,5 @@ steam-17055427	0x0050	4	damage	float	likely	edf6-all-forces docs/damage-stats-re
 steam-17055427	0x0054	4	hit_size	float	likely	edf6-all-forces docs/decoy-blast-re.md §1.2	
 steam-17055427	0x0058	4	area_radius	float	likely	edf6-all-forces docs/decoy-blast-re.md: 半径取 GDI+0x58	
 steam-17055427	0x0060	2	flags	u16	likely	edf6-all-forces docs/decoy-blast-re.md §1.2: 写入点	位含义 guess：0x02 爆炸弹，0x01 破坏建筑，0x04 强制破坏，0x20 不做敌我过滤；0x00542B67 另查 0x1000
+steam-17055427	0x0078	8	hit_records	void*	likely	0x00343B3C 取起点；每条 0x30 字节（0x00343B45、0x00343B49）	记录 +0x10 是法线
+steam-17055427	0x0088	8	hit_record_count	u64	likely	0x00343B10 用它算终点	宽度按读取处推断

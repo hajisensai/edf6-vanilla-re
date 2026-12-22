@@ -143,8 +143,13 @@ steam-17055427	0x002CA350	DropItemManager::Update		likely	edf6-all-forces docs/i
 steam-17055427	0x002CA610	DropItemManager::SpawnBoxes		likely	edf6-all-forces docs/itembox-re.md: 实际生成 N 个箱子	
 steam-17055427	0x002E50C0	Effect_SpawnTimedPointLight		likely	At 0x0025CAF7 the caller supplies duration, size and RGBA; this helper sets the PointLight::InitParam vtable at 0x017A1080 before submitting the light.	点光源初始化半径为传入尺寸的五倍。
 steam-17055427	0x0030C0F0	GameObjectBase_GetTargetRaw		likely	锁 +0x518 / +0x520 的 weak_ptr，取出指针后立刻放掉强引用	返回裸指针，跨帧保存不安全
+steam-17055427	0x00317410	BasicAnimationCharacter::OnDamaged_Slot18		likely	BasicAnimationCharacter vtable 槽 18，另有 25 个类沿用；0x005485F9 经 vtable+0x90 调用	
+steam-17055427	0x00317B20	BasicAnimationCharacter::Update_Slot05		likely	BasicAnimationCharacter vtable 槽 5，多个子类在自己的更新里直接调它；参数 +4 为 0 或 this+0xE48 为 2 时才重建骨架	
 steam-17055427	0x00328280	DeiroiFootParts_Base_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
+steam-17055427	0x0033EE40	EDF6_BerserkerBase::HitBlood_Slot45		likely	EDF6_BerserkerBase 及 6 个子类 vtable 的槽 45；大小 = 伤害 / 最大生命 × 50，夹到 0.25..1，再乘 +0x1848 或 +0x184C	受击血雾
 steam-17055427	0x0033F480	EDF6_BerserkerBase::ReadFloatByTag		likely	RTTI .?AVEDF6_BerserkerBase@@; vtable 0x017AC4B8 slot 46 (same slot in the Berserker_Middle/TypeA/TypeBommer/TypeGrapple/TypeShooter vtables); returns float field +0x183C	migrated from function-labels.tsv
+steam-17055427	0x0033F4A0	EDF6_BerserkerBase::DeathEffects_Slot48		likely	EDF6_BerserkerBase 及 6 个子类 vtable 的槽 48；声音、血和三处随机爆炸（0x002E1090），最后 0x002E5BB0	死亡表现
+steam-17055427	0x00343B10	EDF6_BerserkerBase::OnDamaged_Slot18		likely	EDF6_BerserkerBase 等 6 个类 vtable 的槽 18；先调 0x0053E670，已死亡时再处理命中记录	
 steam-17055427	0x0043AE30	GiantSpider_SetState		guess	edf6-all-forces docs/nan148-re.md §3: switches the state machine at obj+0x1CF0	
 steam-17055427	0x0043BC10	GiantSpider_State_BodyFollowsBone		guess	edf6-all-forces docs/nan148-re.md §3: state that pins the rigid body to bone *(obj+0x1D30)+0xE0	
 steam-17055427	0x0043CAF0	GiantSpider_State_Fall		guess	edf6-all-forces docs/nan148-re.md §3: falling state	
@@ -156,6 +161,7 @@ steam-17055427	0x004D1A10	MovingFortress_Battery::Update_Slot05		likely	vtable 0
 steam-17055427	0x004D1FD0	MovingFortress_Battery::OnUpdateAttackTarget		confirmed	函数内 0x004D1FE9 使用的回调 vtable 0x017C7610，其 RTTI 名是 EnumNearAndAimRangeObjectCallback，并写明定义在 MovingFortress_Battery::OnUpdateAttackTarget 里	三个要塞武器类 vtable 的槽 14；初始最近距离为 float 最大值，按队伍（+0x314）经 0x005E0F20 枚举；返回 GameObjectBase*
 steam-17055427	0x004D4E40	MovingFortress_Battery_AimStep		likely	唯一调用点 0x004D1BFE；取目标的锁定点，写目标朝向和转速；没有按目标速度算提前量	
 steam-17055427	0x004DB4E0	MovingFortress_PartsBase_CanAttack		likely	调用点 0x004C75A8、0x004D1BE9、0x004D47B0、0x004D491A、0x004D9B09、0x004D9D04；要锁得住 +0x5C8 / +0x5D0 的对象才继续判断	
+steam-17055427	0x0053E670	WalkingEnemyBase::OnDamaged_Slot18		likely	WalkingEnemyBase vtable 槽 18；GDI+0x60 没有 0x40 时把 +0x16E4 写成 10，再跳 0x00317410	
 steam-17055427	0x00541FF0	GameObject_EnqueueDamage		likely	edf6-all-forces docs/havok-mt-re.md: 伤害入队，用 0x00050BC0 scoped lock	
 steam-17055427	0x00542490	GameDamageInfo_ApplyAreaDamage		likely	edf6-all-forces docs/decoy-blast-re.md: 带半径参数的重载	
 steam-17055427	0x00542670	GameDamageInfo_ApplyAreaDamage_GdiRadius		likely	edf6-all-forces docs/decoy-blast-re.md: 半径取 GDI+0x58 的重载	
