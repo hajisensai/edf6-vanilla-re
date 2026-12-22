@@ -1,0 +1,15 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	16	loop_sound	SoundHandle	likely	0x006D56E7 只在不响时起播；0x006D5458 每帧跟随第一个炮口	
+steam-17055427	0x0030	4	burst_count	int	likely	0x006D51C0 开火时抄到 +0x2E0	
+steam-17055427	0x0038	4	burst_interval_frames	int	likely	0x006D51C0 每发后抄到 +0x2E4	
+steam-17055427	0x0130	1	is_loop	bool	likely	0x006D51C0 据此选循环音或逐发音	
+steam-17055427	0x0131	1	is_one_shot	bool	likely	与 +0x132 一起决定整轮只响一次	
+steam-17055427	0x0132	1	one_shot_played	bool	likely	0x006D51C0 响过后置位	
+steam-17055427	0x0140	4	charge_frames	int	likely	0x006D51C0 蓄力开始时抄到 +0x2E8	
+steam-17055427	0x0278	8	muzzles	void*	likely	每条 0xD0 字节，+0xA0 是位置	
+steam-17055427	0x0288	8	muzzle_count	u64	likely	0x006D51C0 的遍历上限	
+steam-17055427	0x02B0	16	owner_weak	weak_ptr	likely	0x006D51C0 锁定后查主人 +0x2E8 的死亡标志	
+steam-17055427	0x02C0	4	state_flags	u32	likely	bit0 = 请求开火；主人死亡时清掉	其余位未查
+steam-17055427	0x02E0	4	shots_left	int	likely	0x006D51C0 每发减 1	
+steam-17055427	0x02E4	4	interval_countdown	int	likely	0x006D51C0 每帧递减	
+steam-17055427	0x02E8	4	charge_countdown	int	likely	0x006D51C0 每帧递减	

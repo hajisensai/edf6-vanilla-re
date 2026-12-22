@@ -14,6 +14,7 @@ steam-17055427	0x00051D00	RenderRing_Reserve		likely	edf6-all-forces docs/unlimi
 steam-17055427	0x00051D60	RenderRing_Commit		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: 提交一项；每满 0x100 项自动发布一次（原子加 [ring+0x44] 后唤醒 [ring+8]）	录制的绘制命令因此边录边流给渲染线程
 steam-17055427	0x00051DB0	RenderRing_Publish		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: 发布已提交的项给渲染线程	
 steam-17055427	0x00051E90	RenderRing_Take		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: 渲染线程取命令参数（0x0118D810 开头用它和 0x00051F00 取镜头）	
+steam-17055427	0x000640D0	Quat_Slerp		likely	四元数球面插值，点积为负时取反走短弧；调用者很多，如 0x004D1CD6	
 steam-17055427	0x00071230	Archive_FindMemberIndex		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01134CCF 调用，-1 时 0x01134CD7 走失败分支	在档案排序索引里二分，逐 UTF-16 码元比较，区分大小写
 steam-17055427	0x00073970	CpkContentFileReader_Create		likely	edf6-all-forces docs/sync-load-re.md: stores vtables 0x0175F1F8 / 0x0175F210 (RTTI sgs::fs::CpkContentFileReader); written to 0x02005540 at 0x00073EC1	returns the object +0x18
 steam-17055427	0x00074970	sgs::fs::CpkContentFileReader::Open_Slot1		likely	edf6-all-forces docs/sync-load-re.md: vtable 0x0175F210 slot 1; copies the path, starts the read thread (0x0003E5A0)	
@@ -141,12 +142,20 @@ steam-17055427	0x002CA2A0	DropItemManager::Clear		likely	edf6-all-forces docs/it
 steam-17055427	0x002CA350	DropItemManager::Update		likely	edf6-all-forces docs/itembox-re.md: 0x007056CB 调用；夹边，y<-1000 删	
 steam-17055427	0x002CA610	DropItemManager::SpawnBoxes		likely	edf6-all-forces docs/itembox-re.md: 实际生成 N 个箱子	
 steam-17055427	0x002E50C0	Effect_SpawnTimedPointLight		likely	At 0x0025CAF7 the caller supplies duration, size and RGBA; this helper sets the PointLight::InitParam vtable at 0x017A1080 before submitting the light.	点光源初始化半径为传入尺寸的五倍。
+steam-17055427	0x0030C0F0	GameObjectBase_GetTargetRaw		likely	锁 +0x518 / +0x520 的 weak_ptr，取出指针后立刻放掉强引用	返回裸指针，跨帧保存不安全
 steam-17055427	0x00328280	DeiroiFootParts_Base_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
 steam-17055427	0x0033F480	EDF6_BerserkerBase::ReadFloatByTag		likely	RTTI .?AVEDF6_BerserkerBase@@; vtable 0x017AC4B8 slot 46 (same slot in the Berserker_Middle/TypeA/TypeBommer/TypeGrapple/TypeShooter vtables); returns float field +0x183C	migrated from function-labels.tsv
 steam-17055427	0x0043AE30	GiantSpider_SetState		guess	edf6-all-forces docs/nan148-re.md §3: switches the state machine at obj+0x1CF0	
 steam-17055427	0x0043BC10	GiantSpider_State_BodyFollowsBone		guess	edf6-all-forces docs/nan148-re.md §3: state that pins the rigid body to bone *(obj+0x1D30)+0xE0	
 steam-17055427	0x0043CAF0	GiantSpider_State_Fall		guess	edf6-all-forces docs/nan148-re.md §3: falling state	
 steam-17055427	0x0043CCC0	GiantSpider_State_YawOnly		guess	edf6-all-forces docs/nan148-re.md §3: state that rebuilds the matrix from yaw only	
+steam-17055427	0x004C7C50	MovingFortress_PlayGait		likely	唯一调用者 0x004C86A4	
+steam-17055427	0x004C85A0	MovingFortress_ApplyRemoteGait		likely	只在 this+0x128 的 bit0 置位（网络副本）时执行，按 +0x1AAD..+0x1AB0 播放收到的步态	调用点 0x004CB145、0x004CB215、0x004CB278、0x004CB357、0x004CB3AA
+steam-17055427	0x004D0FC0	MovingFortress_Battery_ClampDirection		likely	调用点 0x004D1563、0x004D51BD；限制炮口方向；0x004D1563 在找目标回调 0x004D1400 里，0x004D51BD 在瞄准里	
+steam-17055427	0x004D1A10	MovingFortress_Battery::Update_Slot05		likely	vtable 0x017C7268 槽 5；依次调 0x004DB4E0、0x004D4E40、0x000640D0，在 0x004D1E42 写骨架根矩阵	
+steam-17055427	0x004D1FD0	MovingFortress_Battery::OnUpdateAttackTarget		confirmed	函数内 0x004D1FE9 使用的回调 vtable 0x017C7610，其 RTTI 名是 EnumNearAndAimRangeObjectCallback，并写明定义在 MovingFortress_Battery::OnUpdateAttackTarget 里	三个要塞武器类 vtable 的槽 14；初始最近距离为 float 最大值，按队伍（+0x314）经 0x005E0F20 枚举；返回 GameObjectBase*
+steam-17055427	0x004D4E40	MovingFortress_Battery_AimStep		likely	唯一调用点 0x004D1BFE；取目标的锁定点，写目标朝向和转速；没有按目标速度算提前量	
+steam-17055427	0x004DB4E0	MovingFortress_PartsBase_CanAttack		likely	调用点 0x004C75A8、0x004D1BE9、0x004D47B0、0x004D491A、0x004D9B09、0x004D9D04；要锁得住 +0x5C8 / +0x5D0 的对象才继续判断	
 steam-17055427	0x00541FF0	GameObject_EnqueueDamage		likely	edf6-all-forces docs/havok-mt-re.md: 伤害入队，用 0x00050BC0 scoped lock	
 steam-17055427	0x00542490	GameDamageInfo_ApplyAreaDamage		likely	edf6-all-forces docs/decoy-blast-re.md: 带半径参数的重载	
 steam-17055427	0x00542670	GameDamageInfo_ApplyAreaDamage_GdiRadius		likely	edf6-all-forces docs/decoy-blast-re.md: 半径取 GDI+0x58 的重载	
@@ -214,6 +223,9 @@ steam-17055427	0x00698570	Weapon_SecondaryFireDispatch		likely	edf6-all-forces d
 steam-17055427	0x006A8B50	Weapon_RadioContact::UpdateCall		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, calls at 0x006A8DFB and 0x006A8EC8	migrated from function-labels.tsv
 steam-17055427	0x006BA950	AnimationModel_SetMotionAndWorld		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: [model+0x340] 非空时设动作（0x0116DFB0 / 0x01165A90 作用于 model+0x330），再对 model+0xA0 依次 0x01100B90、0x011005E0，尾跳 0x01100F10	tick 里调用时会改写渲染线程可能正在读的画面姿态
 steam-17055427	0x006C06A0	AnimationModel_SyncDrawPose		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2；docs/fp-render-re.md §2：[this+0x31C] & 1 时依次调 0x011005E0、0x01100F10(this+0xA0)、0x011B30C0(this, this+0x110)	载具的第 3 槽经 0x00630220 也到这里
+steam-17055427	0x006D0D90	GunBattery2::GunBattery2		confirmed	0x0034D2C6 写入 _Ref_count_obj2<GunBattery2> 的 vtable 后，0x0034D314 对其 +0x10 调用	从 SGO 读参数；对象 0x6C0 字节
+steam-17055427	0x006D2640	GunBattery2_FireOne		likely	调用点 0x006D4303、0x006D5734；发射一发	
+steam-17055427	0x006D51C0	GunBattery2_Update		likely	各持有者每帧调用，如 0x0034FB98、0x00350EFA、0x00364E2E；处理蓄力、连发间隔和循环音	
 steam-17055427	0x006DB200	CharacterControl_Cling_Update		likely	edf6-all-forces docs/nan148-re.md §1: live NANWRITE stack 0x006DB521 <- 0x004A923D (InsectBase per-frame); ground probe branch at 0x006DB32A	着地探测命中法线非有限时会把 NaN 写进刚体位置（0x006DB51C）
 steam-17055427	0x006DBC90	FitTargetCollector_AddHit		likely	edf6-all-forces docs/nan148-re.md §3: vtable 0x017E74C8 slot 4; runs the Cling +0xC0 surface filter then 0x00D93980	
 steam-17055427	0x006E69A0	Ragdoll_Init		guess	edf6-all-forces docs/havok-group-filter-re.md: fetches group via 0x1061C0 into ragdoll+0x1D0, per part calls 0x106160 and 0x11B1840	
