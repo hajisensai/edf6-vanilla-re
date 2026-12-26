@@ -7,16 +7,27 @@ steam-17055427	0x01765B30	kMouseDeltaCleared	float[4]	likely	edf6-all-forces doc
 steam-17055427	0x01768C10	CharacterGhostCamera::vftable	vtable	confirmed	edf6-all-forces docs/zoom-re.md: 关键 RVA 表	
 steam-17055427	0x0176A650	MapObject_Base::vftable	vtable	confirmed	RTTI .?AVMapObject_Base@@ complete-object locator 0x01C422B8, object offset 0	slot 9 = 0x00127160，slot 13 = 0x001267A0
 steam-17055427	0x0176BF88	Preload_Fmex::vftable	vtable	confirmed	RTTI .?AVPreload_Fmex@@ complete-object locator 0x01C44688, object offset 0	slot 0 attach 0x00153EB0，slot 2 dtor 0x00153E50
+steam-17055427	0x0178BAA0	kMapEffectProgramTable	struct[4]	likely	唯一引用 0x0015D56B；每条 0x20 字节：名字、输入布局、元素数、参数数据	顺序：g_map_effect_particle_lighting、g_map_effect_ext_line_lighting、g_map_effect_yaxis_lighting、g_map_grass
+steam-17055427	0x0178FB78	map::LeafRenderer::Leave::vftable	vtable	confirmed	RTTI .?AVLeave@LeafRenderer@map@@ complete-object locator 0x01C45498, object offset 0	槽 2 = 0x0016CB10
+steam-17055427	0x0178FBA0	map::LeafRenderer::Billboard::vftable	vtable	confirmed	RTTI .?AVBillboard@LeafRenderer@map@@ complete-object locator 0x01C45518, object offset 0	槽 2 = 0x0016C890
+steam-17055427	0x0178FEC8	MapTreeMgr::TreeBlock::vftable	vtable	confirmed	RTTI .?AVTreeBlock@MapTreeMgr@@ complete-object locator 0x01C45E78, object offset 0	槽 2 = 0x00176C80
+steam-17055427	0x0178FF1C	kTreeBlockVisibleRange	float	likely	值为 1050.0；0x00176C80 传给 0x0010A370 作最远距离	
+steam-17055427	0x0178FF60	TreeRenderer_Billboard::vftable	vtable	confirmed	RTTI .?AVTreeRenderer_Billboard@@ complete-object locator 0x01C45F80, object offset 0	槽 1 = 0x00178BE0，槽 5 = 0x00179680
 steam-17055427	0x017A0BC0	PlasmaBullet01::vftable	vtable	confirmed	RTTI PlasmaBullet01, complete object locator 0x01C53828; slot 5 points to 0x0025CCD0.	射弹逐帧更新位于第 5 槽。
 steam-17055427	0x017A1080	PointLight::InitParam::vftable	vtable	confirmed	RTTI PointLight::InitParam, complete object locator 0x01C53DC0; assigned by the timed light factory at 0x002E50C0.	点光源创建参数的虚表。
 steam-17055427	0x017A16E8	GrenadeBullet01_MapNoDamage_vftable	vtable	likely	edf6-all-forces docs/plugin-bullet-model-re.md: shares slot 3 0x2648F0 with GrenadeBullet01	
 steam-17055427	0x017A17E0	GrenadeBullet01_vftable	vtable	likely	edf6-all-forces docs/plugin-bullet-model-re.md: slot 3 = 0x2648F0 writes pose into model at +0x1170 without null check	
 steam-17055427	0x017A1C10	MissileBullet01_vftable	vtable	likely	edf6-all-forces docs/plugin-bullet-model-re.md: slot 3 0x26A810 null-checks model at +0x1340	
 steam-17055427	0x017A6C18	DropItemManager_Unit_vftable	vtable	confirmed	edf6-all-forces docs/itembox-re.md: Unit vtable	
+steam-17055427	0x017ADA78	EDF6_Berserker_Large::vftable	vtable	confirmed	RTTI .?AVEDF6_Berserker_Large@@ complete-object locator 0x01C619B8, object offset 0	槽 18 = 0x00343B10，槽 45 = 0x0033EE40，槽 48 = 0x0033F4A0
+steam-17055427	0x017ADF68	GunBattery2_RefCountObj_vftable	vtable	confirmed	RTTI .?AV?$_Ref_count_obj2@VGunBattery2@@@std@@ complete-object locator 0x01C61C98, object offset 0	make_shared 控制块；GunBattery2 本体在 +0x10
 steam-17055427	0x017C2948	GameObjectBase_PickFunctor_vftable	vtable	likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): functor built by 0x0054C4B0; slot 1 = 0x0054A3B0	
 steam-17055427	0x017C4030	AnimationModel::vftable	vtable	confirmed	edf6-all-forces docs/fp-render-re.md: AnimationModel vtable	武器模型即此类
 steam-17055427	0x017C4920	HumanoidWeapon_Basic_vftable	vtable	confirmed	edf6-all-forces docs/gravity-re.md: 构造函数 0x004A52D0 写入	
 steam-17055427	0x017C4B50	HumanoidWeapon_Heavy_vftable	vtable	confirmed	edf6-all-forces docs/gravity-re.md: 构造函数 0x004A5C20 写入	
+steam-17055427	0x017C6900	MovingFortress::vftable	vtable	confirmed	RTTI .?AVMovingFortress@@ complete-object locator 0x01C75500, object offset 0	槽 5 = 0x004C72F0
+steam-17055427	0x017C7268	MovingFortress_Battery::vftable	vtable	confirmed	RTTI .?AVMovingFortress_Battery@@ complete-object locator 0x01C75D80, object offset 0	槽 5 = 0x004D1A10，槽 14 = 0x004D1FD0
+steam-17055427	0x017C7610	MovingFortress_Battery_EnumNearAndAimRangeObjectCallback_vftable	vtable	confirmed	RTTI 名 EnumNearAndAimRangeObjectCallback，局部于 MovingFortress_Battery::OnUpdateAttackTarget；0x004D1FE9 写入栈上的对象	槽 1 = 0x004D1400
 steam-17055427	0x017CDBB8	Str_game_object_camera_setting	char[]	likely	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054DDF0 用此字符串作 SGO 键名查找	SGO 键名 game_object_camera_setting
 steam-17055427	0x017CF0B0	Engineer::Factory::vftable	vtable	confirmed	RTTI .?AVFactory@Engineer@@, object offset 0, complete-object locator 0x01C7C6C8; slot 0 points to 0x00563580.	Constructs the Air Raider class.
 steam-17055427	0x017CF100	Engineer::vftable	vtable	confirmed	RTTI .?AVEngineer@@, object offset 0, complete-object locator 0x01C7C7C8; slots 5 and 7 point to 0x00563DC0 and 0x00596B50.	Air Raider primary object vtable.
@@ -38,9 +49,17 @@ steam-17055427	0x017DE0A8	MechWalkerBecaruta_vftable	vtable	likely	edf6-all-forc
 steam-17055427	0x017DEC40	MechWalkerBigBecaruta_vftable	vtable	likely	edf6-all-forces docs/mech-jump-re.md: built by base ctor 0x6355C0 (big Becaruta / Proteus)	
 steam-17055427	0x017DEF98	Vehicle409_Helicopter_vftable	vtable	confirmed	edf6-all-forces docs/stock-payload-re.md: 409 直升机 vtable	
 steam-17055427	0x017DF790	VehicleHelicopterBase::vftable	vtable	confirmed	edf6-all-forces docs/heli-input-re.md: vtable 表；aircraft-re.md 同	第 57 槽=0x006519A0
+steam-17055427	0x017E74C8	FitTargetCollector_vftable	vtable	likely	edf6-all-forces docs/nan148-re.md §3: only constructed at 0x006DB3AA; slot 4 = 0x006DBC90	
+steam-17055427	0x017E7500	ClingSurfaceFilter_InvalidHolder_vftable	vtable	likely	edf6-all-forces docs/nan148-re.md §3: default holder of the Cling +0xC0 ut::Function filter; slot 5 = is valid, slot 1 = call	
 steam-17055427	0x017E89E8	sandlot_custom::hknpFlipBackfaceCollisionModifier::vftable	vtable	confirmed	edf6-all-forces docs/havok-mt-re.md: RTTI sandlot_custom::hknpFlipBackfaceCollisionModifier	
 steam-17055427	0x017E91E0	Application_vftable_OnWorldStepBegin_slot	code pointer	likely	edf6-all-forces docs/mission-cycle-re.md: Application vtable 槽，指向 0x00705A60	是 vtable 中的一个槽，不是表头
+steam-17055427	0x017F3C40	CTsfManager::vftable	vtable	confirmed	RTTI .?AVCTsfManager@@ complete-object locator 0x01C9E278, object offset 0	只有 1 个槽
 steam-17055427	0x017FC970	HUiHudDamage::vftable	vtable	confirmed	edf6-all-forces docs/vehiclefps-0.1.66-re.md: 类名 HUiHudDamage	
+steam-17055427	0x018005C8	ui::HUiHQArmorLimit::vftable	vtable	confirmed	RTTI .?AVHUiHQArmorLimit@ui@@ complete-object locator 0x01CA7C60, object offset 0	槽 1 = 0x00879E80，槽 5 = 0x00879C00
+steam-17055427	0x01806918	HUiHQWeaponSelect_OverCapPredicate_FuncImpl_vftable	vtable	likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: slot 2 = 0x008BC850	
+steam-17055427	0x01809B88	ui::HUiLobby::vftable	vtable	confirmed	RTTI .?AVHUiLobby@ui@@ complete-object locator 0x01CAE668, object offset 0	槽 1 = 0x008ECBB0，槽 5 = 0x008E7780
+steam-17055427	0x0180AC00	ui::HUiRoom::MemberInfo::vftable	vtable	confirmed	RTTI .?AVMemberInfo@HUiRoom@ui@@ complete-object locator 0x01CAFB20, object offset 0	房间名单里的一名成员
+steam-17055427	0x0180AC40	ui::HUiRoom::vftable	vtable	confirmed	RTTI .?AVHUiRoom@ui@@ complete-object locator 0x01CAFA50, object offset 0	槽 1 = 0x008FDFE0，槽 2 = 0x007FA970，槽 5 = 0x008F7510
 steam-17055427	0x018A9860	Havok_CompoundShape_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 0x00DC3CF0 构造 compound 时写入的 vtable	未核对 RTTI；shape 对象 0x110 字节
 steam-17055427	0x018BBB00	Havok_HeightFieldShape_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 5: 高度场 shape+0x48 指向的 geometry vtable；转储里该形状 type 13	按 geometry vtable 匹配高度场；未核对 RTTI
 steam-17055427	0x018BBB58	hknpCompressedMeshShape::vftable	vtable	confirmed	RTTI .?AVhknpCompressedMeshShape@@ complete-object locator 0x01CD7088, object offset 0	地形碰撞块的 shape 类型
@@ -56,6 +75,7 @@ steam-17055427	0x01A3BF98	xgl::ren::StreamResourceManager::vftable	vtable	confir
 steam-17055427	0x01A3BFB0	StreamTextureRequest_vftable	vtable	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01134B10 新建 0x90 字节请求时写入；slot 0 析构 0x01133020，slot 1 读入 0x011334F0，slot 2 替换 0x01133870	无 RTTI
 steam-17055427	0x01AE2B08	xgs::havok::internal::myBroadphaseAABBHitCollector::vftable	vtable	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: slot 6 = addBroadphaseHit 0x011AA760	字段见 types/myBroadphaseAABBHitCollector.tsv
 steam-17055427	0x01AE5288	UmbraCommander_vftable	vtable	likely	edf6-all-forces docs/umbra-reuse-re.md: 槽 1 为 0x011E2120 Umbra 回调分发	
+steam-17055427	0x01C369B8	kSoldierGoalReachedRadius	float	likely	edf6-all-forces docs/npc-navmesh-re.md §1: 0x0056E0A0 loads it at 0x0056E198 into create param +0x84 (value 2.0)	导航网格覆盖到航点时士兵在 2 m 外即触发 ReachedGoal
 steam-17055427	0x01F54128	g_SharedRandomSeed	uint64_t	likely	edf6-all-forces docs/unlimited-fps-re.md: 0x00705570 每帧 seed = seed*0x5D588B656C078965 + 0x269EC3，全 EDF.dll 1191 处引用	
 steam-17055427	0x01FEEE20	g_MouseDeltaAccum	16 bytes	likely	edf6-all-forces docs/unlimited-fps-re.md: 窗口线程累加的鼠标位移，0x011831F0 取走	
 steam-17055427	0x02005540	g_FileReaderFactory	void*(*)()	likely	edf6-all-forces docs/sync-load-re.md: written at 0x00073EC1 (0x00073970) and 0x00074C3E (0x00042C90); called at 0x00085012 for a cache miss	CPK or loose-file reader
@@ -72,17 +92,23 @@ steam-17055427	0x020B2998	g_MoveArea	void*	likely	edf6-all-forces docs/map-edge-
 steam-17055427	0x020B29A8	g_ResourceManager	void*	likely	edf6-all-forces docs/decoy-blast-re.md: 0x007A3780 的第一参	名字按用途取
 steam-17055427	0x020B29C8	g_TalkManager	void*	likely	edf6-all-forces docs/mission-list-re.md: 任务脚本初始化时写对话进度系数	
 steam-17055427	0x020B2AB8	AiWorld_Global	ptr	likely	edf6-all-forces docs/npc-navmesh-re.md: soldier agent creation passes aiWorld [0x20B2AB8] to 0xEBA20	相对镜像的全局指针槽
+steam-17055427	0x020B2BD0	g_CrashModelLivePieces	int	likely	0x0012D08B 加入对象的碎片数，0x0013A3B0 逐片减，0x0012E610 析构回收	活动碎片数
 steam-17055427	0x020B30A0	g_HavokTaskHolder	void*	likely	edf6-all-forces docs/havok-mt-re.md: [G+8]=pool，[G+0x20]=queue	
 steam-17055427	0x020B30E0	g_RagdollManager	void*	likely	edf6-all-forces docs/gravity-re.md: 0x006EED10 登记 ragdoll，容量 256/512	
+steam-17055427	0x020B39B8	g_TsfManager	CTsfManager*	likely	0x007D0910 为空时新建并写入，对象 0xB8 字节	
 steam-17055427	0x020B8470	g_HkHardwareInfo	void*	likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): hkHardwareInfo singleton (ctor 0x00A06030): +0x18 physical cores, +0x1C threads per core, +0x20 CPU feature bits	Havok worker 数 = +0x18 - 1（0x0118F1A9）
 steam-17055427	0x020BEA00	g_HavokPerThreadTableA	struct[32]	guess	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): stride 0x180 indexed by thread index; capacity 32 by distance to the next referenced address	容量按地址间距推测
 steam-17055427	0x020C43C0	g_HavokPerThreadTableB	struct[32]	guess	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): stride 0xFF0 indexed by thread index; capacity 32 by distance to the next referenced address	容量按地址间距推测
+steam-17055427	0x020F4B70	g_AudioCriticalSection	lock	likely	edf6-all-forces docs/nan148-re.md §1: hang dump: audio thread holds it in 0x0101F1EC, game thread waits at 0x01084B8E via 0x00FF5918	
 steam-17055427	0x02135870	g_ResourceArchiveCache	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110B460 按路径在此查找（0x0110A780，0x0110B4AD）	缓存节点 +0x48 = 目录表对象
 steam-17055427	0x021358E8	g_ResourceLoaderRegistry	struct	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 目录名 → 加载函数，0x0110B0CD..0x0110B0D5 取 [node]+0x40	
 steam-17055427	0x021358F8	g_ResourceTableLock	lock	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110AD70 写贴图表槽（经 0x00050BC0）与 0x0110F62F 查表都在此锁内	
 steam-17055427	0x02135930	g_StreamResourceManager	StreamResourceManager*	likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x01110E80 以 [0x02135930] 作 mgr 调 0x01133C50	
+steam-17055427	0x02135FF0	g_MainWindowMessageHook	void*	likely	0x01184680 写入；文本框打开后是 0x007D2C40	
+steam-17055427	0x02135FF8	g_MainWindowSavedImc	HIMC	likely	0x011837AB 保存 ImmGetContext（IAT 0x01755478）的返回值；0x01183160 接回时使用	
 steam-17055427	0x021360A8	g_MainWindowHwnd	HWND	likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: 主窗口 HWND	
 steam-17055427	0x021360B0	g_SubWindowHwnd	HWND	likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: 副窗口 HWND	
+steam-17055427	0x021360BA	g_MainWindowImeEnabled	bool	likely	建窗时清 0，0x01183160 按参数写	
 steam-17055427	0x021360C0	g_WheelAccum	int	likely	edf6-all-forces docs/unlimited-fps-re.md: 窗口过程 0x01183FE3 累加滚轮，0x011832D0 取走	
 steam-17055427	0x02136FF0	g_Renderer	Renderer	likely	edf6-all-forces docs/frame-pacing-re.md: 0x011A33DF 把它传给 Renderer_InitDevice；+0x80 设备，+0x90 交换链	
 steam-17055427	0x02139A78	g_HudDrawer	void*	likely	edf6-all-forces docs/hud-re.md: 0x000C2FB0(drawer=*(EDF+0x2139A78),...)	

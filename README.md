@@ -120,4 +120,4 @@ Before exporting, `decompile.ps1` imports the names in `shared/` into Ghidra, so
 
 ## License
 
-The tool code and the `shared/` data are under the MIT license; see [LICENSE](LICENSE). The CPK / CRILAYLA parsing code bundled in `edf6re_lib/` keeps its original license (Unlicense, see `edf6re_lib/LICENSE.edf6-cpk`). This project is not affiliated with SANDLOT or D3 PUBLISHER.
+The tool code and the `shared/` data are under the GNU General Public License v3.0 or later (GPL-3.0-or-later); see [LICENSE](LICENSE) (versions before 2026-12-16 were MIT). The CPK / CRILAYLA parsing code bundled in `edf6re_lib/` keeps its original license (Unlicense, see `edf6re_lib/LICENSE.edf6-cpk`). This project is not affiliated with SANDLOT or D3 PUBLISHER.

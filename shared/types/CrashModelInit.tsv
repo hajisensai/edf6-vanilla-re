@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0080	16	contact	float4	likely	0x0013C860 从接触数据取值，0x0012C80C 取作散落中心	没有接触时用中心
+steam-17055427	0x0168	8	soundName	wchar_t*	likely	0x00141B3D 读取声音名，0x0013AB80 传给对象 +0x328	播放位置另存
+steam-17055427	0x0180	16	soundPosition	float4	likely	0x0013C6C1 复制，0x0013AB8A 读取，0x0012CF84 取对象 +0x310	独立于碎块矩阵

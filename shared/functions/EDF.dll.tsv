@@ -15,6 +15,7 @@ steam-17055427	0x00051D00	RenderRing_Reserve		likely	edf6-all-forces docs/unlimi
 steam-17055427	0x00051D60	RenderRing_Commit		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: 提交一项；每满 0x100 项自动发布一次（原子加 [ring+0x44] 后唤醒 [ring+8]）	录制的绘制命令因此边录边流给渲染线程
 steam-17055427	0x00051DB0	RenderRing_Publish		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: 发布已提交的项给渲染线程	
 steam-17055427	0x00051E90	RenderRing_Take		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.1: 渲染线程取命令参数（0x0118D810 开头用它和 0x00051F00 取镜头）	
+steam-17055427	0x000640D0	Quat_Slerp		likely	四元数球面插值，点积为负时取反走短弧；调用者很多，如 0x004D1CD6	
 steam-17055427	0x00065B90	XgsPool_Construct		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): builds the pool object: worker table at +8 (16 bytes each, worker at +8), count +0x18, jobs +0x20, job count +0x28, cursor +0x2C, fn +0x30	xgs 作业池，类名未核 RTTI
 steam-17055427	0x00065E90	XgsPool_Dispatch		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): writes +0x30/+0x20/+0x28, +0x2C = 0, then ResetEvent(done) + SetEvent(start) for every worker; 17 call pairs	参数 (pool, fn, arr, n)
 steam-17055427	0x00065F10	XgsPool_Join		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): WaitForSingleObject(done, INFINITE) for every worker, then clears +0x20/+0x28/+0x30	
@@ -31,16 +32,26 @@ steam-17055427	0x00084E80	ResourceCache_GetOrLoad		likely	edf6-all-forces docs/s
 steam-17055427	0x00089360	ResourceCache_InsertLoaded		guess	edf6-all-forces docs/sync-load-re.md: tree find-or-insert by (hash at +0x20, path) on the cache object, 0x78-byte node; called once at 0x00084FDA under the lock at cache+0x28	
 steam-17055427	0x0009C950	ResourceCache_Find		likely	edf6-all-forces docs/sync-load-re.md: looks the key up in the pending tree (cache+0x10, lock cache+0x50) and waits on a pending entry lock (0x0009C9F4), then in the loaded tree (lock cache+0x28)	
 steam-17055427	0x000AB2C0	DevCmd_set_armor_count		likely	edf6-all-forces docs/loadout-re.md: 开发者命令处理函数	
+steam-17055427	0x000AC1A0	Script_ArmorCapBinding		guess	edf6-all-forces docs/weapon-level-cap-re.md §4c: script binding that calls 0x000D8130 and discards the result	
 steam-17055427	0x000AC650	DevCmd_set_player_soldier		likely	edf6-all-forces docs/loadout-re.md: 开发者命令处理函数	
 steam-17055427	0x000AC9E0	DevCmd_set_weapon		likely	edf6-all-forces docs/loadout-re.md: 开发者命令处理函数	
 steam-17055427	0x000AF120	DevCmd_unlock_weapon_index		likely	edf6-all-forces docs/loadout-re.md: 开发者命令处理函数	
 steam-17055427	0x000AF150	DevCmd_unlock_weapon		likely	edf6-all-forces docs/loadout-re.md: 开发者命令处理函数	
 steam-17055427	0x000AF330	DevCmd_unlock_weapon_one		likely	edf6-all-forces docs/loadout-re.md: 开发者命令处理函数	
 steam-17055427	0x000D62C0	GameDataMgr_ctor		likely	edf6-all-forces docs/mission-list-re.md: 0x007C0C4A new 0x150A0 后调用	
+steam-17055427	0x000D7700	GameMode_EnemyDamageScale		likely	edf6-all-forces docs/weapon-level-cap-re.md: body returns its float argument unchanged (identity mapping)	敌伤难度系数在本 build 为恒等映射
+steam-17055427	0x000D7B60	GameMode_GetListProgress		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: GS+0x48 / (mission count - 1), 0 when the list has one mission	任务在列表中的相对进度
+steam-17055427	0x000D8130	GameMode_GetArmorCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: reads difficulty GS+0x4C and progress, tail jump 0x000D815B to 0x000E06B0	-1 表示无上限
+steam-17055427	0x000D8850	GameMode_GetWeaponLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: reads difficulty GS+0x4C, calls 0x000D7B60, tail jump 0x000D887B to 0x000E2710	-1 表示无上限；调用方按无符号比较
+steam-17055427	0x000DE250	GameData_ArmorFromPoints		likely	基础值（0x000E3470）加每点增量（0x000E34A0）乘点数，按兵种查表；调用点 0x005A40CB、0x00786BC2、0x00879DF6、0x00879E19	参数：GameDataMgr、兵种、点数
+steam-17055427	0x000E06B0	ModeConfig_ArmorCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1/§4c: reads only cfg+0x18 mode node, member 7 row [difficulty] element 7 (+0x54), interpolated by progress	
+steam-17055427	0x000E2710	ModeConfig_WeaponLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §1: cfg+0x18 mode node, member 7 row [difficulty] element 6 (+0x48); non-list or negative -> -1; value x25 -> level	
 steam-17055427	0x000E2AD0	GameDataMgr_LoadPackage		likely	edf6-all-forces docs/mission-list-re.md: 填充 mgr+0x130 当前模式对象	
 steam-17055427	0x000E65A0	AiCharacter_SetGoal		likely	edf6-all-forces docs/npc-navmesh-re.md: writes goal +0x50..+0x5F, flags = flags & ~0x800 | 2 when goal changes, always sets [agent+0x198]+0x58 = 1	参数 (agent, float4* goal)
 steam-17055427	0x000E6660	AiCharacter_SetMode		guess	edf6-all-forces docs/npc-navmesh-re.md: soldier ctor calls it with 0 after creation, writes +0x74	参数 (agent, int)；含义未确认
+steam-17055427	0x000E6950	AiCharacter_OnReachedGoal		likely	edf6-all-forces docs/npc-navmesh-re.md §2.1: ReachedGoal slot subscribed at 0x000E72E3 via 0x000E45E0; writes byte agent+0x242 = 1	
 steam-17055427	0x000E6960	AiCharacter_SetPosVel		likely	edf6-all-forces docs/npc-navmesh-re.md: soldier update 0x575C40 feeds {h+0x90 pos, h+0x6A0 vel}, writes agent+0x1B0..+0x1CF	
+steam-17055427	0x000E7170	AiCharacter_InitNavigator		likely	edf6-all-forces docs/npc-navmesh-re.md §1: creates the hkaiNavigator, passes create param +0x84 to 0x00B7EF80 at 0x000E7244, subscribes the five path signals	
 steam-17055427	0x000E7990	AiCharacter_CopyCorners		likely	edf6-all-forces docs/npc-navmesh-re.md: called at end of 0xE7C80; clears +0x2A0, if flags&0x80 and navigator idle copies 16-byte path points into vector +0x288 (data +0x290, count +0x2A0, cap +0x298)	flags 0x80 在 AI 模块只在 0xE79B9 被测试
 steam-17055427	0x000E7C80	AiCharacter_Step		likely	edf6-all-forces docs/npc-navmesh-re.md: per-character step from world list (0x705AD0 -> 0xEC1F0 -> 0xF39F0); snapshots +0x50..+0xC8, starts pathfind via 0xE87B0, sets +0x150 from hkaiCharacter+0x90	同步执行在调用 0x705AD0 的线程
 steam-17055427	0x000EBA20	AiWorld_CreateCharacter		likely	edf6-all-forces docs/npc-navmesh-re.md: 0x56E0A0 calls it with aiWorld [0x20B2AB8]; builds ai::Character wrapping hkaiCharacter (+0x250) and navigator (+0x1E0)	
@@ -49,6 +60,7 @@ steam-17055427	0x000F8210	CharacterGhostCamera_SnapshotHud		likely	edf6-all-forc
 steam-17055427	0x000F86A0	CharacterGhostCamera::Update		likely	reverse engineered: edf6-all-forces docs/camera-re.md, virtual slot 4	migrated from function-labels.tsv
 steam-17055427	0x000FB9F0	CharacterGhostCamera::UpdateSeatedView		likely	reverse engineered: edf6-all-forces docs/camera-re.md, state 2	migrated from function-labels.tsv
 steam-17055427	0x000FDF00	RayCollector_Reset		likely	edf6-all-forces docs/raycast-re.md: 射线 collector 复位 earlyOut	
+steam-17055427	0x001042B0	Camera_ReceiveQuake		likely	接收 0x10000020 的路径在 0x001042B0 用位置差和强度更新 +0x270，见 shared/notes/building-collapse.md	接收者具体类型未定
 steam-17055427	0x00105510	CollisionFilter_ctor		guess	edf6-all-forces src/edf41_hitlayer.h: 层对表 kEdf6Pairs 取自此函数	层 17（地形）与 1,2,3,4,6,7,8,9,10,12,21,22,23,24,27,28 相撞
 steam-17055427	0x001060B0	CollisionFilter_MakeLayer24		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 叶子桩：ecx=24 后尾跳 0x00D929F0	只设 layer，group/subsystem/dont-collide 沿用调用者的 edx/r8/r9
 steam-17055427	0x00106120	CollisionFilter_MakeTerrainLayer17		likely	edf6-all-forces docs/map-redesign-re-refute.md: 叶子桩 0x00106120 清 edx/r8/r9、ecx=0x11 后尾跳 0x00D929F0，0x00152EA7 调用	地形 filterInfo = 0x11
@@ -66,23 +78,42 @@ steam-17055427	0x00109960	InstanceGroup_Erase		guess	edf6-all-forces docs/bullet
 steam-17055427	0x00109B50	InstanceGroup_SetNodeTransform		likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: writes the 4x4 matrix in r8 into node +0x60..+0x9F; call sites 0x006EC3B8 0x006ECA41 0x006ED659 0x006EDC0C 0x006EDF3C	
 steam-17055427	0x00109B80	InstanceGroup_UpdateRepresentativeAabb		guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: unions the active parts boxes into the representative body (group+0x68); only call site 0x006EDC53	组的代表 body 盒子是全部活动部件盒子的并集，每帧更新一次
 steam-17055427	0x00109DA0	InstanceGroup_AddBody		likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: 0x00109F6F appends every active part of the group to the collector list; called by BulletCollector_AddBody 0x00232AA0 after its read-only checks	
+steam-17055427	0x0010A370	CullList_SetBlockRange		likely	把块、最近距离、最远距离写进列表项（0x0010A477、0x0010A47B、0x0010A481）；调用点 0x0014F309、0x00165F43、0x001735EE、0x00173684、0x00176E6C、0x001775A0	
 steam-17055427	0x0010C7B0	FieldRender_BuildChunk		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0010E8B0 每 chunk 投任务到此；kind 2 先 0x0003F810/0x0003F6B0 解码再调 0x0010D8A0（0x0010C905/0x0010C929）	kind 1 直接用文件字节；kind 0 只建 0x50 字节空节点；解码缓冲在 0x0010C946..0x0010C986 释放
 steam-17055427	0x0010D8A0	FieldRender_CreateLeafGpu		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: make_shared 0x1A0（0x0010D8D7）；0x0010DAA2 调 0x0115F970 建 VB，0x0010DB7C 调 0x0115FDC0 建 IB	rdx=device, r8=payload, r9=out
 steam-17055427	0x0010E8B0	FieldRender_Initialize		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: Preload_Fmex ctor 0x00152E1A 调用，rcx=obj+0x10D8；校验 'FMB' 魔数与版本 0x110	
 steam-17055427	0x0010EE90	FieldRender_DrawChunk		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0010F8CE call [ctx vtbl+0x60]（DrawIndexed），IndexCount 每帧读 [[mesh+0x28]+0x28]	chunk 渲染对象 slot 1；几何经 leaf+0xF8 读取
 steam-17055427	0x00110F00	FieldRender_InitJob		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): job loop of the temporary pool built at 0x0010EBD6 inside FieldRender_Initialize (load thread)	
 steam-17055427	0x00117F90	Map_Load		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0011842A..0x0011843C 拼地图基名 + ".rab"，0x001184A7 调 0x00190770	同一函数也负责 .mad（bigworld-re）
+steam-17055427	0x00118CD0	Building_QueueCrashModel		likely	0x001434C5 调用，0x00118D79 复制参数，0x00118E3E 起复制世界矩阵	延后构造碎块
 steam-17055427	0x001230A0	MapMgr_Update		likely	edf6-all-forces docs/frame-pacing-re.md: 0x007056BA 调用	
 steam-17055427	0x001267A0	MapObject_Base::ApplyDurabilityDamage_Slot13		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: vtable 0x0176A650 slot 13；耐久 obj+0x19C 减 GDI+0x50	只有 GDI 标志 0x01 或 def 类别 ∈ {2,4,5,6}（0x001268C1）才扣
+steam-17055427	0x00126EF0	MapObject_ShouldCollapse		likely	0x00126F0F 按类别掩码筛选，0x00126F26 读标志，0x00126F34 比较 +0x19C	与扣减耐久区分
 steam-17055427	0x00127160	MapObject_Base::OnDamage_Slot9		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: vtable 0x0176A650 slot 9；0x00127200 附近 call [vtbl+0x68]	由 0x00543920 经 vtbl+0x48 调用
+steam-17055427	0x00127600	MapObject_PlaySoundAt		likely	解析预设 0x007B16F0 后由 0x007B4510 按位置播放，调用点 0x0012CF92	部件破碎音效
 steam-17055427	0x0012C2C0	MapObject_CrashModel		likely	edf6-all-forces docs/havok-group-filter-re.md: takes a group id into obj+0x2B8	
+steam-17055427	0x00134210	CrashModel_OverBudget		likely	edf6-all-forces docs/building-collapse-re.md §2.2：按阶段、距离档、活动计数和更新负载比较阈值	多处分支已内联
 steam-17055427	0x00135170	MapObject_CrashModel_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
 steam-17055427	0x001351C0	MapDestruction_GlobalEventHandler		likely	edf6-all-forces docs/havok-mt-re.md: 全局事件类型 0x1B，0x00704FFD 经 0x0011C580 订阅	
+steam-17055427	0x0013AB80	CrashModel_ApplyInit		likely	0x0013AB8A 从参数 +0x180 读位置，目标对象 +0x310 在 0x0012CF84 取址	声音预设来自 +0x168
+steam-17055427	0x0013C5D0	CrashModel_CopyInit		likely	0x00118D79 调用，0x0013C6C1 与 0x0013C6C8 复制 +0x180 向量	队列持有独立副本
+steam-17055427	0x0013C860	CrashModel_FillInit		likely	0x00141C09 调用，写入接触点、声音预设和摆放位置，见 shared/notes/building-collapse.md	接触点和声音位置分开
 steam-17055427	0x0013F400	MapHavokBody_BuildEntries		guess	edf6-all-forces docs/map-redesign-re-refute.md: 0x00152EA7 调用 rcx=物理数据, rdx=obj+0x1240, r8=obj+0x1200, r9d=filterInfo；按 0x98 步长遍历	文件层位是否在这里被改成 0x11 未核到（refute A-1）
 steam-17055427	0x00142C40	Havok_CompoundShape_BuildFromBodyGroup		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 调 0x00181420 把同一模型的一组 body 形状合成 compound；调用者 0x0013F600	载图时合并同模型多个 body；组内 >=2 个形状走 0x001812D0 建表，否则走 0x00180C80
+steam-17055427	0x001432E0	Building_ReleasePart		likely	0x0014333B 处理种子，0x0014347C 取建筑矩阵，0x001434C5 提交碎块请求	单部件释放
 steam-17055427	0x001527D0	Preload_Fmex::Preload_Fmex		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 写 vtable 0x0176BF88（RTTI .?AVPreload_Fmex@@）；0x00152E91 调 0x0018DD30 找 <model>.hkt	地图块的 FMB 渲染与碰撞都在这里准备
 steam-17055427	0x00153E50	Preload_Fmex::Dtor_Slot2		likely	edf6-all-forces docs/map-redesign-re-addbody.md: vtable 0x0176BF88 slot 2	地图块卸载
 steam-17055427	0x00153EB0	Preload_Fmex::Attach_Slot0		likely	edf6-all-forces docs/map-redesign-re-refute.md: vtable 0x0176BF88 slot 0；add rcx,0x1240 后 jmp 0x0017DD40	返回后本块 body 已全部建好并加进世界
+steam-17055427	0x00158D40	Building_RegisterDrawGroup		likely	edf6-all-forces src/building_structure_data.h：0x00156E40 建记录时按描述符首字节分组，记录 +0x118 为组内索引	组由 0x001594E0 再查
+steam-17055427	0x001594E0	Building_FindDrawGroup		likely	0x001594E0 读取记录 +0x110，按描述符首字节取预加载对象内的三个组之一	与登记使用同一分组
+steam-17055427	0x0015D240	MapEffectPrograms_Ctor		likely	唯一调用者 0x0016E27E；循环 0x0015D59C 按表 0x0178BAA0 装 4 个着色程序，每个 0x100 字节，从 +0x28 起	对象 0x480 字节
+steam-17055427	0x0015D6C0	MapEffectPrograms_LoadProgram		likely	唯一调用者 0x0015D59C；按表项的名字经 0x01149100 取着色器资源	
+steam-17055427	0x0015ECC0	MapEffectPrograms_DrawParticleLighting		likely	0x0015ED94 取 +0x28 的程序，即第 0 条 g_map_effect_particle_lighting；调用点 0x0015D085、0x0016CCA7、0x0016CE42	
+steam-17055427	0x0015EF90	MapEffectPrograms_DrawYAxisLighting		likely	0x0015F064 取 +0x228 的程序，即第 2 条 g_map_effect_yaxis_lighting；调用点 0x0016CA36、0x0016CD9A	
+steam-17055427	0x0016C890	map::LeafRenderer::Billboard::Draw_Slot02		likely	vtable 0x0178FBA0 槽 2；0x0016CA36 调 0x0015EF90	每个元素 0xA0 字节
+steam-17055427	0x0016CB10	map::LeafRenderer::Leave::Draw_Slot02		likely	vtable 0x0178FB78 槽 2；0x0016CCA7、0x0016CE42 调 0x0015ECC0，0x0016CD9A 调 0x0015EF90	每个元素 0xA8 字节
+steam-17055427	0x00176C80	MapTreeMgr::TreeBlock::Build_Slot02		likely	vtable 0x0178FEC8 槽 2；合并 +0x80 链表里每棵树的包围盒，0x00176E6C 以 0 和 1050.0 登记可见距离	
+steam-17055427	0x00178BE0	TreeRenderer_Billboard::Init_Slot01		likely	vtable 0x0178FF60 槽 1；调用点 0x00178B2A、0x001795A5；远距离配置不大于 0 时用 500.0	距离存平方
 steam-17055427	0x0017C9F0	MapHavokBody_ctor		guess	edf6-all-forces src/bigworld.cpp: havok_Body 构造，内嵌于 Preload_Fmex+0x1240	
 steam-17055427	0x0017D2A0	MapHavokBody_CreateEntryBody		likely	edf6-all-forces docs/map-redesign-re-refute.md: desc 在 rsp+0x70，逐字段拷条目 cinfo；0x0017D52F 后 materialId/motionPropertiesId 写 0xFFFF；0x0017D644 call 0x011AC750	flags 与 qualityId 原样照抄文件
 steam-17055427	0x0017DD40	MapHavokBody_AttachAll		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x00153EB0 尾跳到此；对 +0xA8 条目链表逐个回调 0x0017D2A0，最后调 0x0017F3C0	
@@ -142,8 +173,27 @@ steam-17055427	0x002CA2A0	DropItemManager::Clear		likely	edf6-all-forces docs/it
 steam-17055427	0x002CA350	DropItemManager::Update		likely	edf6-all-forces docs/itembox-re.md: 0x007056CB 调用；夹边，y<-1000 删	
 steam-17055427	0x002CA610	DropItemManager::SpawnBoxes		likely	edf6-all-forces docs/itembox-re.md: 实际生成 N 个箱子	
 steam-17055427	0x002E50C0	Effect_SpawnTimedPointLight		likely	At 0x0025CAF7 the caller supplies duration, size and RGBA; this helper sets the PointLight::InitParam vtable at 0x017A1080 before submitting the light.	点光源初始化半径为传入尺寸的五倍。
+steam-17055427	0x002E9B30	Effect_EmitQuake		likely	edf6-all-forces docs/building-collapse-re.md §3：比较 0x01768808 后转交 0x00104C00 广播 0x10000020	距离参数不是米数
+steam-17055427	0x0030C0F0	GameObjectBase_GetTargetRaw		likely	锁 +0x518 / +0x520 的 weak_ptr，取出指针后立刻放掉强引用	返回裸指针，跨帧保存不安全
+steam-17055427	0x00317410	BasicAnimationCharacter::OnDamaged_Slot18		likely	BasicAnimationCharacter vtable 槽 18，另有 25 个类沿用；0x005485F9 经 vtable+0x90 调用	
+steam-17055427	0x00317B20	BasicAnimationCharacter::Update_Slot05		likely	BasicAnimationCharacter vtable 槽 5，多个子类在自己的更新里直接调它；参数 +4 为 0 或 this+0xE48 为 2 时才重建骨架	
 steam-17055427	0x00328280	DeiroiFootParts_Base_Contact		likely	edf6-all-forces docs/havok-mt-re.md: 接触回调表	
+steam-17055427	0x0033EE40	EDF6_BerserkerBase::HitBlood_Slot45		likely	EDF6_BerserkerBase 及 6 个子类 vtable 的槽 45；大小 = 伤害 / 最大生命 × 50，夹到 0.25..1，再乘 +0x1848 或 +0x184C	受击血雾
 steam-17055427	0x0033F480	EDF6_BerserkerBase::ReadFloatByTag		likely	RTTI .?AVEDF6_BerserkerBase@@; vtable 0x017AC4B8 slot 46 (same slot in the Berserker_Middle/TypeA/TypeBommer/TypeGrapple/TypeShooter vtables); returns float field +0x183C	migrated from function-labels.tsv
+steam-17055427	0x0033F4A0	EDF6_BerserkerBase::DeathEffects_Slot48		likely	EDF6_BerserkerBase 及 6 个子类 vtable 的槽 48；声音、血和三处随机爆炸（0x002E1090），最后 0x002E5BB0	死亡表现
+steam-17055427	0x00343B10	EDF6_BerserkerBase::OnDamaged_Slot18		likely	EDF6_BerserkerBase 等 6 个类 vtable 的槽 18；先调 0x0053E670，已死亡时再处理命中记录	
+steam-17055427	0x0043AE30	GiantSpider_SetState		guess	edf6-all-forces docs/nan148-re.md §3: switches the state machine at obj+0x1CF0	
+steam-17055427	0x0043BC10	GiantSpider_State_BodyFollowsBone		guess	edf6-all-forces docs/nan148-re.md §3: state that pins the rigid body to bone *(obj+0x1D30)+0xE0	
+steam-17055427	0x0043CAF0	GiantSpider_State_Fall		guess	edf6-all-forces docs/nan148-re.md §3: falling state	
+steam-17055427	0x0043CCC0	GiantSpider_State_YawOnly		guess	edf6-all-forces docs/nan148-re.md §3: state that rebuilds the matrix from yaw only	
+steam-17055427	0x004C7C50	MovingFortress_PlayGait		likely	唯一调用者 0x004C86A4	
+steam-17055427	0x004C85A0	MovingFortress_ApplyRemoteGait		likely	只在 this+0x128 的 bit0 置位（网络副本）时执行，按 +0x1AAD..+0x1AB0 播放收到的步态	调用点 0x004CB145、0x004CB215、0x004CB278、0x004CB357、0x004CB3AA
+steam-17055427	0x004D0FC0	MovingFortress_Battery_ClampDirection		likely	调用点 0x004D1563、0x004D51BD；限制炮口方向；0x004D1563 在找目标回调 0x004D1400 里，0x004D51BD 在瞄准里	
+steam-17055427	0x004D1A10	MovingFortress_Battery::Update_Slot05		likely	vtable 0x017C7268 槽 5；依次调 0x004DB4E0、0x004D4E40、0x000640D0，在 0x004D1E42 写骨架根矩阵	
+steam-17055427	0x004D1FD0	MovingFortress_Battery::OnUpdateAttackTarget		confirmed	函数内 0x004D1FE9 使用的回调 vtable 0x017C7610，其 RTTI 名是 EnumNearAndAimRangeObjectCallback，并写明定义在 MovingFortress_Battery::OnUpdateAttackTarget 里	三个要塞武器类 vtable 的槽 14；初始最近距离为 float 最大值，按队伍（+0x314）经 0x005E0F20 枚举；返回 GameObjectBase*
+steam-17055427	0x004D4E40	MovingFortress_Battery_AimStep		likely	唯一调用点 0x004D1BFE；取目标的锁定点，写目标朝向和转速；没有按目标速度算提前量	
+steam-17055427	0x004DB4E0	MovingFortress_PartsBase_CanAttack		likely	调用点 0x004C75A8、0x004D1BE9、0x004D47B0、0x004D491A、0x004D9B09、0x004D9D04；要锁得住 +0x5C8 / +0x5D0 的对象才继续判断	
+steam-17055427	0x0053E670	WalkingEnemyBase::OnDamaged_Slot18		likely	WalkingEnemyBase vtable 槽 18；GDI+0x60 没有 0x40 时把 +0x16E4 写成 10，再跳 0x00317410	
 steam-17055427	0x00541FF0	GameObject_EnqueueDamage		likely	edf6-all-forces docs/havok-mt-re.md: 伤害入队，用 0x00050BC0 scoped lock	
 steam-17055427	0x00542490	GameDamageInfo_ApplyAreaDamage		likely	edf6-all-forces docs/decoy-blast-re.md: 带半径参数的重载	
 steam-17055427	0x00542670	GameDamageInfo_ApplyAreaDamage_GdiRadius		likely	edf6-all-forces docs/decoy-blast-re.md: 半径取 GDI+0x58 的重载	
@@ -165,14 +215,18 @@ steam-17055427	0x0054DDF0	GameObject_LoadCameraSetting		likely	reverse engineere
 steam-17055427	0x0054ED40	GameObjectBase::BindLocalPlayerInput		likely	Player setup 0x005A51D4 calls this with the player index; 0x0054ED6D stores the input object selected by 0x00077030.	Paired with 0x0054EDB0.
 steam-17055427	0x0054EDB0	GameObjectBase::UnbindLocalPlayerInput		likely	Clears the player index at +0x338 and the input pointer at +0x340; resets the binding at +0x348.	Paired with 0x0054ED40.
 steam-17055427	0x0054EE70	GameObject_SetTeam		likely	edf6-all-forces docs/airstrike-re.md: 写 +0x314/+0x318，登记到 0x020B2978	
+steam-17055427	0x0056A5C0	HumanBase_ctor		likely	构造中在 0x0056AEEC 调 0x011B8E10 建行走控制器（this+0x680）；0x0056ADF5 取 SGO 键 human_character_control_mass	见 shared/notes/soldier-mass-and-weapons.md
 steam-17055427	0x0056E0A0	Soldier_CreateNavAgent		likely	edf6-all-forces docs/npc-navmesh-re.md: called from humanoid ctor at 0x56AFE1, stores agent at h+0x850 and control block at h+0x858	
 steam-17055427	0x00570650	Soldier_MapInput		likely	edf6-all-forces docs/npc-mobility-re.md: 输入映射（笔记记作 0x00570757，即本函数经 .pdata 链式展开的片段），四份拷贝把输入对象 +0x4C1/+0x4C0 写进 d7B/d7C；scope-accuracy-re.md 同	zoom-re.md: 片段内 0x00570780 处把瞄准增量除以 human+0x1D0
 steam-17055427	0x005717D0	HumanBase_HitReaction		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: HumanBase vtable 0x017CFD20 槽 18；由消息 0x10000000 → 0x00547C30 → 0x005485F9 调；0x00571E40 调 0x006BA950(h+0x860, [h+0x1420], h+0x60)	士兵类槽 18 0x005985C0 直接调它；在 tick 里改写士兵画面姿态（R1）
 steam-17055427	0x005763E0	Human_SendVehicleRideEvent		likely	edf6-all-forces docs/all-classes-ride-re.md: 发送 HUMAN_EVENT_VEHICLE_RIDE	
+steam-17055427	0x0057ADF0	HumanBase_RideState		likely	参数 2 = 阶段：0 时把 +0x680 控制器移出世界（0x0057AE2C），2 时重新加入（0x0057B1D3）；由 0x005A190D 尾跳	乘坐期间的状态函数；阶段 0 从 vehicle_seat(+0x1540) 取动作
 steam-17055427	0x00584D30	Soldier_RouteStateStep		guess	edf6-all-forces docs/npc-navmesh-re.md: calls 0xE65A0 at 0x584F6D, reads h+0x4A8 / +0x4D0	路线状态函数
+steam-17055427	0x0058F360	Soldier_AddWeapon		likely	直接调用者只有 0x005944A9 与 0x005A4484；造好的武器追加到 this+0x1950、个数 +0x1960	参数 (human, 武器路径宽字符串, 星级缓冲指针)；武器 +0x214 取 human+0x314
 steam-17055427	0x0058F7E0	Soldier_WallSlideJumpStateMachine		likely	edf6-all-forces docs/npc-navmesh-re.md: only caller 0x5A2DDB (MoveAndLook); state at h+0x1CA0, forward ray: open -> jump, blocked -> slide along wall; one step per call	别名: 撞墙状态机；一帧只能调用一次，out.jump 为真时调用方置 h+0xD76
 steam-17055427	0x00591130	Player_CreateOnline		likely	edf6-all-forces docs/loadout-re.md: 联机按记录建人；edf5-online-re.md 同	
 steam-17055427	0x00591410	Player_CreateOffline		likely	edf6-all-forces docs/loadout-re.md: 离线本机建人(slot,transform,mode)	
+steam-17055427	0x00592FA0	Soldier_InitFromSgo		likely	0x005942BB 取 SGO 键 soldier_load_weapon，0x005944A9 逐把调 0x0058F360	名字按功能概括；此路径 8 项星级全填 5
 steam-17055427	0x00595C80	PlayerSpec_FromGameStatus		likely	edf6-all-forces docs/loadout-re.md: 0x00595CA4 解析到 0x020B2890	
 steam-17055427	0x00596B50	SoldierBase::Think		likely	RTTI slot 7 on SoldierBase 0x017D24D8, Engineer 0x017CF100 and AssultSoldier 0x017CDF28 all resolve to this implementation; edf6-all-forces npcai registers it as Think.	Shared implementation across player and NPC templates.
 steam-17055427	0x00598C50	SearchAttackTarget_Step		likely	edf6-all-forces src/target_grid.cpp/.h header comments (static, offline test against stock walk): stock functor step used by the soldier own search (call 0x0059777B, AssultSoldier slot 7 -> 0x005E0F20); functor vtable 0x017D24C0	
@@ -180,7 +234,7 @@ steam-17055427	0x0059A780	SoldierBase_RecordSync		likely	edf6-all-forces docs/un
 steam-17055427	0x0059ABB0	SoldierBase_OnUpdate		likely	edf6-all-forces docs/itembox-re.md: SoldierBase vtable 第 5 槽，拾取调用点 0x0059B938；zoom-re.md 同	
 steam-17055427	0x0059DE50	Player_PreloadResources		likely	edf6-all-forces docs/loadout-re.md: 读 GameStatus 兵种+武器，提交 0x007A3780	
 steam-17055427	0x005A2B50	Soldier_MoveAndLook		likely	edf6-all-forces docs/npc-navmesh-re.md: calls 0xE65A0 on [h+0x850] at 0x5A2C6E, calls 0x58F7E0 at 0x5A2DDB, writes stick h+0xD50/+0xD58	手工命名，类名未证实
-steam-17055427	0x005A3F90	Player_SpawnWithWeapon		likely	edf6-all-forces docs/loadout-re.md: 造人+造武器	
+steam-17055427	0x005A3F90	Player_SpawnWithWeapon		likely	edf6-all-forces docs/loadout-re.md: 造人+造武器	每次新建一个人，不是给现有人换装；模式 0 / 2 造武器，其余分支清空武器与背包列表且不造武器
 steam-17055427	0x005A9E50	MoveArea_ClampPosition		likely	edf6-all-forces docs/aircraft-re.md: 把位置夹回活动区域；itembox-re.md 同	名字按功能概括
 steam-17055427	0x005AABB0	BombingPlane_Init		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, BombingPlane native spawn path	migrated from function-labels.tsv
 steam-17055427	0x005AB240	BombingPlane_Update		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, IndirectFireUnit caller	migrated from function-labels.tsv
@@ -217,13 +271,21 @@ steam-17055427	0x00654A80	VehicleHelicopterBase::UpdateAttitude		likely	edf6-all
 steam-17055427	0x00656660	VehicleHelicopterBase::UpdateRotor		likely	edf6-all-forces docs/aircraft-re.md: 旋翼，参数 veh+0x1BC8	
 steam-17055427	0x0065A680	Car_FireMain_Slot82		likely	edf6-all-forces docs/stock-payload-re.md: RT>=0.8 时拉 veh+0x638 持有者开火	
 steam-17055427	0x0068A920	Weapon_LoadFromSgo		likely	edf6-all-forces docs/zoom-re.md: 武器加载器，读 SecondaryFire_Type/Parameter	名字按功能概括
+steam-17055427	0x00690BB0	Weapon_BeginFire		likely	0x00690C2A 判 LockonType(+0x6B0)；0x00690C48 / 0x00690C50 按 +0x6B8 把锁定数写入 +0x370 或 +0x368	锁定数为 0 时不开火
+steam-17055427	0x00692540	Weapon_FireFromMessage		likely	从参数 2 的读流取发射数据并重建锁定列表；0x006929E8 在 +0x6B8 非 0 时把锁定数写入 +0x368，随后调 0x00696FD0	名字按功能概括；由 0x00692347 尾跳
 steam-17055427	0x006934F0	Weapon_Update		likely	edf6-all-forces docs/zoom-re.md: 武器每帧；+0x13B 副开火沿；stock-payload-re.md 同	名字按功能概括
 steam-17055427	0x00695F10	Weapon_ZoomOff		likely	edf6-all-forces docs/zoom-re.md: 开着就关	
 steam-17055427	0x00696310	Weapon_ToggleZoom		likely	edf6-all-forces docs/zoom-re.md: +0x780 翻转，+0x784=倍率	
+steam-17055427	0x006967C0	Weapon_ApplyChargeScale		likely	按蓄力比例改写 +0xBE8、+0x368（0x0069684B）、+0x89C（0x00696899）；9 个直接调用者，如 0x0069C1A3	名字按功能概括
 steam-17055427	0x00698570	Weapon_SecondaryFireDispatch		likely	edf6-all-forces docs/zoom-re.md: 按 +0x690 跳表分派	
 steam-17055427	0x006A8B50	Weapon_RadioContact::UpdateCall		likely	reverse engineered: edf6-all-forces docs/airstrike-re.md, calls at 0x006A8DFB and 0x006A8EC8	migrated from function-labels.tsv
 steam-17055427	0x006BA950	AnimationModel_SetMotionAndWorld		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2 R1: [model+0x340] 非空时设动作（0x0116DFB0 / 0x01165A90 作用于 model+0x330），再对 model+0xA0 依次 0x01100B90、0x011005E0，尾跳 0x01100F10	tick 里调用时会改写渲染线程可能正在读的画面姿态
 steam-17055427	0x006C06A0	AnimationModel_SyncDrawPose		likely	edf6-all-forces docs/unlimited-fps-re.md §4.3.2；docs/fp-render-re.md §2：[this+0x31C] & 1 时依次调 0x011005E0、0x01100F10(this+0xA0)、0x011B30C0(this, this+0x110)	载具的第 3 槽经 0x00630220 也到这里
+steam-17055427	0x006D0D90	GunBattery2::GunBattery2		confirmed	0x0034D2C6 写入 _Ref_count_obj2<GunBattery2> 的 vtable 后，0x0034D314 对其 +0x10 调用	从 SGO 读参数；对象 0x6C0 字节
+steam-17055427	0x006D2640	GunBattery2_FireOne		likely	调用点 0x006D4303、0x006D5734；发射一发	
+steam-17055427	0x006D51C0	GunBattery2_Update		likely	各持有者每帧调用，如 0x0034FB98、0x00350EFA、0x00364E2E；处理蓄力、连发间隔和循环音	
+steam-17055427	0x006DB200	CharacterControl_Cling_Update		likely	edf6-all-forces docs/nan148-re.md §1: live NANWRITE stack 0x006DB521 <- 0x004A923D (InsectBase per-frame); ground probe branch at 0x006DB32A	着地探测命中法线非有限时会把 NaN 写进刚体位置（0x006DB51C）
+steam-17055427	0x006DBC90	FitTargetCollector_AddHit		likely	edf6-all-forces docs/nan148-re.md §3: vtable 0x017E74C8 slot 4; runs the Cling +0xC0 surface filter then 0x00D93980	
 steam-17055427	0x006E3CF0	Ragdoll_Teardown_A		guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: per record writes 0 to the on byte (0x006E3E01), then InstanceGroup_Clear (0x006E3E40)	与 0x006EC650 同类的两个拆除路径
 steam-17055427	0x006E49D0	Ragdoll_ReenablePart		guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: 0x006E4A00 writes 1 to the part node on byte, tail-jumps to 0x006EC230	
 steam-17055427	0x006E4A20	Ragdoll_EnterMode4		guess	edf6-all-forces docs/bullet-sweep-index-re.md §4: 0x006E4A3A writes 0 to each part node on byte, then calls 0x0017E720 and 0x006EC230	Ragdoll_SetPhysicsMode 的模式 4 分支
@@ -241,30 +303,67 @@ steam-17055427	0x0070E330	Script_FreeResourceGroup		confirmed	edf6-all-forces do
 steam-17055427	0x0070F0B0	Script_Mission		likely	edf6-all-forces docs/mission-cycle-re.md: 首次调用时加载 mission.bvm	
 steam-17055427	0x0070FAF0	Script_SetUsedWeapon		likely	edf6-all-forces docs/loadout-re.md: 任务脚本 SetUsedWeapon()	
 steam-17055427	0x0070FE00	Script_SystemReset		confirmed	edf6-all-forces docs/mission-cycle-re.md: 声明字符串 0x017EA990，0x0071C246 取地址注册	
+steam-17055427	0x0073D0D0	RoomReadyState_Ctor		likely	唯一调用点 0x008F2503（HUiRoom_Ctor，this = HUiRoom+0x9D0）；0x0073D194 把 +4 置 1	房间就绪握手对象
+steam-17055427	0x0073D2B0	RoomReadyState_Cancel		likely	+4 为 0 时直接返回；0x0073D2D9 把 +4 置 1，原因写进 +0x30，state 清 0，调 +0x70 / +0xB0 两个回调；调用点 0x0073E5FE、0x0073E8B1、0x0073E8C8、0x0073E9E2、0x008FBA9F、0x008FDBCB	第二参数是取消原因
 steam-17055427	0x0073D960	RoomReadyState_Update		likely	reverse engineered: edf6-all-forces docs/room-start-gate-re.md, HUiRoom update at 0x008FE3D9	migrated from function-labels.tsv
+steam-17055427	0x00744AB0	RoomMember_WeaponOverCapFlags		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: reads GS+0x14FC8 at 0x0074564B, over-cap mark for the member's 6 weapons; called from 0x007468C0	
+steam-17055427	0x00747380	RoomMember_WeaponOverCap		guess	edf6-all-forces docs/weapon-level-cap-re.md §4a: same comparison as 0x00744AB0, reads GS+0x14FC8 at 0x0074739E; no direct caller	
+steam-17055427	0x00747710	LobbyMember_SetLocalAttribute		likely	就绪握手在 0x0073D328、0x0073D882、0x0073E0CF、0x0073E808 用它写本机成员属性	按调用处的行为起名
 steam-17055427	0x00772560	UniqueKeyHolder_OnHavokBegin_Lambda		likely	edf6-all-forces docs/havok-mt-re.md: 订阅者表	
 steam-17055427	0x007813A0	NetRegister_BulletDerived		likely	edf6-all-forces docs/online-re.md: 诱饵 0x002A1560 调用，remoteOwned 由调用者给	
 steam-17055427	0x00781630	NetRegister_Enemy		likely	edf6-all-forces docs/online-re.md: 敌人/生物类十余处调用	
 steam-17055427	0x00781950	NetRegister_VehicleDelivery		likely	edf6-all-forces docs/online-re.md: 烟幕弹/Transporter slot50 调用，remoteOwned=!IsHost	
 steam-17055427	0x007834F0	NetRegister_MissionScriptSpawn		likely	edf6-all-forces docs/online-re.md: 0x001DE348 等处调用	
 steam-17055427	0x00784210	Net_IsHost		likely	edf6-all-forces docs/online-re.md: 不在房间返回 1，否则比较房主 0x00734F00	
+steam-17055427	0x007865A0	OnlineSession_UpdateLevelCapFlag		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called per frame from 0x00788460; writes GS+0x14FC8 at 0x00786A62 / 0x00786A80 from room switch [session+0x1678] and 0x000D8850	
 steam-17055427	0x0078E9A0	MissionSync_PackEquipment		likely	edf6-all-forces docs/loadout-re.md: 打包本机装备记录	
 steam-17055427	0x007A1DE0	ResourceWorker_LoadFile		likely	edf6-all-forces docs/loadtime-re.md §2: 只有 3 个调用点 0x007A3E26 / 0x007A255B / 0x007A284B，rcx=工作线程对象、rdx=路径 wstring；插件包装计时后实机每个资源文件进一次	第 3、4 参：资源类型与组；路径 wstring 容量 ≤7 时内联
 steam-17055427	0x007A3780	ResourceMgr_Preload		likely	edf6-all-forces docs/decoy-blast-re.md: Preload(*(img+0x020B29A8),path,2,-1)，调用点 0x0059DF21	
+steam-17055427	0x007A8A20	SoundHandle_IsPlaying		likely	按句柄 +8 的实例查是否仍在放；GunBattery2 更新 0x006D51C0 只在它为假时起循环音	
+steam-17055427	0x007A8A50	SoundInstance_IsPlaying		likely	每帧更新 0x007AF3E0 逐实例调用	
+steam-17055427	0x007A8B00	SoundHandle_Release		likely	0x007A8CD0 停止后调它放开实例；另有 0x007A8739、0x007A8990	
+steam-17055427	0x007A8BF0	SoundHandle_SetPitch		likely	写实例 +0x28 并置脏；0x007AED70 把该值换算成音分	1.0 为原音高
+steam-17055427	0x007A8C20	SoundHandle_SetPosition		likely	写实例 +0x40 的 vec4 并置脏	
+steam-17055427	0x007A8C70	SoundHandle_SetVolume		likely	写实例 +0x2C 并置脏	
+steam-17055427	0x007A8CD0	SoundHandle_Stop		likely	第二参数是淡出帧数：不大于 0 经 0x007A8E30 立即停；否则实例 +0x30 = 2、+0x34 = 帧数 / 60 秒；最后 0x007A8B00 放开句柄	调用后句柄即为空，淡出由每帧更新完成
+steam-17055427	0x007A8D60	SoundInstance_StepFade		likely	0x007AF3E0 每帧调用；推进 +0x34 剩余时间和 +0x38 系数	
+steam-17055427	0x007A8E30	SoundInstance_StopNow		likely	0x007A8CD0 在帧数不大于 0 时调用	
+steam-17055427	0x007AED70	Sound_ApplyInstanceParams		likely	0x007AF3E0 对脏实例调用；音高 v 先乘 0.5 并夹到 0..1，再线性映射到 -1200..+1200 音分	v = 1.0 对应 0 音分，可用范围 0..2
+steam-17055427	0x007AF3E0	SoundSystem_Update		likely	唯一调用者 0x00705957；逐实例推进淡变、查播放状态、提交变化的参数	
 steam-17055427	0x007B3010	Sound_SmoothVolume	void(void* sound, float dt)	likely	edf6-all-forces docs/unlimited-fps-re.md §4.2: +0x3C 每次逼近目标 0.1、+0xD8 每次加 0.01，经 0x007AED10 写音量；+0x30/+0x34 按 dt 倒数	按调用次数推进；唯一调用点 0x00705946
+steam-17055427	0x007B4510	SePreset_Play		likely	第一参数是音效预设，第二参数是位置，第三参数接收 SoundHandle；预设 +0x20 为空时直接返回；经 0x007AA8C0 起播	
+steam-17055427	0x007D0910	TsfManager_RegisterTextBox		likely	唯一调用者 0x007D428E；按需建 CTsfManager 单例，经 0x01184680 登记消息钩子，用 SendMessageW（IAT 0x01755F40）给窗口发消息 0x1000 并等待	文本框打开时走这里
+steam-17055427	0x007D0B50	TsfManager_InitThread		likely	唯一调用者 0x007D2CC7，在收到消息 0x1000 之后	初始化文本服务
+steam-17055427	0x007D1E50	TextBox_HandleWindowMessage		likely	钩子 0x007D2C40 对 CTsfManager +0x60..+0x68 的每个文本框在 0x007D2D02 调它	0x007D1EA2 会调 0x01183160
+steam-17055427	0x007D2C40	TsfManager_WindowMessageHook		likely	处理 0x10D、0x10E、0x10F、0x281、0x1000、0x1001 六个消息，之后逐个分给已登记的文本框	WM_IME_STARTCOMPOSITION / ENDCOMPOSITION / COMPOSITION 不再交给 DefWindowProcW；WM_IME_SETCONTEXT 的 lParam 清 0
 steam-17055427	0x007DB520	UiSoldierSelect_WriteSoldier		likely	edf6-all-forces docs/loadout-re.md: 写兵种/外观	
 steam-17055427	0x007DD680	UiWeaponSelect_WriteSelected		likely	edf6-all-forces docs/loadout-re.md: 写入选中武器	
+steam-17055427	0x007FA970	ui::HuiLayoutCallback::Draw_Slot02		likely	60 个界面类的 vtable 槽 2 都是它，包括 ui::HUiRoom、ui::HUiLobby、ui::HUiHQArmorLimit	各界面共用的绘制
 steam-17055427	0x00820250	HUiHudDamage::Notify_Slot21		likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: HUiHudDamage 通知槽	
 steam-17055427	0x008202B0	HUiHudDamage::Draw_Slot2		likely	edf6-all-forces docs/vehiclefps-0.1.66-re.md: HUiHudDamage 绘制槽	
 steam-17055427	0x0082B4D0	HUiHudRader::Draw_Slot2		likely	edf6-all-forces docs/hud-re.md: HUiHudRader vtable 第 2 槽，取 +0x90 位置画点；vehiclefps-0.1.66-re.md 同	
 steam-17055427	0x0086B370	HUiChatLambda_Move		likely	RTTI .?AV?$_Func_impl_no_alloc@V<lambda_1>@...HUiChat@ui@@...; vtable 0x017FF590 slot 1 = std::_Func_base::_Move (slot 3 _Target_type returns the lambda type descriptor 0x02067050)	migrated from function-labels.tsv; renamed from HUiChatLambda_Copy: MSVC _Func_base slot 0 is _Copy, slot 1 is _Move
+steam-17055427	0x0087A770	HUiHQArmorLimit_Refresh		likely	读 GS+0x6E68 的拥有数和 GS+0x6F88 的使用数更新显示；调用点 0x008794C4、0x0087AF97、0x0087B036、0x0087B0A7	
+steam-17055427	0x0087AF40	HUiHQArmorLimit_OnSetMax		likely	0x00879083 注册为回调；把「自己定了值」字节清 0，使用数写成上限	
+steam-17055427	0x0087B050	HUiHQArmorLimit_OnSliderDecide		likely	0x0087928B 注册为回调；把「自己定了值」字节置 1，使用数写成滑条值	
+steam-17055427	0x008B4280	HUiHQWeaponSelect_Ctor		likely	edf6-all-forces docs/weapon-level-cap-re.md §2/§4b: weapon select screen constructor; 0x008B43F6 jz skips installing the predicate when mode member 8 (online) is 0	
+steam-17055427	0x008BC850	HUiHQWeaponSelect_OverCapPredicate		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: _Func_impl vtable 0x01806918 slot 2; reads GS+0x14FC8 at 0x008BC863 then compares level > 0x000D8850 unsigned at 0x008BC873	
+steam-17055427	0x008EC020	ui::HUiLobby::OnRequest_Equip		likely	HUiLobby 构造在 0x008E3C9A 注册的回调	
+steam-17055427	0x008F2290	HUiRoom_Ctor		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called from HUiRoom factory slot 2; clears GS+0x14FC8 at 0x008F2747	
+steam-17055427	0x008F6B60	HUiRoom_KickConfirmCallback		likely	踢人确认框的回答回调：回答非 0 返回；进 HUiRoom+0xA88 的临界区，锁住目标用户的 weak_ptr，要求 +0x9D4 非 0，再在 0x008F6C55 调 0x012BE770	经转调 0x00904ED0 注册；0x00904ED6 是跳转
+steam-17055427	0x008FB620	HUiRoom_AskKick		likely	弹出踢人确认框，回答交给 0x008F6B60；经 0x00904F73 调用	
+steam-17055427	0x008FC020	ui::HUiRoom::OnRequest_Equipment		likely	HUiRoom_Ctor 在 0x008F2F9B 经 0x00811FC0 注册的回调	
 steam-17055427	0x008FD8F0	HUiRoom::Request_ReadyWait		likely	reverse engineered: edf6-all-forces docs/room-start-gate-re.md, callback registration	migrated from function-labels.tsv
+steam-17055427	0x00901100	HUiRoom_RefreshState		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called from 0x008F4062 and per-frame HUiRoom slot 1 0x008FE240; writes GS+0x14FC8 at 0x009016FF from room property 0x00747420	
+steam-17055427	0x0095B1E0	Weapon_IsOverLevelCap		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: reads GS+0x14FC8 then 0x000D8850; only callers 0x00885603 / 0x008AD203 (weapon name over-cap colour)	
 steam-17055427	0x009EAE60	Havok_SemaphoreWait		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): semaphore wait used by the task queue	
 steam-17055427	0x009EB0B0	Havok_ParallelFor		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): chunk size = max(1, n / (2 * physical cores)), independent of worker count	
 steam-17055427	0x00A06030	HkHardwareInfo_Construct		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): constructs the singleton at 0x020B8470	
 steam-17055427	0x00A0F4F0	HkDefaultTaskQueue_GetTask		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): critical section guarding a priority heap; on completion decrements successors dependency counts and releases the idle-thread semaphore (+0x150); no ready task: wait on own semaphore	
+steam-17055427	0x00B7EF80	hkaiNavigator_SetGoalReachedRadius		likely	edf6-all-forces docs/npc-navmesh-re.md §1: called from 0x000E7244 with create param +0x84 twice; stores navigator +0x16C / +0x170	士兵创建参数里该值为 2.0f
 steam-17055427	0x00D929F0	Havok_MakeCollisionFilterInfo	uint32_t __fastcall Havok_MakeCollisionFilterInfo(uint32_t layer, uint32_t group, uint32_t subsystem, uint32_t dontCollide)	likely	edf6-all-forces docs/havok-group-filter-re.md; docs/map-redesign-re-addbody.md: 0x00106120 以 (0x11,0,0,0) 调用得 0x11	bit0-4 layer，bit5-9 subsystem，bit10-14 dont-collide，bit15-30 group
 steam-17055427	0x00D93700	Havok_GroupFilter_IsCollisionEnabled		likely	edf6-all-forces docs/havok-group-filter-re.md: same non-zero group -> sub/dont rule without layer table; otherwise filter+0x24 layer bit table	别名: 组过滤器 isCollisionEnabled
+steam-17055427	0x00D93980	ClosestHitCollector_KeepNearest		likely	edf6-all-forces docs/nan148-re.md §3: copies hit +0x00..+0x6F into collector +0x30 only when hit fraction +0x20 is below the current nearest	非有限 fraction 原版自己会拒收
 steam-17055427	0x00D9E510	Havok_ShapeFunctionTable_Init		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: fills 0x100-byte per-shape-type rows of the table read through [0x020F1930] (callers index it by shape type << 8)	形状函数分派表初始化；type 8/11/13 的 +0x68 都是 0x00E30450
 steam-17055427	0x00DA0A10	hknpBodyCinfo::hknpBodyCinfo		likely	edf6-all-forces docs/map-redesign-re-refute.md: cinfo=desc+0x10；+0x08 置 0，+0x16 默认 0xFF，+0x88 默认 0xFFFF	upstream hknpBodyCinfo 默认值一致
 steam-17055427	0x00DA2020	hknpWorld::hknpWorld		confirmed	RTTI .?AVhknpWorld@@: 入口处向 [this]/[this+0x18]/[this+0x20] 写 vtable 0x018BC720/0x018BC740/0x018BC9C0	0x00DA2720 处调 0x00E13BA0 新建 quality 库，或取 worldCinfo+0x60 现成库，写 world+0x930
@@ -273,8 +372,11 @@ steam-17055427	0x00DA58F0	hknpWorld::addBody		likely	edf6-all-forces docs/map-re
 steam-17055427	0x00DA5FB0	hknpWorld::createBody		likely	hknpWorld vtable 0x018BC740 slot 11; timer string "TtAllocateBody"	createBody(iface, hknpBodyId* out, const hknpBodyCinfo*, ...)
 steam-17055427	0x00DA72A0	hknpWorld::commitAddBodies		confirmed	hknpWorld vtable 0x018BC740 slot 15; timer string "TtCommitAddBodies", API command 0x32	
 steam-17055427	0x00DA8B00	hknpWorld::destroyBodies		confirmed	hknpWorld vtable 0x018BC740 slot 12; string ref "LtDestroyBodies" (0x018BD2C0)	退关删 body 也走这里
+steam-17055427	0x00DAB170	HavokWorld_GetBody		likely	edf6-all-forces docs/nan148-re.md §3: world vtable +0x80; [world+0x18] + (id & 0xFFFFFF) * 0xB0	
 steam-17055427	0x00DAB360	Havok_getBodyProperty		likely	edf6-all-forces docs/gravity-re.md: 读槽 29，返回属性值地址	
+steam-17055427	0x00DABA20	HavokWorld_GetMotion		likely	edf6-all-forces docs/nan148-re.md §3: world vtable +0xF8; [world+0x158] + id * 0x80	
 steam-17055427	0x00DAC200	Havok_isBodyValid		likely	edf6-all-forces docs/gravity-re.md: flags&3 且 +0x50==id（读槽 13）	
+steam-17055427	0x00DADAB0	hknpWorld_RebuildMotionMass		likely	hknpWorld vtable 0x018BC740 slot 52；API 命令 0x3A0200；0x00DADB9E / 0x00DADC0C 调 0x00E41170，结果经 0x00DF74B0 写入 motion	参数 (iface, motion 号)；号不做越界检查；名字按功能概括
 steam-17055427	0x00DAE1B0	hknpWorld::removeBodies		confirmed	hknpWorld vtable 0x018BC740 slot 16; timer string "LtRemoveBodies", API command 3	
 steam-17055427	0x00DAF270	Havok_setBodyProperty		likely	edf6-all-forces docs/gravity-re.md: 写槽 45；key0=SceneObject*，0x8001=Body*	
 steam-17055427	0x00DC3CF0	Havok_CompoundShape_Ctor		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md 2.5: 0x00181420 建 compound 时调用，写 vtable 0x018A9860，对象 0x110 字节	
@@ -284,8 +386,13 @@ steam-17055427	0x00DF84C0	Havok_BodyQuality_ctor		likely	edf6-all-forces docs/ma
 steam-17055427	0x00E13BA0	Havok_BodyQualityLibrary_Create		likely	edf6-all-forces docs/map-redesign-re-refute.md: 唯一调用点 0x00DA2720（在 0x00DA2020 内）	参数取 worldCinfo+0xD4/+0xD5/+0x84；建 14 个预设
 steam-17055427	0x00E30450	Havok_Shape_ConvertVertexIdsToVertices_NotImplemented		confirmed	string ref "convertVertexIdsToVertices" at 0x00E304F3; int3 at 0x00E30511	未实现断言桩；形状函数表 +0x68，三种形状共用；复合形状或高度场被当凸叶处理时会走到这里
 steam-17055427	0x00E3E770	Havok_FindPropertyTable		likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: open-addressing lookup of the property table by key; pure; used by getBodyProperty 0x00DAB360	
+steam-17055427	0x00E41170	hknpBodyManager_CalcMassProperties		likely	this=world+0x28；取 body+0x78 的 shape、world+0x90 的质量、world+0xA0 的质量分布，尾跳 0x00E411C0	名字按功能概括
+steam-17055427	0x00E411C0	hknpShape_CalcScaledMassProperties		likely	只有 0x00E411B0 与 createBody 内 0x00DA639B 调用；按 质量/形状自带质量 缩放惯量	质量为负时用形状自带质量；名字按功能概括
+steam-17055427	0x00E42070	hknpBodyManager_InitBody		likely	createBody 在 0x00DA6538 / 0x00DA6558 调用；0x00E421D5 把 cinfo+0x70 写入 world+0x90 的质量表	名字按功能概括
 steam-17055427	0x00E4D160	hknpWorld::castRay		confirmed	edf6-all-forces docs/raycast-re.md: hknpWorld vtable 第 54 槽，函数内引用 "TtWorldCastRay" 字符串	
 steam-17055427	0x00E4D260	Havok_World_CastShape_Slot		likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: world read-interface slot 0x1B8 reached from 0x011A70B0 (castShape)	hknpWorld::castShape 的读接口槽，未核 RTTI
+steam-17055427	0x00E4FBF0	hknpWorld_SetBodyDensity		guess	hknpWorld vtable 0x018BC740 slot 32；0x00E4FC18 取形状质量属性，首个 float 乘参数后调槽 31	首个 float 是否为体积未证实
+steam-17055427	0x00E4FF50	hknpWorld::setBodyMass		likely	hknpWorld vtable 0x018BC740 slot 31；API 命令 0x130200；0x00E4FFD6 写质量表	参数 (iface, bodyId, 质量, 模式)；动态体且模式不为 2 时调槽 52
 steam-17055427	0x00E51280	hknpWorld::setBodyQuality		likely	edf6-all-forces docs/map-redesign-re-refute.md: hknpWorld vtable 0x018BC740 slot 37；API command 0x190200；写 body+0x89 后调 0x00E52080、0x00DAA430	rcx=world+0x18, edx=bodyId, r8b=qualityId, r9d=mode
 steam-17055427	0x00E51380	hknpWorld::setBodyShape		likely	edf6-all-forces docs/map-redesign-re-addbody.md: hknpWorld vtable 0x018BC740 slot 34；API command 0x160200；比较 body+0x78，调 0x00DE9630 更新 AABB/质量	rcx=world+0x18, edx=bodyId, r8=hknpShape*
 steam-17055427	0x00E549F0	Havok_CollisionDispatchPairTable_Ctor		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: builds the 13x13 per-dispatchType pair table read at 0x00EBCE6D through world+0x518	默认项 0x00E55010 断言
@@ -293,6 +400,7 @@ steam-17055427	0x00E7E570	hknpMultithreadedSimulation::BuildCollideTasks		likely
 steam-17055427	0x00E82390	hknpMultithreadedSimulation::BuildSolveTasks		likely	edf6-all-forces docs/havok-mt-re.md: solve 任务由此构建	
 steam-17055427	0x00EABEA0	Havok_ConvexCompositeCollisionCache_Create		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: dispatch pair (2,3) entry; writes detector index 4 (hknpConvexCompositeCollisionDetector) into the cache	
 steam-17055427	0x00EACA50	Havok_SignedDistanceFieldCollisionCache_Create		likely	edf6-all-forces docs/map-redesign-re-underlay-crash.md: dispatch pair (2,4)/(3,4) entry; writes detector index 6 (hknpSignedDistanceFieldCollisionDetector) into the cache	只看 body 顶层形状的 dispatch
+steam-17055427	0x0101F1EC	Audio_Compute3DPan		likely	edf6-all-forces docs/nan148-re.md §1: picks a table by channel count 1/2/4/5/6/8; azimuth wrap loop at 0x0101F9B9 never ends on NaN while holding 0x020F4B70	
 steam-17055427	0x010AB600	BVM_ExecuteInstruction		likely	reverse engineered: edf6-all-forces docs/edf5-online-re.md, dispatch table 0x010AC49C	migrated from function-labels.tsv
 steam-17055427	0x010FF4E0	Render_DrawMesh		likely	edf6-all-forces docs/perf-probe-re.md: call sites 0x01103FD1, 0x006C30CB; counted live once per mesh (M001 ~180 a frame)	5 个参数
 steam-17055427	0x010FFC50	ResourceLoader_RegisterBuiltins		guess	edf6-all-forces docs/map-redesign-re-rabtex.md: 在注册表 0x021358E8 登记 "MODEL"→0x01107DB0、"TEXTURE"→0x01110E80	
@@ -329,6 +437,7 @@ steam-17055427	0x01133C50	StreamResourceManager_GetArchiveRecord		likely	edf6-al
 steam-17055427	0x01133FC0	StreamResourceManager_SetPaused		likely	edf6-all-forces docs/map-redesign-re-rabtex.md: 0x0110B527 以 1、0x0110B644 以 0 调用，改 +0x34 暂停计数	
 steam-17055427	0x01134B10	StreamResourceManager_QueueTextureRequest		likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x01134CCF 调 0x00071230，0x01134CD7 cmp eax,-1，-1 时返回 false 不排请求	HD 成员缺失时 lod 贴图照常使用
 steam-17055427	0x0113F520	Gpu_CreateBuffer		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0113F53C..0x0113F54F 调 [device_wrapper+0x80] 的 vtable+0x18（ID3D11Device::CreateBuffer）	
+steam-17055427	0x01149100	ShaderResource_LoadByName		likely	0x0015D6C0 传着色程序名；另有 0x002D0E73、0x002DA8B7、0x006C3BA8、0x007CA309	
 steam-17055427	0x0115ED70	Renderer_GetInputLayout		likely	edf6-all-forces docs/loadtime-re.md §1: 在 renderer+0x29F4 锁下线性比较 renderer+0x2A60 的 0x28 字节条目（键在 +8，8 个 dword），未命中则创建并追加；0x0115EDD0 复制元素的名字指针	缓存从不删除条目
 steam-17055427	0x0115F3D0	Renderer_GetInputLayout_Alt		guess	edf6-all-forces docs/loadtime-re.md §1: 另一个输入布局查找入口，0x0115F42E 调 0x01117AD0 建键，查同一缓存	
 steam-17055427	0x0115F970	Gpu_CreateVertexBuffer		likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x0115F9B1..0x0115F9BC ByteWidth=stride×count, Usage=DEFAULT, BindFlags=1, CPUAccessFlags=0	
@@ -341,8 +450,12 @@ steam-17055427	0x0116F650	Anim_RunBatch		likely	edf6-all-forces docs/scene-pool-
 steam-17055427	0x01182A00	ActionSource_Set		likely	edf6-all-forces docs/unlimited-fps-re.md: 写动作源 +0x48 值 / +0x4C 按住；0x01188738 / 0x01188756 写鼠标 X / Y	
 steam-17055427	0x01182A10	Input_SampleFrame		likely	edf6-all-forces docs/perf-probe-re.md: main loop 0x011A2FF3, once a frame after the tick wait, before Application_Update (0x00705530)	帧锚点
 steam-17055427	0x01182BC0	ActionWrapper_Update		likely	edf6-all-forces docs/unlimited-fps-re.md: 清 +0x11/+0x12/+0x13 边沿后按源的变化重设，长按重复倒数减 n；全 EDF.dll 154 处调用	
+steam-17055427	0x01183160	MainWindow_SetImeEnabled		likely	对主窗口 0x021360A8 用 ImmAssociateContext 接回或摘掉保存的上下文，并写 0x021360BA；调用点 0x007D1EA2、0x007D2C8C（传 0）、0x007D2CBB（传 1）	
 steam-17055427	0x011831F0	Input_TakeMouseDelta		likely	edf6-all-forces docs/unlimited-fps-re.md: 0x01188479 调用，dl=1 时拷出 0x01FEEE20 的 16 字节并重置为 0x01765B30	
 steam-17055427	0x011832D0	Input_TakeWheel		likely	edf6-all-forces docs/unlimited-fps-re.md: 0x01188480 调用，cl=1 时返回并清零 0x021360C0	
+steam-17055427	0x011832F0	MainWindow_GetActiveHandle		likely	副窗口句柄 0x021360B0 非空时返回它，否则返回主窗口 0x021360A8	
+steam-17055427	0x01183470	MainWindow_Create		likely	唯一调用者 0x011844E3；0x011837AB 取 IME 上下文存进 0x02135FF8，0x011837C0 用 ImmAssociateContext 传空摘掉	建窗后主窗口默认没有输入法
+steam-17055427	0x01184680	MainWindow_SetMessageHook		likely	写全局 0x02135FF0；调用点 0x007D061B、0x007D06FF、0x007D09FF	
 steam-17055427	0x0118A1B0	GameObject_Destroy		likely	edf6-all-forces docs/aircraft-re.md: 幂等；注销 0x020B2958 中的 shared_ptr	名字按功能概括
 steam-17055427	0x0118A3E0	SceneObject_ClearFlagBits		likely	edf6-all-forces docs/plugin-bullet-model-re.md: clears the bits in the argument of obj+0x1A	
 steam-17055427	0x0118A4B0	SceneObject_RequestUpdateList		likely	edf6-all-forces docs/plugin-bullet-model-re.md: sets obj+0x1A bit0, putting it on scene manager list +0x420 (vtable slot 3 called per frame)	别名: 0x118A4B0 置位
@@ -362,6 +475,7 @@ steam-17055427	0x011997A0	System_Viewport_BuildTargets		likely	edf6-all-forces d
 steam-17055427	0x011A2E90	MainLoop_Run		likely	edf6-all-forces docs/perf-probe-re.md: .pdata starts here, called from 0x00703417; the per-frame loop runs in its chained fragments 0x011A2ECA..0x011A3116, one pass a frame: tick wait, steps clamped to 3 at 0x011A2F76, input, update, fence, present	
 steam-17055427	0x011A70B0	Havok_QuerySphere		likely	edf6-all-forces docs/map-redesign-re-fmbrt.md: 0x0054279A 以 GDI+0x30 为中心调用，结果交给 0x00542860	
 steam-17055427	0x011A7EE0	Havok_CastRay		likely	edf6-all-forces docs/raycast-re.md: GetGroundPosition 在 0x002088AA 调用	
+steam-17055427	0x011AA560	HavokWorld_ClosestPointSphereQuery		likely	edf6-all-forces docs/nan148-re.md §3: input position float4, radius +0x10, filter info +0x14; calls world vtable +0x1C0	
 steam-17055427	0x011AA760	xgs::havok::internal::myBroadphaseAABBHitCollector::addBroadphaseHit		likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: vtable 0x01AE2B08 slot 6; for each broadphase candidate asks the +0x28 world filter (slot 0x30), then calls the +0x50 collector slot 0 with body id (body+0x50); always returns false	静态分析；类名取自笔记，未在本表核 RTTI
 steam-17055427	0x011AC750	Havok_World_CreateBody	void __fastcall Havok_World_CreateBody(void * world, void * outBody, void * desc)	likely	edf6-all-forces docs/map-redesign-re-refute.md: 0x011ACA35..0x011ACA49 [r15+0x58]+0x18 调写接口 slot 11；desc[0]!=0 时 0x011ACA67 调 slot 13；0x011ACA6A 分配 0x110	21 个调用者，含地图 0x0017D644
 steam-17055427	0x011ACCD0	Havok_World_RegisterMaterial		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x011AC750 在 desc+0x180 为空时按 desc+0xC0 新建材质	
@@ -369,6 +483,8 @@ steam-17055427	0x011ACF60	Havok_World_RegisterMotionProperties		likely	edf6-all-
 steam-17055427	0x011AD220	Havok_World_GetBodyShared		likely	edf6-all-forces docs/gravity-re.md: 同 GetBody 并 lock weak，失败抛 bad_weak_ptr	
 steam-17055427	0x011AD2E0	Havok_World_GetBody		likely	edf6-all-forces docs/gravity-re.md: 先调 isBodyValid 再取属性 key 0x8001；bullet-pass-re.md 同	返回裸指针
 steam-17055427	0x011AD340	Havok_World_Create		likely	edf6-all-forces docs/map-redesign-re-havok.md: 0x01193400 调它建 g+0x10 与 g+0x130 两个世界；内调 0x00DA2020	
+steam-17055427	0x011AF660	Havok_WalkController_AddToWorld		likely	不在世界里时以 (id, 1) 调写接口槽 13；0x011B8DC0 是跳到这里的转发桩	
+steam-17055427	0x011AF9D0	Havok_WalkController_RemoveFromWorld		likely	在世界里时以 (&id, 1) 调写接口槽 16；0x011B97F0 是转发桩	
 steam-17055427	0x011B0580	Havok_Body_ctor		likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x110 字节；0x011B05F1/0x011B061A/0x011B0621 写 +0xF0 bodyId、+0x100 World*	
 steam-17055427	0x011B0780	Havok_BodyCreateInfo_ctor		likely	edf6-all-forces docs/map-redesign-re-refute.md: 默认 byte [desc+0]=1；+0x180..+0x1A0 清零；+0xC0/+0x110 构造材质/运动属性模板	布局见 shared/types/HavokBodyCreateInfo.tsv
 steam-17055427	0x011B0940	Havok_Body_AddToWorld		likely	edf6-all-forces docs/gravity-re.md: Body 包装表	
@@ -399,14 +515,25 @@ steam-17055427	0x011B5B30	Render_ExecuteUmbraVisibility_Far		likely	edf6-all-for
 steam-17055427	0x011B6770	Render_RecordFarVisibility		likely	edf6-all-forces docs/umbra-reuse-re.md: 游戏线程录制远景视图的可见性命令，执行器为 0x011B5B30；调用点 0x01197F93	
 steam-17055427	0x011B6AA0	Render_RecordMainVisibility		likely	edf6-all-forces docs/umbra-reuse-re.md: 游戏线程录制主视图的可见性命令，执行器为 0x011B5A70；调用点 0x01198656	
 steam-17055427	0x011B6F90	Render_RecordShadowVisibility		likely	edf6-all-forces docs/umbra-reuse-re.md: 游戏线程录制阴影可见性命令，按级联循环 2 次，执行器为 0x011B5A70；调用点 0x01197EC0	
+steam-17055427	0x011B8E10	Havok_WalkController_Create		likely	6 个直接调用者，人类的是 0x0056AEEC；参数 3 的创建参数 +0x34 是质量	创建参数不是 hknpBodyCinfo，见 shared/types/HavokWalkControllerCinfo.tsv
+steam-17055427	0x011B9890	Havok_WalkController_Step		likely	0x00575BC3 对 human+0x680 调用；合成速度后经 0x011AFA70 → 0x011E01C0 写给刚体	不读质量
 steam-17055427	0x011DAE60	MainLoop_CountTicks		likely	edf6-all-forces docs/frame-pacing-re.md: QPC 计时，周期 freq*100/5994；只由 0x011A2F4F 与 0x011A2F6B 调用，返回过去的 tick 数	
 steam-17055427	0x011DFD50	CustomCharRigidBody_PostCollide		likely	edf6-all-forces docs/havok-mt-re.md: world signal 订阅者，+0x860	
 steam-17055427	0x011DFF70	CustomCharRigidBody_PostSolve		likely	edf6-all-forces docs/havok-mt-re.md: world signal 订阅者，+0x870	
 steam-17055427	0x011DFF90	CustomCharRigidBody_PreCollide		likely	edf6-all-forces docs/havok-mt-re.md: world signal 订阅者，+0x858，0x011DDD20 订阅	
+steam-17055427	0x011E01C0	Havok_WalkBody_SetVelocity		likely	只由 0x011AFA9F 调；与 motion+0x60 比较，有变化才调写接口槽 20 (+0xA0)	直接写速度，不读质量
 steam-17055427	0x011E1630	Render_SubmitDraw		likely	edf6-all-forces docs/perf-probe-re.md: (system, object, pass in r8d); call sites 0x011E255C 0x011E25F9 0x011E3A3F 0x011E4029 0x011E40BC	M001 每帧 pass0..3 约 28/28/12/232 次
 steam-17055427	0x011E2120	UmbraCommander_Command		likely	edf6-all-forces docs/umbra-reuse-re.md: vtable 0x01AE5288 槽 1，按命令号分发 Umbra 回调（收集可见实例、遮挡 pass、发 / 取遮挡查询、绘制）	可见实例在同一次 processVisibility 内画掉，不跨帧保留
 steam-17055427	0x011E7E20	asCContext::ExecuteNext		confirmed	upstream source match: AngelScript 2.28.2 as_context.cpp, dispatch 0x011E7E93, caller 0x011E59B3	migrated from function-labels.tsv
 steam-17055427	0x011FD0D0	asGetLibraryVersion		confirmed	upstream source match: AngelScript 2.28.2, returns version string at 0x01AEBC00	migrated from function-labels.tsv
+steam-17055427	0x012AC260	LobbyUser_SetOwnerFlag		likely	按 bool 置 / 清用户 +0x10 的 bit2（值 4）；0x012B8CC0 对旧房主清、对新房主置	
+steam-17055427	0x012AC6F0	LobbyUser_IsOwner		likely	读用户 +0x10 的 bit2（值 4）	
+steam-17055427	0x012B8CC0	Lobby_SetOwnerRecord		likely	清旧房主的 bit2，给新用户置位，写回成员集合 +0x28 / +0x30；函数内没有 EOS 调用；调用点 0x012BE1E2、0x012BF3EF	只更新本地的房主记录，不是转让请求；真正的转让调 EOS_Lobby_PromoteMember，见 0x012C0451、0x012C1B8E
+steam-17055427	0x012B9F70	Lobby_OnKickMemberComplete		likely	0x012BE822 把它作为完成回调传给 EOS_Lobby_KickMember	
+steam-17055427	0x012BCEF0	Lobby_GetOwner		likely	锁成员集合 lobby+0x160 的 +0x28 / +0x30 weak_ptr，返回 shared_ptr（0x012BCF06、0x012BCF33）	房主已不在时返回空
+steam-17055427	0x012BCF50	Lobby_GetLocalUser		likely	复制成员集合 lobby+0x160 的 +0x18 / +0x20 shared_ptr	
+steam-17055427	0x012BE580	Lobby_IsLocalOwner		likely	比较本机用户与房主；0x012BE770 开头用它把关	
+steam-17055427	0x012BE770	Lobby_KickMember		confirmed	经 IAT 0x01755210 调导入函数 EOS_Lobby_KickMember，目标取用户 +0x18（0x012BE7E1）；调用点 0x008F6C55、0x012BEDF3、0x012C0568、0x012C1478	本机不是房主时静默返回，不报错
 steam-17055427	0x012DA768	CRT_CxxThrowException_Thunk		likely	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054E350 调它抛 C++ 异常；该地址是经导入表的间接跳转	GameObject_LoadCameraSetting 取不到 camera 键时经它抛异常
 steam-17055427	0x0130F380	HkCpuThreadPool_Construct		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): receives cinfo with numThreads at +4, called at 0x0118F1E7	
 steam-17055427	0x0130F850	HkCpuThreadPool_AddWorker		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): adds one worker thread; used by setNumThreads	

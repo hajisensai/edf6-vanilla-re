@@ -24,8 +24,10 @@ EDF.dll，Havok 2020.1 hknp。地址都是 RVA。
 | 14 | 0x00DA5170 | addBodies | LtAddBodies |
 | 15 | 0x00DA72A0 | commitAddBodies | TtCommitAddBodies |
 | 16 | 0x00DAE1B0 | removeBodies | LtRemoveBodies |
+| 31 | 0x00E4FF50 | setBodyMass | API 命令 0x130200，见 soldier-mass-and-weapons.md |
 | 34 | 0x00E51380 | setBodyShape | API 命令 0x160200 |
 | 37 | 0x00E51280 | setBodyQuality | API 命令 0x190200 |
+| 52 | 0x00DADAB0 | 重算 motion 质量（按功能命名） | API 命令 0x3A0200 |
 
 - setBodyShape(iface, bodyId, shape, u8)：shape 与 body+0x78 相同直接返回；否则延迟释放旧 shape，经 0x00DE9630 更新 AABB / 质量。
 - setBodyQuality(iface, bodyId, u8 quality, mode, stackArg)：写 body+0x89，再刷新 motion（0x00E52080）和缓存（0x00DAA430）。直接写 body+0x89 会绕过这两步。

@@ -1,0 +1,11 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	1	dirty	bool	likely	各设置函数置位；0x007AF3E0 提交后清	
+steam-17055427	0x0010	4	playback_id	int	likely	-1 表示没有在放	
+steam-17055427	0x0014	4	player_index	int	likely	起播和查状态时用作播放器下标	
+steam-17055427	0x0028	4	pitch	float	likely	0x007A8BF0 写；0x007AED70 换算成音分	1.0 为原音高
+steam-17055427	0x002C	4	volume	float	likely	0x007A8C70 写；提交时乘 +0x38	
+steam-17055427	0x0030	4	fade_state	int	likely	0x007A8CD0 写 2；0x007A8D60 按它分支	1 淡入，2 淡出
+steam-17055427	0x0034	4	fade_seconds_left	float	likely	0x007A8CD0 写 帧数 × 常量 0x0179F358（1/60）	
+steam-17055427	0x0038	4	fade_scale	float	likely	0x007A8D60 每帧更新，提交音量时相乘	
+steam-17055427	0x0040	16	position	vec4	likely	0x007A8C20 写	
+steam-17055427	0x0060	1	is_positional	bool	likely	提交参数时决定是否走定位分支	

@@ -151,4 +151,4 @@ Reasons that cannot be verified, such as "guessed from the pseudocode", are not 
 
 ## 8. License
 
-The tool code and the `shared/` data are both under the MIT license (see [LICENSE](LICENSE)). The third-party code bundled in `edf6re_lib/` keeps its original license (such as `edf6re_lib/LICENSE.edf6-cpk`). By submitting, you agree to publish your contribution under the licenses above.
+The tool code and the `shared/` data are both under the GNU General Public License v3.0 or later (GPL-3.0-or-later) (see [LICENSE](LICENSE)). The third-party code bundled in `edf6re_lib/` keeps its original license (such as `edf6re_lib/LICENSE.edf6-cpk`). By submitting, you agree to publish your contribution under the licenses above.
