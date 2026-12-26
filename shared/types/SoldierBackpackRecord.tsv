@@ -1,0 +1,3 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	4	weapon_index	i32	likely	0x0058F360 用它与当前武器序号比较	结构步长 0x20；数组在 SoldierBase+0x1A00
+steam-17055427	0x0014	4	hold_frames	i32	guess	0x0058F360 内由 0x006ACEC0 写入	含义按写入函数推断
