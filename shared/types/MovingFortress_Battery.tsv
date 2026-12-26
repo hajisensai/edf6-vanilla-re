@@ -1,0 +1,6 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	vftable	void*	confirmed	RTTI .?AVMovingFortress_Battery@@，vtable 0x017C7268	
+steam-17055427	0x0E20	16	aim_origin	vec4	likely	0x004D4E40 写自身位置	
+steam-17055427	0x0E30	16	aim_point	vec4	likely	0x004D4E40 写目标锁定点	
+steam-17055427	0x0F00	16	current_rotation	quat	likely	0x004D1CD6 每帧向 +0xF10 插值	
+steam-17055427	0x0F10	16	target_rotation	quat	likely	0x004D4E40 写目标朝向	

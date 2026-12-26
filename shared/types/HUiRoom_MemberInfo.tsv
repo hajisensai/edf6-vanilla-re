@@ -1,0 +1,6 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	vftable	void*	confirmed	RTTI .?AVMemberInfo@HUiRoom@ui@@，vtable 0x0180AC00	对象共 0xA8 字节（0x00901A8F 连控制块分配 0xB8）
+steam-17055427	0x0010	1	has_name	bool	likely	0x00901DC3 写完名字后置 1，旧值参与「有没有变化」的判断	
+steam-17055427	0x0018	32	name	std::wstring	likely	0x00901D31 取成员名字（0x007463B0），0x00901D39 起与 +0x18 比较，不同就在 0x00901DB8 赋值；长度 +0x28，容量 +0x30	
+steam-17055427	0x0050	72	weapon_entries	struct[6]	likely	0x00901E44..0x00901EB9 逐条写：每条 12 字节，+0 有值、+4 int、+8 有值、+9 字节；数据来自 0x00747580	「武器」是推断：每名成员 6 条，与出击记录写 6 把武器一致
+steam-17055427	0x0098	16	user_weak	weak_ptr<LobbyUser>	likely	0x00901B52 写入；0x00903A5A..0x00903A8C 锁定	

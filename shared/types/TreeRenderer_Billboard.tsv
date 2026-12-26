@@ -1,0 +1,5 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	vftable	void*	confirmed	RTTI .?AVTreeRenderer_Billboard@@，vtable 0x0178FF60	
+steam-17055427	0x0018	4	near_distance_sq	float	likely	0x00178D64 写入：配置大于 0 时是平方再乘一个系数	
+steam-17055427	0x001C	4	switch_distance_sq	float	likely	0x00178D7F 写入：算法同 +0x18	与 +0x18 的分工未细分
+steam-17055427	0x0020	4	far_distance_sq	float	likely	0x00178BE0：配置不大于 0 时写 500.0 的平方	

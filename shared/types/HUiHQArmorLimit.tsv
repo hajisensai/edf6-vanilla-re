@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	8	vftable	void*	confirmed	RTTI .?AVHUiHQArmorLimit@ui@@，vtable 0x018005C8	
+steam-17055427	0x0520	4	player_index	int	likely	0x0087AF40、0x0087B050 用它算 GameDataMgr 里的位置	
+steam-17055427	0x0798	4	soldier_class	int	likely	同上	
+steam-17055427	0x07C0	4	points_max	int	likely	0x0087AF40 把它写成使用数	
+steam-17055427	0x07C4	4	points_current	int	likely	0x0087A770 刷新	
+steam-17055427	0x07C8	4	points_slider	int	likely	0x0087B050 把它写成使用数	
