@@ -1,0 +1,2 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0034	4	mass	float	likely	0x0056AD97 写默认 100，0x0056AECF 用 SGO 键 human_character_control_mass 覆盖；0x011B8E10 参数 3	

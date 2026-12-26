@@ -6,4 +6,5 @@ steam-17055427	0x0014	2	materialId	u16	likely	edf6-all-forces docs/map-redesign-
 steam-17055427	0x0016	1	qualityId	u8	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 默认 0xFF	
 steam-17055427	0x0030	16	position	vec4	likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x011B1B50 写 desc+0x40	
 steam-17055427	0x0040	16	orientation	float4	likely	edf6-all-forces docs/map-redesign-re-addbody.md: 0x011B1B50 写 desc+0x50 四元数；ctor 默认单位四元数	
+steam-17055427	0x0070	4	mass	float	likely	0x00DA6328 传给 0x00E411C0；0x00E42070 写入质量表	
 steam-17055427	0x0088	2	motionPropertiesId	u16	likely	edf6-all-forces docs/map-redesign-re-refute.md: ctor 默认 0xFFFF	
