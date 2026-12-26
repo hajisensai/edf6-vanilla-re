@@ -1,0 +1,4 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0050	8	body	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: xgs Body*	记录步长 0xC0
+steam-17055427	0x00B0	8	group_node	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: node returned by InstanceGroup_AddInstance (0x006E8DD5)	
+steam-17055427	0x00B8	8	group	ptr	likely	edf6-all-forces docs/bullet-sweep-index-re.md §4: group = ragdoll+0x110 (0x006E8DC6); non-null only when a node exists	
