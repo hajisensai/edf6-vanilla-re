@@ -30,6 +30,14 @@
 - 可见实例是活的渲染节点指针，在同一次 processVisibility 里就被画掉。**没有能留到下一帧的可见集对象。**
 - 该函数里有 9 处 immediate context Flush。
 
+**遮挡查询读取（cmd 6 → `0x01631790` `Renderer_ReadOcclusionQuery`）**
+
+- `0x011E4244` 是 `0x01631790` 在全镜像中的唯一直接调用点，第 5 参数为 Umbra 的 `wait` 标志。
+- 入口先连续调用 3 次 `MSVCP140.dll!_Xtime_get_ticks`（导入桩 `0x012D840B`，IAT `0x01755C28`）记录起始时刻。
+- 当 `queryWrap+0x08 == 0` 时，自旋获取 `renderer+0x29F0` 锁（CAS `0 -> -1`，每 1024 次 `Sleep(1)`），随后对 `ID3D11DeviceContext*`（`[renderCtx+0x08]`）调用 `GetData(queryWrap[0], outPixels, 8, 0)`（vtable `+0xE8`）。
+- 传入的 `GetDataFlags` 固定为 `0`（未带 `D3D11_ASYNC_GETDATA_DONOTFLUSH`），因此在查询尚在 GPU 管线中返回 `S_FALSE` 时，即便 `wait == 0` 也会触发隐式命令缓冲 Flush；`wait != 0` 时自旋循环里每次重试都会继续触发 Flush。
+- 超时阈值由只读常量 `0x01791E98`（`10000000.0f`，tick/秒）与 `0x01765A80`（`1000.0f`，毫秒换算与上限）算出，固定为 1.0 秒。若 `GetData` 返回设备丢失码（`0x887A0005..0x887A0007`，即 `DXGI_ERROR_DEVICE_REMOVED / HUNG / RESET`）或超时，清零 `*outPixels` 并返回 `false`。
+
 **umbra_sandlot.dll 的线程**
 
 - 只有一个 worker 线程。导出的 initThreads 是空桩，不能多开 worker。
