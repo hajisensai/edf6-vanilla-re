@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	4	kind	u32	likely	0x0022DC10 / 0x0022DF30 读取 [target+0x00] 分派阵营关系与 kind_mask 位	0=敌方锁定点，1/2=友方或特殊锁定点
+steam-17055427	0x0008	8	owner	GameObjectBase*	likely	0x0022DC10 读取 [target+0x08] 后访问 +0x2E8 死亡标记与 +0x314 阵营号	所属游戏对象
+steam-17055427	0x0010	16	position	vec4	likely	0x0022DF30 于 0x0022DFB8 读取 16 字节位置并与 cone+0x30 做差	世界坐标（xyz 参与距离与视锥投影）
+steam-17055427	0x0020	4	range_scale	float	likely	0x0022DF30 于 0x0022DFC1 与 cone+0x50 相乘作有效射程，于 0x0022E16B 除前向投影后写回 out+0x10	单目标射程倍率
+steam-17055427	0x0029	1	relation_enabled	u8	likely	0x0022DC10 入口检查 byte [target+0x29]，为 0 直接返回 false	目标关系筛选开关
+steam-17055427	0x002A	1	cone_enabled	u8	likely	0x0022DF30 入口检查 byte [target+0x2A]，为 0 直接返回 false	视锥锁定总开关
