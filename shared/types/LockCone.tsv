@@ -1,0 +1,7 @@
+build	offset	size	name	type	confidence	evidence	notes
+steam-17055427	0x0000	64	world_matrix	mat4	likely	0x0022DF30 读取 +0x00/+0x10/+0x20 三条基轴做局部投影，+0x30 作为视锥原点	行主序：行 0=右，行 1=上，行 2=前，行 3=原点
+steam-17055427	0x0040	4	max_yaw	float	likely	0x0022DF30 于 0x0022E122 与 |atan2f(local_x, local_z)| 比较	水平半角上限（弧度）
+steam-17055427	0x0044	4	max_pitch	float	likely	0x0022DF30 于 0x0022E155 与 |atan2f(local_y, local_z)| 比较	垂直半角上限（弧度）
+steam-17055427	0x0050	4	max_range	float	likely	0x0022DF30 于 0x0022DFBC 与 target+0x20 相乘后平方做距离筛选	基础最大锁定距离（米）
+steam-17055427	0x0054	4	team	i32	likely	0x0022DF30 于 0x0022DFA8 传给 0x0022DC10 作为阵营号，-1 时直接拒绝	发起锁定的阵营号
+steam-17055427	0x0058	1	kind_mask	u8	likely	0x0022DF30 按 target.kind 测试 bit 0 (kind==0) 与 bit 1 (kind==1)	允许锁定的目标种类位掩码
