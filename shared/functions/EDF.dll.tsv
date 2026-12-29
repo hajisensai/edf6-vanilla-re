@@ -309,6 +309,10 @@ steam-17055427	0x0073D960	RoomReadyState_Update		likely	reverse engineered: edf6
 steam-17055427	0x00744AB0	RoomMember_WeaponOverCapFlags		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: reads GS+0x14FC8 at 0x0074564B, over-cap mark for the member's 6 weapons; called from 0x007468C0	
 steam-17055427	0x00747380	RoomMember_WeaponOverCap		guess	edf6-all-forces docs/weapon-level-cap-re.md §4a: same comparison as 0x00744AB0, reads GS+0x14FC8 at 0x0074739E; no direct caller	
 steam-17055427	0x00747710	LobbyMember_SetLocalAttribute		likely	就绪握手在 0x0073D328、0x0073D882、0x0073E0CF、0x0073E808 用它写本机成员属性	按调用处的行为起名
+steam-17055427	0x00757EC0	NetSync_StoreRecvRecord		likely	edf6_directnet docs/net-re/sync-fundamental.md: 唯一调用点 0x00737CC2；把收到的状态记录写入按 (peer, subKey) 索引的映射表，同一键下后到的记录会覆盖尚未消费的旧记录	见 shared/notes/state-sync-and-packet-buffers.md
+steam-17055427	0x00758060	NetSync_ConsumeRecvRecords		likely	edf6_directnet docs/net-re/sync-fundamental.md: 唯一调用点 0x0075D8F4（位于 0x0075D2E0 内）；遍历 (peer, subKey) 映射表，依次调 NetworkObject vtable+0x90（0x007739E0）与 vtable+0x30（ReadState），随后清空映射表	见 shared/notes/state-sync-and-packet-buffers.md
+steam-17055427	0x0075D2E0	NetSync_Tick		likely	edf6_directnet docs/net-re/sync-fundamental.md: 60 Hz 状态同步主循环（0x007375C0 调用）；0x0075D72D 计算 450 字节基础预算，0x0075D759 预算低于 20 时跳过收发两侧（含 0x00758060），0x0075DA63 发出 1 个状态包即中止本拍	见 shared/notes/state-sync-and-packet-buffers.md
+steam-17055427	0x00761E60	NetSync_FlushBatch		likely	edf6_directnet docs/net-re/sync-fundamental.md: 0x0075D2E0 构造的批量状态包达到预算阈值时调用发送，并递增 batchBuilder 已发计数（+0x630）	见 shared/notes/state-sync-and-packet-buffers.md
 steam-17055427	0x00772560	UniqueKeyHolder_OnHavokBegin_Lambda		likely	edf6-all-forces docs/havok-mt-re.md: 订阅者表	
 steam-17055427	0x007813A0	NetRegister_BulletDerived		likely	edf6-all-forces docs/online-re.md: 诱饵 0x002A1560 调用，remoteOwned 由调用者给	
 steam-17055427	0x00781630	NetRegister_Enemy		likely	edf6-all-forces docs/online-re.md: 敌人/生物类十余处调用	
@@ -317,6 +321,7 @@ steam-17055427	0x007834F0	NetRegister_MissionScriptSpawn		likely	edf6-all-forces
 steam-17055427	0x00784210	Net_IsHost		likely	edf6-all-forces docs/online-re.md: 不在房间返回 1，否则比较房主 0x00734F00	
 steam-17055427	0x007865A0	OnlineSession_UpdateLevelCapFlag		likely	edf6-all-forces docs/weapon-level-cap-re.md §4a: called per frame from 0x00788460; writes GS+0x14FC8 at 0x00786A62 / 0x00786A80 from room switch [session+0x1678] and 0x000D8850	
 steam-17055427	0x0078E9A0	MissionSync_PackEquipment		likely	edf6-all-forces docs/loadout-re.md: 打包本机装备记录	
+steam-17055427	0x0079A430	NetReadStream_Ctor		likely	edf6_directnet docs/net-re/sync-fundamental.md: 构造 0x5F8 字节读流对象（数据区 +0x10、容量 0x5E0、长度 +0x5F0），与 0x012B45A0 成对	见 shared/notes/state-sync-and-packet-buffers.md
 steam-17055427	0x007A1DE0	ResourceWorker_LoadFile		likely	edf6-all-forces docs/loadtime-re.md §2: 只有 3 个调用点 0x007A3E26 / 0x007A255B / 0x007A284B，rcx=工作线程对象、rdx=路径 wstring；插件包装计时后实机每个资源文件进一次	第 3、4 参：资源类型与组；路径 wstring 容量 ≤7 时内联
 steam-17055427	0x007A3780	ResourceMgr_Preload		likely	edf6-all-forces docs/decoy-blast-re.md: Preload(*(img+0x020B29A8),path,2,-1)，调用点 0x0059DF21	
 steam-17055427	0x007A8A20	SoundHandle_IsPlaying		likely	按句柄 +8 的实例查是否仍在放；GunBattery2 更新 0x006D51C0 只在它为假时起循环音	
@@ -528,12 +533,16 @@ steam-17055427	0x011E7E20	asCContext::ExecuteNext		confirmed	upstream source mat
 steam-17055427	0x011FD0D0	asGetLibraryVersion		confirmed	upstream source match: AngelScript 2.28.2, returns version string at 0x01AEBC00	migrated from function-labels.tsv
 steam-17055427	0x012AC260	LobbyUser_SetOwnerFlag		likely	按 bool 置 / 清用户 +0x10 的 bit2（值 4）；0x012B8CC0 对旧房主清、对新房主置	
 steam-17055427	0x012AC6F0	LobbyUser_IsOwner		likely	读用户 +0x10 的 bit2（值 4）	
+steam-17055427	0x012B45A0	NetReadStream_Dtor		likely	edf6_directnet docs/net-re/sync-fundamental.md: 还原 0x0079A430 构造的 0x5F8 字节读流对象的基类 vtable	见 shared/notes/state-sync-and-packet-buffers.md
 steam-17055427	0x012B8CC0	Lobby_SetOwnerRecord		likely	清旧房主的 bit2，给新用户置位，写回成员集合 +0x28 / +0x30；函数内没有 EOS 调用；调用点 0x012BE1E2、0x012BF3EF	只更新本地的房主记录，不是转让请求；真正的转让调 EOS_Lobby_PromoteMember，见 0x012C0451、0x012C1B8E
 steam-17055427	0x012B9F70	Lobby_OnKickMemberComplete		likely	0x012BE822 把它作为完成回调传给 EOS_Lobby_KickMember	
 steam-17055427	0x012BCEF0	Lobby_GetOwner		likely	锁成员集合 lobby+0x160 的 +0x28 / +0x30 weak_ptr，返回 shared_ptr（0x012BCF06、0x012BCF33）	房主已不在时返回空
 steam-17055427	0x012BCF50	Lobby_GetLocalUser		likely	复制成员集合 lobby+0x160 的 +0x18 / +0x20 shared_ptr	
 steam-17055427	0x012BE580	Lobby_IsLocalOwner		likely	比较本机用户与房主；0x012BE770 开头用它把关	
 steam-17055427	0x012BE770	Lobby_KickMember		confirmed	经 IAT 0x01755210 调导入函数 EOS_Lobby_KickMember，目标取用户 +0x18（0x012BE7E1）；调用点 0x008F6C55、0x012BEDF3、0x012C0568、0x012C1478	本机不是房主时静默返回，不报错
+steam-17055427	0x012CFFD0	NetController_FlushDatagram		likely	edf6_directnet docs/net-re/sync-fundamental.md: 把待发记录打进同一 UDP/P2P 数据报，累计超过 0x44D（1101）字节时冲刷，按 recordLen+8 分配	见 shared/notes/state-sync-and-packet-buffers.md
+steam-17055427	0x012D0AC0	NetController_SendReliable		likely	edf6_directnet docs/net-re/sync-fundamental.md: 唯一调用点 0x012C2E95；0x012D0B7B 固定分配 0x484 字节缓冲，写 12 字节头并在 0x012D0BCF 拷完负载后才在 0x012D0BE6 检查 size+12 <= 0x578	负载 > 1144 字节触发堆越界破坏（0xC0000374）
+steam-17055427	0x012D1040	NetController_SendUnreliable		likely	edf6_directnet docs/net-re/sync-fundamental.md: 唯一调用点 0x012C307D；0x012D108B 固定分配 0x484 字节缓冲，写 4 字节头并直接拷贝负载，没有任何长度检查	负载 > 1152 字节触发堆越界破坏（0xC0000374）
 steam-17055427	0x012DA768	CRT_CxxThrowException_Thunk		likely	edf6-all-forces docs/edf41-hector-split-models.md: 0x0054E350 调它抛 C++ 异常；该地址是经导入表的间接跳转	GameObject_LoadCameraSetting 取不到 camera 键时经它抛异常
 steam-17055427	0x0130F380	HkCpuThreadPool_Construct		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): receives cinfo with numThreads at +4, called at 0x0118F1E7	
 steam-17055427	0x0130F850	HkCpuThreadPool_AddWorker		likely	edf6-all-forces docs/scene-pool-re.md §2/§5/§6 (static, no live run): adds one worker thread; used by setNumThreads	
